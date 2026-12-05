@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-100 -100 200 200">
+  <!-- Mehndi mandala, line art in marigold; sits behind the hero arch -->
+  <defs>
+    <path id="p1" d="M0,-19 C7,-27 8,-38 0,-46 C-8,-38 -7,-27 0,-19Z"/>
+    <path id="p1i" d="M0,-24 C3,-29 3,-36 0,-40 C-3,-36 -3,-29 0,-24Z"/>
+    <path id="p2" d="M0,-49 C11,-58 10,-70 0,-79 C-10,-70 -11,-58 0,-49Z"/>
+    <path id="p2i" d="M0,-55 C5,-61 5,-68 0,-73 C-5,-68 -5,-61 0,-55Z"/>
+    <circle id="d" cx="0" cy="-87" r="1.6"/>
+    <path id="v" d="M0,-90 C2,-93 2,-95 0,-97 C-2,-95 -2,-93 0,-90Z"/>
+  </defs>
+  <g fill="none" stroke="#F2A71B" stroke-width=".55" stroke-opacity=".28" stroke-linejoin="round">
+    <circle r="5"/>
+    <circle r="11"/>
+    <circle r="15" stroke-dasharray="1 2.2"/>
+    <circle r="47.5"/>
+    <circle r="82"/>
+    <circle r="99" stroke-dasharray="1 2.6"/>
+    <g id="ring1">
+      <use xlink:href="#p1"/><use xlink:href="#p1i"/>
+      <use xlink:href="#p1" transform="rotate(22.5)"/><use xlink:href="#p1i" transform="rotate(22.5)"/>
+      <use xlink:href="#p1" transform="rotate(45)"/><use xlink:href="#p1i" transform="rotate(45)"/>
+      <use xlink:href="#p1" transform="rotate(67.5)"/><use xlink:href="#p1i" transform="rotate(67.5)"/>
+      <use xlink:href="#p1" transform="rotate(90)"/><use xlink:href="#p1i" transform="rotate(90)"/>
+      <use xlink:href="#p1" transform="rotate(112.5)"/><use xlink:href="#p1i" transform="rotate(112.5)"/>
+      <use xlink:href="#p1" transform="rotate(135)"/><use xlink:href="#p1i" transform="rotate(135)"/>
+      <use xlink:href="#p1" transform="rotate(157.5)"/><use xlink:href="#p1i" transform="rotate(157.5)"/>
+    </g>
+    <use xlink:href="#ring1" transform="rotate(180)"/>
+    <g id="ring2">
+      <use xlink:href="#p2"/><use xlink:href="#p2i"/><use xlink:href="#d" transform="rotate(7.5)"/><use xlink:href="#v"/>
+      <use xlink:href="#p2" transform="rotate(15)"/><use xlink:href="#p2i" transform="rotate(15)"/><use xlink:href="#d" transform="rotate(22.5)"/><use xlink:href="#v" transform="rotate(15)"/>
+      <use xlink:href="#p2" transform="rotate(30)"/><use xlink:href="#p2i" transform="rotate(30)"/><use xlink:href="#d" transform="rotate(37.5)"/><use xlink:href="#v" transform="rotate(30)"/>
+      <use xlink:href="#p2" transform="rotate(45)"/><use xlink:href="#p2i" transform="rotate(45)"/><use xlink:href="#d" transform="rotate(52.5)"/><use xlink:href="#v" transform="rotate(45)"/>
+      <use xlink:href="#p2" transform="rotate(60)"/><use xlink:href="#p2i" transform="rotate(60)"/><use xlink:href="#d" transform="rotate(67.5)"/><use xlink:href="#v" transform="rotate(60)"/>
+      <use xlink:href="#p2" transform="rotate(75)"/><use xlink:href="#p2i" transform="rotate(75)"/><use xlink:href="#d" transform="rotate(82.5)"/><use xlink:href="#v" transform="rotate(75)"/>
+    </g>
+    <use xlink:href="#ring2" transform="rotate(90)"/>
+    <use xlink:href="#ring2" transform="rotate(180)"/>
+    <use xlink:href="#ring2" transform="rotate(270)"/>
+  </g>
+</svg>

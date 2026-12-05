@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Jaali lattice tile: overlapping rings make a quatrefoil screen, henna green at low strength -->
+  <g fill="none" stroke="#1E3A2B" stroke-opacity=".07" stroke-width="1">
+    <circle cx="0" cy="0" r="24"/>
+    <circle cx="48" cy="0" r="24"/>
+    <circle cx="0" cy="48" r="24"/>
+    <circle cx="48" cy="48" r="24"/>
+    <circle cx="24" cy="24" r="24"/>
+  </g>
+  <circle cx="24" cy="24" r="1.6" fill="#C8215D" fill-opacity=".14"/>
+</svg>
