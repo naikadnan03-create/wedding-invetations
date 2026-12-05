@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wedding Card Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;700&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== OWNER SETTINGS: edit in the CONFIG object in the script below ===== */
 /* Palette "Pink City": gulabi paper, aubergine ink, haldi, peacock, sindoor */
 :root{--maroon:#3B1240;--gold:#E8A317;--cream:#FBE6EA;--ink:#2A0E2E;--muted:#7A5A6E;--line:#F0C9D2;--err:#C4122F;--peacock:#0E6E72;--sindoor:#D7263D}
 *{box-sizing:border-box}
-body{margin:0;font-family:Mukta,system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--cream);color:var(--ink)}
+body{margin:0;font-family:Jost,system-ui,sans-serif;font-size:16px;line-height:1.55;background:var(--cream);color:var(--ink)}
 :focus-visible{outline:3px solid var(--peacock);outline-offset:2px}
 header{background:linear-gradient(135deg,#7a1f2b,#4a0f18);color:#fff;padding:18px 16px;text-align:center}
 header h1{margin:0;font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.5px}
@@ -37,7 +37,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .sw{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid #0002}
 .event{border:1px dashed var(--gold);border-radius:12px;padding:12px;margin-bottom:10px;position:relative}
 .event .rm{position:absolute;top:8px;right:8px;background:none;border:0;color:var(--err);font-size:13px;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 18px;font:600 15px Poppins,sans-serif;cursor:pointer;background:var(--maroon);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:12px 18px;font:600 15px Jost,sans-serif;cursor:pointer;background:var(--maroon);color:#fff}
 .btn.alt{background:#fff;color:var(--maroon);border:1px solid var(--maroon)}
 .btn.gold{background:var(--gold);color:#2b2020}
 .btn:disabled{opacity:.5;cursor:wait}
@@ -48,7 +48,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 #errorBox{display:none;background:#fdecea;border:1px solid #f5c6c0;color:var(--err);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .hint{font-size:12px;color:var(--muted);margin-top:4px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-.tabs button{flex:1;white-space:nowrap;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font:500 14px Poppins;cursor:pointer}
+.tabs button{flex:1;white-space:nowrap;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font:500 14px Jost;cursor:pointer}
 .tabs button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
 .preview{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .preview canvas{width:min(100%,300px);height:auto;border-radius:8px;box-shadow:0 6px 24px #0003;background:#eee}
@@ -65,9 +65,9 @@ footer a{color:var(--maroon);font-weight:600}
   linear-gradient(#4A6B1F,#4A6B1F) 0 10px/100% 3px no-repeat}
 /* ---- Hero: copy on the left, a jharokha arch holding the 3D rings on the right ---- */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;max-width:1160px;margin:0 auto;padding:40px 24px 64px;min-height:calc(92svh - 44px)}
-.wordmark{font-family:"Yatra One",serif;font-size:22px;color:var(--maroon);margin:0 0 40px}
+.wordmark{font-family:"Playfair Display",serif;font-size:22px;color:var(--maroon);margin:0 0 40px}
 .wordmark b{color:var(--sindoor);font-weight:400}
-.hero-title{font-family:"Yatra One",serif;font-weight:400;font-size:clamp(40px,6.2vw,74px);line-height:1.06;margin:0;color:var(--maroon);text-wrap:balance;max-width:13ch}
+.hero-title{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(40px,6.2vw,74px);line-height:1.06;margin:0;color:var(--maroon);text-wrap:balance;max-width:13ch}
 .hero-sub{font-size:19px;color:var(--muted);margin:22px 0 32px;max-width:42ch}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
 .hero-cta{text-decoration:none;padding:16px 30px;font-size:17px;border-radius:999px}
@@ -87,7 +87,7 @@ footer a{color:var(--maroon);font-weight:600}
 .preview canvas{transform-style:preserve-3d}
 /* styled dropdowns */
 .fancy-select{position:relative;border-radius:12px;padding:2px;background:linear-gradient(135deg,var(--gold),#f3dca0,var(--maroon))}
-.fancy-select select{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;padding:13px 44px 13px 46px;font:500 15px Poppins,sans-serif;color:var(--maroon);background:#fffaf0;cursor:pointer}
+.fancy-select select{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;padding:13px 44px 13px 46px;font:500 15px Jost,sans-serif;color:var(--maroon);background:#fffaf0;cursor:pointer}
 .fancy-select::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--maroon);font-size:18px;pointer-events:none}
 .fs-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;pointer-events:none}
 /* samples gallery */
@@ -127,16 +127,16 @@ footer a{color:var(--maroon);font-weight:600}
 video{width:min(100%,300px);border-radius:8px;box-shadow:0 6px 24px #0003}
 
 /* ===== Pink City redesign: quiet, disciplined surfaces around the hero ===== */
-.btn{font:700 16px Mukta,sans-serif;border-radius:999px;padding:13px 24px}
+.btn{font:700 16px Jost,sans-serif;border-radius:999px;padding:13px 24px}
 .btn.gold{background:var(--gold);color:var(--ink)}
 .btn.alt{background:transparent}
-.how h2,.samples h2,.card h2{font-family:"Yatra One",serif;font-weight:400;color:var(--maroon)}
+.how h2,.samples h2,.card h2{font-family:"Playfair Display",serif;font-weight:400;color:var(--maroon)}
 .how h2,.samples h2{font-size:clamp(30px,4vw,40px);text-align:left;margin-bottom:8px}
 .how,.samples{text-align:left;max-width:1160px;padding:0 24px}
 .how{margin-top:12px;padding-top:48px;padding-bottom:48px;border-top:2px dashed var(--line)}
 .how-grid{gap:32px}
 .how-grid>div{background:none;border:0;border-radius:0;padding:0}
-.how-grid i{width:auto;height:auto;background:none;color:var(--gold);font:400 56px/1 "Yatra One",serif;display:block}
+.how-grid i{width:auto;height:auto;background:none;color:var(--gold);font:400 56px/1 "Playfair Display",serif;display:block}
 .how-grid h3{font-size:20px;color:var(--maroon);margin:8px 0 4px}
 .how-grid p{font-size:16px}
 .samples .fancy-select{margin:16px 0 20px}
@@ -162,14 +162,14 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
 .tpl:has(input:focus-visible){outline-color:var(--peacock)}
 /* ===== Live editor ===== */
 .editor{max-width:1160px;margin:30px auto 10px;padding:40px 24px 20px;border-top:2px dashed var(--line)}
-.editor h2{font:400 clamp(28px,4vw,38px) "Yatra One",serif;color:var(--maroon);margin:0 0 4px}
+.editor h2{font:400 clamp(28px,4vw,38px) "Playfair Display",serif;color:var(--maroon);margin:0 0 4px}
 .ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
 .ed-prev{position:sticky;top:12px;text-align:center}
 .ed-prev canvas{width:100%;max-width:460px;height:auto;border-radius:8px;box-shadow:0 10px 30px #3b124033;background:#eee}
 .ed-form{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 var(--line)}
 .ed-form fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 6px}
 .ed-form fieldset:first-child{border-top:0;padding-top:0}
-.ed-form legend{font:400 19px "Yatra One",serif;color:var(--sindoor);padding:0}
+.ed-form legend{font:400 19px "Playfair Display",serif;color:var(--sindoor);padding:0}
 .ed-form label{font-size:13px;margin:8px 0 3px;color:var(--muted)}
 .ed-form input,.ed-form textarea{padding:9px 11px;font-size:16px}
 .ed-form textarea{resize:vertical}
@@ -197,6 +197,64 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
 .ed-parent{display:grid;grid-template-columns:auto 1fr;gap:6px}
 .ed-parent select{width:auto;padding:9px 8px;font-size:15px}
 .ed-item .rm{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--err);cursor:pointer;font-size:13px;text-decoration:underline}
+/* ===== UI refresh: warm ivory + deep wine + soft gold, no borders — surfaces separate by tone and soft shadow ===== */
+:root{--maroon:#4A1630;--ink:#2B1420;--muted:#7C6A66;--cream:#FAF5EE;--gold:#C9962E;--sindoor:#B23A48;--peacock:#2F6F6A;
+  --surface:#FFFFFF;--tint:#F3EADF;--tint-2:#EFE3D3;--line:transparent;--shadow:0 1px 2px #4a163010,0 8px 24px -12px #4a163026}
+body{background:var(--cream);color:var(--ink)}
+.toran{display:none}
+/* hero: arch without the gold ring and inner line */
+.arch{box-shadow:0 30px 60px -28px #4a163055;background:var(--tint-2)}
+.arch::after{display:none}
+.hero-link{text-decoration-color:var(--gold)}
+/* section dividers gone; spacing does the separating */
+.how,.editor,footer{border-top:0}
+.how{padding-top:56px}
+.editor{background:var(--tint);border-radius:28px;margin-top:48px;padding:40px 32px 28px}
+footer{background:transparent;margin-top:40px}
+/* buttons: solid or soft-tinted, never outlined */
+.btn{border:0!important;box-shadow:none}
+.btn:not(.alt):not(.gold){background:var(--maroon);color:#fff}
+.btn:not(.alt):not(.gold):hover{background:#5e1e3e}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.gold:hover{background:#b8862a}
+.btn.alt{background:var(--surface);color:var(--maroon);box-shadow:var(--shadow)}
+.btn.alt:hover{background:#fff7ef}
+.ed-tools .btn[aria-pressed=true]{background:var(--sindoor);color:#fff}
+#lbClose{background:#ffffff22!important;color:#fff!important;box-shadow:none}
+/* filter dropdown: soft pill, no gradient frame */
+.fancy-select{background:var(--surface);padding:0;border-radius:999px;box-shadow:var(--shadow)}
+.fancy-select select{background:transparent;border-radius:999px}
+/* sample grid: clean cards, lift on hover */
+.s-grid figure{border:0;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.s-grid figure:hover{transform:translateY(-3px);box-shadow:0 2px 4px #4a163014,0 18px 36px -14px #4a163044}
+.s-grid figcaption{color:var(--muted)}
+/* editor: panels are white on the tinted section, fields are filled (no outlines) */
+.ed-form{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);border:0}
+.ed-form fieldset{border:0;padding:18px 0 8px}
+.ed-form fieldset+fieldset{margin-top:6px;padding-top:18px;background:linear-gradient(var(--tint),var(--tint)) top/100% 6px no-repeat}
+.ed-form legend{color:var(--maroon);font-size:20px}
+input,select,textarea,.ed-form input,.ed-form textarea{border:0;background:var(--tint);border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;background:#fff}
+.ed-row input[type=color]{background:transparent;padding:0}
+.ed-item{border:0;background:var(--tint);border-radius:14px}
+.ed-item.sel{box-shadow:0 0 0 2px var(--gold)}
+.ed-item input,.ed-item select,.ed-item textarea{background:var(--surface)}
+.ed-style summary,.ed-pick label{color:var(--peacock)}
+.ed-prev canvas{border-radius:12px;box-shadow:0 2px 4px #4a163018,0 24px 48px -18px #4a163055}
+.ed-mode{color:var(--sindoor)}
+/* ===== Fonts: Playfair Display for headings, Jost for text ===== */
+.hero-title,.how h2,.samples h2,.editor h2,.ed-form legend,.wordmark{font-weight:600;letter-spacing:-.01em}
+.hero-title{line-height:1.08;font-size:clamp(40px,5.8vw,70px)}
+.hero-title em,.wordmark b{font-style:italic;font-weight:500}
+.how-grid i{font-weight:600;font-style:italic}
+.ed-form legend{font-size:19px}
+.btn,.fancy-select select{font-family:Jost,sans-serif;font-weight:500;letter-spacing:.01em}
+.s-grid figcaption{display:grid;gap:2px;padding:10px 12px 12px}
+.s-grid figcaption b{font:600 15px/1.25 "Playfair Display",serif;color:var(--maroon)}
+.s-grid figcaption span{font-size:12.5px;color:var(--muted)}
+.lb-name{margin:0 0 10px;font:600 22px "Playfair Display",serif;color:#fff}
+.ed-name{display:block;font:italic 500 20px "Playfair Display",serif;color:var(--gold);margin-top:2px}
+.ed-name:empty{display:none}
 </style>
 </head>
 <body>
@@ -241,11 +299,11 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
     </select></div>
   <div class="s-grid" id="sGrid"></div>
 </section>
-<div id="lightbox" class="lightbox hidden"><div style="text-align:center"><img id="lbImg" alt="Sample card">
+<div id="lightbox" class="lightbox hidden"><div style="text-align:center"><p id="lbName" class="lb-name"></p><img id="lbImg" alt="Sample card">
   <div class="actions"><a class="btn gold" id="lbDl" download>⬇ Download</a><button class="btn gold" id="lbUse">✏️ Edit this card</button><button class="btn alt" id="lbClose" style="color:#fff;border-color:#fff">✕ Close</button></div></div></div>
 
 <section id="editor" class="editor hidden">
-  <h2>Edit your card</h2>
+  <h2>Edit your card<span id="edName" class="ed-name"></span></h2>
   <p class="ed-note">Type in the boxes and the card changes as you type. To change any other line on the card, use <b>Erase an area</b> to wipe it, then <b>Add text</b> to write your own. Drag any changed or added text on the card to move it. Use 📅 and 🕒 to pick dates and times.</p>
   <div class="ed-grid">
     <div class="ed-prev">
@@ -295,8 +353,8 @@ function renderSamples(){
   const f=$('sFilter').value;
   $('sGrid').replaceChildren(...TEMPLATES.filter(t=>(f==='all'||t.religion===f)&&t.inPicker!==false).map(t=>{
     const n=t.id, fig=document.createElement('figure');
-    fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="Sample wedding card ${n}"><figcaption>${REL_ICON[t.religion]} Sample ${n} · tap to edit</figcaption>`;
-    fig.onclick=()=>{ $('lbImg').src=CARD(n); $('lbImg').dataset.n=n; $('lbDl').href=CARD(n); $('lbDl').download=`sample-card-${n}.jpg`; $('lightbox').classList.remove('hidden'); };
+    fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="${t.name||'Sample card'} wedding card"><figcaption><b>${t.name||'Sample '+n}</b><span>${REL_ICON[t.religion]} No. ${n} · tap to edit</span></figcaption>`;
+    fig.onclick=()=>{ $('lbImg').src=CARD(n); $('lbName').textContent=t.name||''; $('lbImg').dataset.n=n; $('lbDl').href=CARD(n); $('lbDl').download=`sample-card-${n}.jpg`; $('lightbox').classList.remove('hidden'); };
     return fig; }));
 }
 $('sFilter').onchange=renderSamples; renderSamples();
@@ -357,6 +415,7 @@ function fieldColours(f,fallbackInk){
 
 /* ---- open a card ---- */
 async function openEditor(id){
+  $('edName').textContent=(TEMPLATES.find(t=>t.id===id)||{}).name||'';
   const fields = withParents(FIELDS[id] || []);   // cards without fields: edit with Erase + Add text
   let img; try{ img = await (imgCache[id] ||= loadImg(CARD(id))); }catch{ alert('Sorry, this card image could not be loaded.'); return; }
   await Promise.all(['Great Vibes','Cormorant Garamond'].map(useFont));
