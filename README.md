@@ -11,3 +11,7 @@ Open `index.html` (or publish with GitHub Pages: Settings → Pages → Branch `
 3. Commit karo — site par Samples aur Template picker dono me naya card aa jayega.
 
 `box` = card par jis jagah text likhna hai: `[left, top, right, bottom]`, image width/height ke 0–1 fraction me.
+
+## Live edit fields
+Sample choose karne par sirf naam, parents, family, events, date, time aur venue edit hote hain — baaki text image me waisa hi rehta hai.
+Har card ki edit wali jagah `templates/fields.js` me hai (pixels me). Naya card add karo to uske fields bhi wahan jodo.
