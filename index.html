@@ -395,24 +395,6 @@ footer{color:var(--muted)}
   .s-count{display:none}
   .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .s-grid figcaption b{font-size:15px}}
-
-/* ===== 3D scroll story (GSAP ScrollTrigger) ===== */
-.story{position:relative;background:var(--pista)}
-.story-stage{min-height:100svh;max-width:1140px;margin:0 auto;padding:84px 20px 20px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;box-sizing:border-box}
-.story-copy{display:grid}
-.sc{grid-area:1/1;max-width:30ch}
-.sc h2{font:400 clamp(34px,4.6vw,58px)/1.02 "Rozha One",serif;color:var(--henna);margin:0 0 16px}
-.sc p{font-size:19px;color:var(--muted);margin:0;max-width:36ch}
-.story-deck{position:relative;height:min(calc(100svh - 120px),620px);perspective:1400px;transform-style:preserve-3d}
-.sd{position:absolute;left:50%;top:50%;height:86%;width:auto;max-width:62%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 30px 60px -24px #1e3a2b88;backface-visibility:hidden;will-change:transform}
-.sd-type{position:absolute;left:50%;top:50%;height:86%;aspect-ratio:2/3;pointer-events:none}
-.sd-type span{font:400 clamp(26px,3vw,38px) "Great Vibes",cursive;color:#9c7a3c;background:#f4ecdf;padding:16px 26px;border-radius:8px;opacity:0;position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);white-space:nowrap}
-/* without motion (or before GSAP loads) the story reads as a simple list */
-.story.static .story-stage{grid-template-columns:1fr;min-height:0;padding:64px 20px}
-.story.static .story-copy{gap:28px}.story.static .sc{grid-area:auto}
-.story.static .story-deck{display:none}
-@media (prefers-reduced-motion:reduce){.story .story-stage{grid-template-columns:1fr;min-height:0;padding:64px 20px}.story .story-copy{gap:28px}.story .sc{grid-area:auto}.story .story-deck{display:none}}
-@media (max-width:760px){.story-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px;padding-top:112px}.story-deck{height:56svh}.sc h2{font-size:32px}.sc p{font-size:17px}}
 </style>
 </head>
 <body>
@@ -449,23 +431,6 @@ const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)
 
 
 <main>
-<section class="story" id="story" aria-label="How your card comes together">
-  <div class="story-stage">
-    <div class="story-copy">
-      <div class="sc"><h2>Eighty-one designs, one is yours.</h2><p>Nikah, shaadi, mehndi — pick the card that feels like your family.</p></div>
-      <div class="sc"><h2>Type the names. Watch them appear.</h2><p>Bride, groom, fathers, date and venue change on the card as you type.</p></div>
-      <div class="sc"><h2>Send it before the chai gets cold.</h2><p>Download the card or share it straight on WhatsApp.</p></div>
-    </div>
-    <div class="story-deck" aria-hidden="true">
-      <img class="sd" src="templates/card-05.jpg" alt="">
-      <img class="sd" src="templates/card-13.jpg" alt="">
-      <img class="sd" src="templates/card-04.jpg" alt="">
-      <img class="sd" src="templates/card-03.jpg" alt="">
-      <img class="sd sd-hero" src="templates/card-02.jpg" alt="">
-      <div class="sd-type"><span id="sdName">S</span></div>
-    </div>
-  </div>
-</section>
 <section class="how">
   <h2>How it works</h2>
   <div class="how-grid">
@@ -993,35 +958,6 @@ document.querySelector('.hero-cta').onclick = e => { e.preventDefault(); $('samp
 window.addEventListener('load',()=>{ if(window.gsap && !window.__motionInit){ window.__motionInit=true;
   if(!reduceMotion){ gsap.registerPlugin(ScrollTrigger);
     gsap.timeline().from('.arch',{clipPath:'inset(100% 0 0 0)',duration:1.1,ease:'power3.inOut'}).from('.hero-in > *',{y:24,opacity:0,duration:.7,stagger:.1,ease:'power2.out'},'-=.5');
-
-// ---- 3D scroll story + hero parallax ----
-(function story(){
-  const st=document.querySelector('.story');
-  if(reduceMotion||!window.ScrollTrigger){ st.classList.add('static'); return; }
-  const cards=gsap.utils.toArray('.sd'), scs=gsap.utils.toArray('.sc'), hero=document.querySelector('.sd-hero'), name=document.querySelector('.sd-type span');
-  const k=Math.min(1,document.querySelector('.story-deck').offsetWidth/560), spread=[[-70,-200*k,-40,-28],[-35,-100*k,-20,-14],[0,0,0,0],[35,100*k,20,14],[70,200*k,40,28]];  // rotateY, x, z-ish, rotateZ per card
-  gsap.set(scs,{autoAlpha:0,y:40}); gsap.set(scs[0],{autoAlpha:1,y:0});
-  gsap.set([...cards,'.sd-type'],{xPercent:-50,yPercent:-50}); gsap.set('.sd-type',{z:90});
-  cards.forEach((c,i)=>gsap.set(c,{rotateY:spread[i][0]*1.4,x:spread[i][1]*1.8,z:-700-i*60,rotateZ:spread[i][3],autoAlpha:0}));
-  const tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:st,start:'top top',end:'+=260%',scrub:1,pin:'.story-stage',anticipatePin:1}});
-  // 1. cards fly in from depth and fan out
-  tl.to(cards,{autoAlpha:1,z:0,rotateY:(i)=>spread[i][0]*.5,x:(i)=>spread[i][1],rotateZ:(i)=>spread[i][3]*.5,duration:1.2,stagger:.06})
-  // 2. the deck folds into one stack while the chosen card turns to face you
-    .to(scs[0],{autoAlpha:0,y:-40,duration:.4},'+=.2').to(scs[1],{autoAlpha:1,y:0,duration:.4},'<.2')
-    .to(cards.filter(c=>c!==hero),{x:0,rotateY:0,rotateZ:(i)=>(i-1.5)*3,z:-120,scale:.92,duration:1})
-    .fromTo(hero,{rotateY:spread[4][0]*.5,x:spread[4][1],rotateZ:spread[4][3]*.5},{x:0,rotateY:0,rotateZ:0,z:80,scale:1.04,duration:1},'<')
-    .to(name,{opacity:1,duration:.4},'-=.2')
-    .add(()=>{},'+=.1')
-  // 3. the card lifts out and spins as if being sent
-    .to(scs[1],{autoAlpha:0,y:-40,duration:.4}).to(scs[2],{autoAlpha:1,y:0,duration:.4},'<.2')
-    .to([hero,'.sd-type'],{rotateY:-18,rotateX:8,y:-30,scale:1.1,duration:.8},'<')
-    .to(cards.filter(c=>c!==hero),{y:60,autoAlpha:.25,duration:.8},'<');
-  // typing effect for the name as the story scrubs
-  const full='Sana & Imran'; ScrollTrigger.create({trigger:st,start:'top top',end:'+=260%',onUpdate:s=>{ const p=gsap.utils.clamp(0,1,(s.progress-.64)/.18); name.textContent=full.slice(0,Math.max(1,Math.round(full.length*p))); }});
-  // hero parallax: the ring arch tips back and the headline drifts as you leave the hero
-  gsap.to('.arch',{yPercent:-12,rotateX:14,scale:.92,transformPerspective:900,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.hero-in',{y:80,autoAlpha:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-})();
   }}});
 </script>
 
