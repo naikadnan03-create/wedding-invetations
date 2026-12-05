@@ -77,7 +77,8 @@ footer a{color:var(--maroon);font-weight:600}
   background:radial-gradient(ellipse at 50% 35%,#16898E,var(--peacock) 45%,#073C3F);
   box-shadow:0 0 0 8px var(--cream),0 0 0 12px var(--gold),0 30px 60px -20px #3B124066}
 .arch::after{content:"";position:absolute;inset:14px;border:1.5px solid #F7B50080;border-radius:inherit;pointer-events:none}
-#hero3d{position:absolute;inset:0;width:100%;height:100%}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:grab;touch-action:pan-y;transform:scale(1.06);transition:transform .25s ease-out}
+#hero3d.dragging{cursor:grabbing;transition:none}
 @media(max-width:820px){
   .hero{grid-template-columns:1fr;gap:36px;padding-top:24px;min-height:0}
   .wordmark{margin-bottom:24px}
@@ -190,6 +191,11 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
 .ed-row input[type=color]{padding:2px;height:36px}
 .ed-item{border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin-top:10px;position:relative}
 .ed-item.sel{border-style:solid;box-shadow:0 0 0 3px #E8A31744}
+.ed-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ed-pick label{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:var(--peacock);font-weight:600}
+.ed-pick input{width:auto;padding:6px 8px;font-size:14px}
+.ed-parent{display:grid;grid-template-columns:auto 1fr;gap:6px}
+.ed-parent select{width:auto;padding:9px 8px;font-size:15px}
 .ed-item .rm{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--err);cursor:pointer;font-size:13px;text-decoration:underline}
 </style>
 </head>
@@ -210,7 +216,7 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
       <a href="#samples" class="hero-link">See sample cards</a>
     </div>
   </div>
-  <div class="arch"><canvas id="hero3d" aria-hidden="true"></canvas></div>
+  <div class="arch"><video id="hero3d" src="assets/rings.mp4" poster="assets/rings-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Diamond engagement rings turning. Drag to spin them."></video></div>
 </section>
 
 
@@ -240,7 +246,7 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
 
 <section id="editor" class="editor hidden">
   <h2>Edit your card</h2>
-  <p class="ed-note">Type in the boxes and the card changes as you type. To change any other line on the card, use <b>Erase an area</b> to wipe it, then <b>Add text</b> to write your own. Drag added text on the card to move it.</p>
+  <p class="ed-note">Type in the boxes and the card changes as you type. To change any other line on the card, use <b>Erase an area</b> to wipe it, then <b>Add text</b> to write your own. Drag any changed or added text on the card to move it. Use 📅 and 🕒 to pick dates and times.</p>
   <div class="ed-grid">
     <div class="ed-prev">
       <canvas id="edCanvas" aria-label="Your card preview"></canvas>
@@ -307,7 +313,7 @@ let ED = null;
 const DEF_FONT = {s:'Great Vibes', C:'Cormorant Garamond', t:'Cormorant Garamond', b:'Cormorant Garamond'};
 const WEIGHT = {s:'400', C:'700', t:'600', b:'700'};
 const GROUPS = [
-  ['Bride & groom', k=>/^(bride|groom|names|and)$/.test(k)],
+  ['Bride, groom & fathers', k=>/^(bride|groom|names|and|brideParents|groomParents)$/.test(k)],
   ['Parents & family', k=>/Parents|family/.test(k)],
   ['Events', k=>/^e\d/.test(k)],
   ['Date & time', k=>/^(date|day|month|year|time|timenote)$/.test(k)],
@@ -351,13 +357,14 @@ function fieldColours(f,fallbackInk){
 
 /* ---- open a card ---- */
 async function openEditor(id){
-  const fields = FIELDS[id] || [];   // cards without fields: edit with Erase + Add text
+  const fields = withParents(FIELDS[id] || []);   // cards without fields: edit with Erase + Add text
   let img; try{ img = await (imgCache[id] ||= loadImg(CARD(id))); }catch{ alert('Sorry, this card image could not be loaded.'); return; }
   await Promise.all(['Great Vibes','Cormorant Garamond'].map(useFont));
   const w=img.naturalWidth,h=img.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h;
   const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0);
   ED = {id,img,w,h,fields,k:Math.max(1,1400/w),data:x.getImageData(0,0,w,h).data,texts:[],erased:[],sel:null};
   ED.cols = Object.fromEntries(fields.map(f=>[f[0],fieldColours(f,FIELD_INK[id])]));
+  fields.forEach(f=>{ if(f[8]) ED.cols[f[0]]={...ED.cols[f[8]]}; });   // father line: same ink & paper as the name above it
   resetValues();
   setErase(false); buildForm(); buildTexts(); drawEditor();
   $('editor').classList.remove('hidden');
@@ -366,6 +373,7 @@ async function openEditor(id){
 function resetValues(){
   const st=FIELD_START[ED.id]||{};
   ED.vals=Object.fromEntries(ED.fields.map(f=>[f[0], st[f[0]] ?? f[2]]));
+  ED.off={};
   ED.style=Object.fromEntries(ED.fields.map(f=>[f[0],{font:DEF_FONT[f[7]], color:ED.cols[f[0]].ink, scale:100}]));
 }
 
@@ -382,11 +390,85 @@ function styleControls(st,onchange){
   col.oninput=()=>{ st.color=col.value; onchange(); };
   return d;
 }
+/* ---- calendar, clock and "son of / daughter of" helpers ---- */
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const caseLike=(src,w)=>/[a-z]/.test(src)?(src[0]===src[0].toUpperCase()?w:w.toLowerCase()):w.toUpperCase();
+const ordinal=n=>{ const s=['th','st','nd','rd'], v=n%100; return s[(v-20)%10]||s[v]||s[0]; };
+const TIME_RE=/\b(\d{1,2})([:.])(\d{2})(\s*)(am|pm)?/i, HOUR_RE=/\b(\d{1,2})(\s*)(am|pm)\b/i;
+const hasDate=s=>/\b(january|february|march|april|may|june|july|august|september|october|november|december|sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b|\b\d{1,2}\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{2,4}\b/i.test(s);
+const isDateKey=f=>/^(date|day|month|year)$|^e\d+(date|day)$/.test(f[0]) || hasDate(f[2]);
+const isTimeKey=f=>/time$/i.test(f[0]) || TIME_RE.test(f[2]) || HOUR_RE.test(f[2]);
+const dateGroup=k=>/^(date|day|month|year)$/.test(k)?'main':(k.match(/^e\d+/)||[k])[0];
+
+// write the picked date into the text, keeping the card's own format (Sunday / SUN / 26th / 26-10-2026 …)
+function fillDate(s,d){
+  const day=d.getDate(), m=d.getMonth(), y=d.getFullYear(), wd=d.getDay(), T=[];
+  const put=v=>(T.push(v),'\u0001'+String.fromCharCode(0xE000+T.length-1));
+  if(!s.trim()) return `${WD[wd]}, ${day}${ordinal(day)} ${MO[m]} ${y}`;
+  s=s.replace(/\b(\d{1,2})(\s*[\/.\-]\s*)(\d{1,2})\2(\d{4}|\d{2})\b/g,(_,a,sep,b,c)=>put(String(day).padStart(a.length,'0')+sep+String(m+1).padStart(b.length,'0')+sep+(c.length===2?String(y).slice(2):y)));
+  s=s.replace(/^(\d{1,2})\.(\d{2})$/gm,(_,a)=>put(String(day).padStart(a.length,'0')+'.'+String(m+1).padStart(2,'0')));
+  s=s.replace(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/gi,w=>put(caseLike(w,WD[wd])));
+  s=s.replace(/\b(sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)\b(\.?)/gi,(w,a,dot)=>put(caseLike(a,WD[wd].slice(0,3))+dot));
+  s=s.replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/gi,w=>put(caseLike(w,MO[m])));
+  s=s.replace(/\b(jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b(\.?)/gi,(w,a,dot)=>put(caseLike(a,MO[m].slice(0,3))+dot));
+  s=s.replace(/\b(19|20)\d{2}\b/g,()=>put(String(y)));
+  let done=false;
+  s=s.replace(/\b(\d{1,2})(\s?)(st|nd|rd|th)?\b(?!\s*[:.]\d)(?!\s*(am|pm))/gi,(w,n,sp,suf)=>{ if(done) return w; done=true; return put(day+(suf?sp+caseLike(suf,ordinal(day)):'')); });
+  if(!T.length) return `${WD[wd]}, ${day}${ordinal(day)} ${MO[m]} ${y}`;
+  return s.replace(/\u0001([\uE000-\uE0FF])/g,(_,c)=>T[c.charCodeAt(0)-0xE000]);
+}
+// write the picked time, keeping the card's format (07:00 PM / 7.30 am / At 8 PM …)
+function fillTime(s,hhmm){
+  let [h,mi]=hhmm.split(':').map(Number); const ap=h>=12?'PM':'AM'; const h12=h%12||12; const mm=String(mi).padStart(2,'0');
+  if(TIME_RE.test(s)) return s.replace(TIME_RE,(_,H,sep,M,sp,a)=>String(h12).padStart(H[0]==='0'?2:1,'0')+sep+mm+(a?(sp||' ')+caseLike(a,ap):(sp||' ')+ap));
+  if(HOUR_RE.test(s)) return s.replace(HOUR_RE,(_,H,sp,a)=>String(h12).padStart(H[0]==='0'?2:1,'0')+(mi?':'+mm:'')+sp+caseLike(a,ap));
+  return (/^\s*at\b/i.test(s)?s.match(/^\s*at/i)[0]+' ':'')+`${h12}:${mm} ${ap}`;
+}
+// every card gets "Daughter of … / Son of …": cards without a parents line get one just under the name
+function withParents(fields){
+  const out=fields.slice(), find=k=>fields.find(f=>f[0]===k), names=find('names');
+  const add=(key,label,anchor,slot)=>{ const [, , ,x0,y0,x1,y1]=anchor, h=Math.max(9,Math.round((y1-y0)*.28)), top=y1+3+slot*(h+3);
+    out.push([key,label,'',x0-15,top,x1+15,top+h,'t',anchor[0]]); };
+  if(!find('brideParents')){ const a=find('bride')||names; a&&add('brideParents',"Bride's father",a,0); }
+  if(!find('groomParents')){ const a=find('groom')||names; a&&add('groomParents',"Groom's father",a,find('groom')?0:1); }
+  return out;
+}
+const PARENT_RE=/^(\(?\s*)(daughter of|son of|d\/o\.?|s\/o\.?)\s*([\s\S]*?)(\)?)$/i;
+function parentControls(f,inp){
+  const key=f[0], bride=key==='brideParents', m=f[2]?f[2].match(PARENT_RE):null;
+  if(f[2]&&!m) return null;               // card prints its own "son of" text: plain box
+  const open=m?m[1]:'', close=m?m[4]:'', opts=bride?['Daughter of','D/o','D/O']:['Son of','S/o','S/O'];
+  let pre=m?m[2]:opts[0]; if(!opts.includes(pre)) opts.unshift(pre);
+  const cur=(ED.vals[key]||'').match(PARENT_RE), name0=cur?cur[3]:(f[2]?ED.vals[key]:'');
+  const row=document.createElement('div'); row.className='ed-parent';
+  row.innerHTML=`<select aria-label="Prefix">${opts.map(o=>`<option ${o===pre?'selected':''}>${o}</option>`).join('')}</select><input placeholder="Father's name">`;
+  const [sel,name]=row.querySelectorAll('select,input'); name.value=name0; name.id=inp.id;
+  const sync=()=>{ ED.vals[key]= name.value.trim() ? `${open}${sel.value} ${name.value.trim()}${close}` : (f[2]?`${open}${sel.value} ${close}`.trim():''); scheduleDraw(); };
+  sel.onchange=sync; name.oninput=sync;
+  return row;
+}
+function pickerRow(f,inp){
+  const row=document.createElement('div'); row.className='ed-pick'; let any=false;
+  if(isDateKey(f)){ const g=dateGroup(f[0]);
+    if(!buildForm.dateShown.has(g)){ buildForm.dateShown.add(g); any=true;
+      row.insertAdjacentHTML('beforeend',`<label>📅 Pick date<input type="date"></label>`);
+      row.lastChild.querySelector('input').onchange=e=>{ if(!e.target.value) return; const d=new Date(e.target.value+'T00:00');
+        ED.fields.filter(x=>isDateKey(x)&&dateGroup(x[0])===g).forEach(x=>{ const v=fillDate(ED.vals[x[0]]||x[2],d); ED.vals[x[0]]=v; const el=$('ed_'+x[0]); if(el) el.value=v; });
+        drawEditor(); }; } }
+  if(isTimeKey(f)){ any=true;
+    row.insertAdjacentHTML('beforeend',`<label>🕒 Pick time<input type="time"></label>`);
+    row.lastChild.querySelector('input').onchange=e=>{ if(!e.target.value) return; const v=fillTime(ED.vals[f[0]]||f[2],e.target.value); ED.vals[f[0]]=v; inp.value=v; drawEditor(); }; }
+  return any?row:null;
+}
+const NAME_ORDER={names:0,bride:1,brideParents:2,and:3,groom:4,groomParents:5};
 function buildForm(){
+  buildForm.dateShown=new Set();
   const used=new Set(), form=$('edForm'); form.innerHTML='';
   if(!ED.fields.length){ form.innerHTML='<p class="ed-note">Is card ke liye <b>Erase an area</b> se purana text mitao, phir <b>Add text</b> se apna likho aur card par kheench kar rakho.</p>'; return; }
   GROUPS.forEach(([title,test])=>{
     const fs=ED.fields.filter(f=>!used.has(f[0])&&test(f[0])); if(!fs.length) return;
+    fs.sort((a,b)=>(NAME_ORDER[a[0]]??9)-(NAME_ORDER[b[0]]??9));
     const set=document.createElement('fieldset'); set.innerHTML=`<legend>${title}</legend>`;
     fs.forEach(f=>{ used.add(f[0]);
       const key=f[0], multi=f[2].includes('\n'), id='ed_'+key;
@@ -395,7 +477,9 @@ function buildForm(){
       if(multi) inp.rows=f[2].split('\n').length;
       inp.value=ED.vals[key]; inp.placeholder=f[2]||f[1];
       inp.oninput=()=>{ ED.vals[key]=inp.value; scheduleDraw(); };
-      set.append(lab,inp,styleControls(ED.style[key],scheduleDraw)); });
+      const par=/^(bride|groom)Parents$/.test(key)?parentControls(f,inp):null;
+      set.append(lab,par||inp); const pk=pickerRow(f,inp); pk&&set.append(pk);
+      set.append(styleControls(ED.style[key],scheduleDraw)); });
     form.appendChild(set);
   });
 }
@@ -446,12 +530,17 @@ function drawEditor(forExport=false){
   const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,cv.width,cv.height);
   ctx.save(); ctx.scale(k,k);
   ED.erased.forEach(e=>cover(ctx,e.x0,e.y0,e.x1,e.y1,e.paper));
+  ED.hit=[];
   fields.forEach(f=>{
     const [key,,orig,x0,y0,x1,y1,kind]=f, val=vals[key]??'', st=style[key];
     const styled = st.font!==DEF_FONT[kind] || st.scale!==100 || st.color!==cols[key].ink;
     if(val===orig && !styled) return;          // untouched: keep the printed original
     if(orig) cover(ctx,x0,y0,x1,y1,cols[key].paper);
-    drawField(ctx,val,x0,y0,x1,y1,kind,st);
+    const o=ED.off[key]||{dx:0,dy:0}, X0=x0+o.dx,Y0=y0+o.dy,X1=x1+o.dx,Y1=y1+o.dy;
+    if(!orig&&f[8]&&val) cover(ctx,X0+10,Y0,X1-10,Y1,cols[key].paper);   // added father line: clean strip behind it
+    drawField(ctx,val,X0,Y0,X1,Y1,kind,st);
+    ED.hit.push({key,r:[X0,Y0,X1,Y1]});
+    if(!forExport&&ED.drag&&ED.drag.field===key){ ctx.save(); ctx.setLineDash([5,4]); ctx.strokeStyle='#0E6E72'; ctx.lineWidth=1.5; ctx.strokeRect(X0,Y0,X1-X0,Y1-Y0); ctx.restore(); }
   });
   ED.texts.forEach(t=>drawAdded(ctx,t,!forExport&&ED.sel===t.id));
   if(ED.drag&&ED.drag.erase){ const d=ED.drag; ctx.save(); ctx.setLineDash([6,4]); ctx.strokeStyle='#d7263d'; ctx.lineWidth=2/k*1.5;
@@ -489,13 +578,15 @@ const toImg = e => { const r=$('edCanvas').getBoundingClientRect(); return [(e.c
 $('edCanvas').addEventListener('pointerdown',e=>{
   if(!ED) return; const [x,y]=toImg(e);
   if(ED.erasing){ ED.drag={erase:true,x0:x,y0:y,x1:x,y1:y}; }
-  else { const t=[...ED.texts].reverse().find(t=>t.bb&&x>=t.bb[0]&&x<=t.bb[2]&&y>=t.bb[1]&&y<=t.bb[3]); if(!t) return;
-    ED.drag={t,dx:x-t.x,dy:y-t.y}; selectText(t.id); }
+  else { const t=[...ED.texts].reverse().find(t=>t.bb&&x>=t.bb[0]&&x<=t.bb[2]&&y>=t.bb[1]&&y<=t.bb[3]);
+    if(t){ ED.drag={t,dx:x-t.x,dy:y-t.y}; selectText(t.id); }
+    else { const h=[...(ED.hit||[])].reverse().find(h=>x>=h.r[0]&&x<=h.r[2]&&y>=h.r[1]&&y<=h.r[3]); if(!h) return;   // changed field: move it
+      const o=ED.off[h.key]||{dx:0,dy:0}; ED.drag={field:h.key,sx:x,sy:y,ox:o.dx,oy:o.dy}; } }
   $('edCanvas').setPointerCapture(e.pointerId); e.preventDefault();
 });
 $('edCanvas').addEventListener('pointermove',e=>{
   if(!ED||!ED.drag) return; const [x,y]=toImg(e), d=ED.drag;
-  if(d.erase){ d.x1=x; d.y1=y; } else { d.t.x=x-d.dx; d.t.y=y-d.dy; }
+  if(d.erase){ d.x1=x; d.y1=y; } else if(d.field){ ED.off[d.field]={dx:d.ox+x-d.sx,dy:d.oy+y-d.sy}; } else { d.t.x=x-d.dx; d.t.y=y-d.dy; }
   scheduleDraw();
 });
 $('edCanvas').addEventListener('pointerup',()=>{
@@ -569,65 +660,28 @@ if (window.Motion && !RM){
 }
 </script>
 
-<!-- ================= THREE.JS HERO: interlocked gold rings + falling petals ================= -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-const canvas = document.getElementById('hero3d');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(40,1,.1,100); camera.position.set(0,0,9);
-
-// simple env reflections so the gold actually shines
-const pmrem = new THREE.PMREMGenerator(renderer);
-const envScene = new THREE.Scene();
-const envGeo = new THREE.SphereGeometry(10,16,8);
-envScene.add(new THREE.Mesh(envGeo,new THREE.MeshBasicMaterial({color:0x2a0a10,side:THREE.BackSide})));
-[[0xffe2a8,4,3,2],[0xff9fb0,-4,-2,3],[0xffffff,0,5,-3]].forEach(([c,x,y,z])=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(1.4,16,8),new THREE.MeshBasicMaterial({color:c})); m.position.set(x,y,z); envScene.add(m); });
-scene.environment = pmrem.fromScene(envScene,.04).texture;
-
-const gold = new THREE.MeshStandardMaterial({color:0xf2c14e,metalness:.85,roughness:.2});
-const rings = new THREE.Group();
-const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.1,.13,48,160),gold);
-const r2 = r1.clone(); r1.position.x=-.62; r2.position.x=.62; r1.rotation.y=.5; r2.rotation.y=-.5; r2.rotation.x=Math.PI/2.4;
-const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.28,0),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,ior:2.4,thickness:.5}));
-gem.position.set(-.62,1.22,0); rings.add(r1,r2,gem); scene.add(rings);
-scene.add(new THREE.AmbientLight(0xffffff,1.2));
-const key = new THREE.DirectionalLight(0xffe7c2,4); key.position.set(3,4,5); scene.add(key);
-
-// petals: one instanced mesh, cheap on phones
-const N = innerWidth<600 ? 60 : 140;
-const petalGeo = new THREE.SphereGeometry(.12,10,6); petalGeo.scale(1,.25,.65);
-const petals = new THREE.InstancedMesh(petalGeo,new THREE.MeshStandardMaterial({roughness:.6}),N);
-const cols=[0xe8a0ad,0xf5c6cf,0xc9a14a,0xb0283f], dummy=new THREE.Object3D(), P=[];
-for(let i=0;i<N;i++){ P.push({x:(Math.random()-.5)*14,y:Math.random()*10-5,z:(Math.random()-.5)*6-1,s:.5+Math.random()*.9,v:.3+Math.random()*.5,r:Math.random()*6,w:Math.random()*2});
-  petals.setColorAt(i,new THREE.Color(cols[i%4])); }
-scene.add(petals);
-
-const mouse={x:0,y:0}; addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
-function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
-  camera.position.z = 8.5; rings.position.x = 0; camera.updateProjectionMatrix(); }
-addEventListener('resize',resize); resize();
-
-let visible=true; new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas);
-const clock=new THREE.Clock();
-function frame(){
-  requestAnimationFrame(frame); if(!visible) return;
-  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
-  rings.rotation.y = t*.35 + mouse.x*.6; rings.rotation.x = Math.sin(t*.5)*.15 + mouse.y*.4;
-  rings.position.y += (Math.sin(t)*.08 + 0.3 - rings.position.y)*.05;
-  gem.rotation.y = t*1.5;
-  for(let i=0;i<N;i++){ const p=P[i]; if(!reduce){ p.y-=p.v*dt; p.r+=dt*p.w; } if(p.y<-6){p.y=6;p.x=(Math.random()-.5)*14;}
-    dummy.position.set(p.x+Math.sin(t*.8+i)*.4,p.y,p.z); dummy.rotation.set(p.r,p.r*.7,p.r*.3); dummy.scale.setScalar(p.s);
-    dummy.updateMatrix(); petals.setMatrixAt(i,dummy.matrix); }
-  petals.instanceMatrix.needsUpdate=true;
-  camera.position.x += (mouse.x*.8-camera.position.x)*.03; camera.lookAt(0,0,0);
-  renderer.render(scene,camera);
-}
-frame();
+<!-- ================= HERO RINGS VIDEO: loops forward-and-back; drag left/right to spin, gentle tilt with the mouse ================= -->
+<script>
+(()=>{
+  const v=document.getElementById('hero3d'), arch=v.parentElement;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){ v.removeAttribute('autoplay'); v.pause(); }
+  let drag=null, resume=null;
+  const tilt=(x,y)=>{ v.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*6}deg) scale(1.08)`; };
+  v.addEventListener('pointerdown',e=>{ if(!v.duration) return; clearTimeout(resume); v.pause();
+    drag={x:e.clientX,t:v.currentTime}; v.classList.add('dragging'); v.setPointerCapture(e.pointerId); });
+  v.addEventListener('pointermove',e=>{
+    const r=arch.getBoundingClientRect();
+    if(!drag){ if(!still&&e.pointerType==='mouse') tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5); return; }
+    const d=v.duration, nt=drag.t+(e.clientX-drag.x)/r.width*d;   // one card-width of drag = one full turn
+    v.currentTime=((nt%d)+d)%d;
+  });
+  const end=()=>{ if(!drag) return; drag=null; v.classList.remove('dragging'); if(!still) resume=setTimeout(()=>v.play().catch(()=>{}),1200); };
+  v.addEventListener('pointerup',end); v.addEventListener('pointercancel',end);
+  arch.addEventListener('pointerleave',()=>{ if(!drag) v.style.transform=''; });
+  // save battery: pause when the hero is off screen
+  new IntersectionObserver(([en])=>{ if(still||drag) return; en.isIntersecting?v.play().catch(()=>{}):v.pause(); }).observe(v);
+})();
 </script>
 </body>
 </html>
