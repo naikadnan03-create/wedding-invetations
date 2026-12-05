@@ -350,8 +350,7 @@ function fieldColours(f,fallbackInk){
 
 /* ---- open a card ---- */
 async function openEditor(id){
-  const fields = FIELDS[id];
-  if(!fields){ alert('This card cannot be edited yet.'); return; }
+  const fields = FIELDS[id] || [];   // cards without fields: edit with Erase + Add text
   let img; try{ img = await (imgCache[id] ||= loadImg(CARD(id))); }catch{ alert('Sorry, this card image could not be loaded.'); return; }
   await Promise.all(['Great Vibes','Cormorant Garamond'].map(useFont));
   const w=img.naturalWidth,h=img.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h;
@@ -384,6 +383,7 @@ function styleControls(st,onchange){
 }
 function buildForm(){
   const used=new Set(), form=$('edForm'); form.innerHTML='';
+  if(!ED.fields.length){ form.innerHTML='<p class="ed-note">Is card ke liye <b>Erase an area</b> se purana text mitao, phir <b>Add text</b> se apna likho aur card par kheench kar rakho.</p>'; return; }
   GROUPS.forEach(([title,test])=>{
     const fs=ED.fields.filter(f=>!used.has(f[0])&&test(f[0])); if(!fs.length) return;
     const set=document.createElement('fieldset'); set.innerHTML=`<legend>${title}</legend>`;
@@ -402,7 +402,7 @@ function buildForm(){
 /* ---- added text boxes ---- */
 let textSeq=0;
 function addText(){
-  const t={id:++textSeq,text:'Your text',x:ED.w/2,y:ED.h/2,font:'Cormorant Garamond',size:Math.round(ED.w/18),color:FIELD_INK[ED.id]||ED.cols[ED.fields[0][0]].ink,bold:true,align:'center'};
+  const t={id:++textSeq,text:'Your text',x:ED.w/2,y:ED.h/2,font:'Cormorant Garamond',size:Math.round(ED.w/18),color:FIELD_INK[ED.id]||(ED.fields.length?ED.cols[ED.fields[0][0]].ink:(lum(paperAround(ED.w*.4,ED.h*.45,ED.w*.6,ED.h*.55))<110?'#f6e7c8':'#5c1428')),bold:true,align:'center'};
   ED.texts.push(t); ED.sel=t.id; buildTexts(); drawEditor();
   const ta=document.querySelector(`#edTexts [data-id="${t.id}"] textarea`); ta&&(ta.focus(),ta.select());
 }
