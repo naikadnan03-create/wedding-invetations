@@ -368,6 +368,33 @@ footer{color:var(--muted)}
 .ve-field span{font-size:15px;color:var(--henna);font-weight:600}
 .ve-field input{padding:12px 14px;font:inherit}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== ui-ux-pro-max pass: SVG icons, sticky bar, 44px targets ===== */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.18em}
+.btn .ic,.chips .ic{margin-right:2px}
+.ed-pick label .ic{margin-right:6px;color:var(--rani)}
+.topbar{position:sticky;top:0;z-index:60;background:#1e3a2bf2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.topbar nav{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px 20px;min-height:64px;box-sizing:border-box}
+.tb-brand{font:400 22px "Rozha One",serif;color:#FFF8E6;text-decoration:none;margin-right:auto}
+.tb-links{display:flex;gap:4px}
+.tb-links a{color:#CFD8C6;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;transition:background-color .2s,color .2s}
+.tb-links a:hover{background:#ffffff14;color:#fff}
+.topbar .btn.tb-cta{text-decoration:none;background:var(--marigold)!important;color:var(--henna)!important;min-height:44px;padding:10px 20px}
+.hero .wordmark{display:none}
+.hero{padding-top:clamp(20px,4vw,48px)}
+.chips button{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.btn{min-height:44px}
+.s-play svg{width:16px;height:16px;margin-left:2px}
+.ve-bar .btn svg{width:18px;height:18px}
+.s-grid figcaption span{font-size:14px}
+#samples,#editor,#veditor{scroll-margin-top:110px}
+@media (max-width:640px){.tb-links{display:none}.topbar nav{gap:12px;padding:8px 16px;min-height:60px}.tb-brand{font-size:18px;white-space:nowrap}
+  .topbar .btn.tb-cta{white-space:nowrap;padding:8px 16px;font-size:15px}
+  .kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
+  .kinds::-webkit-scrollbar{display:none}.kinds button{flex:none;white-space:nowrap}
+  .s-count{display:none}
+  .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .s-grid figcaption b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -379,12 +406,17 @@ footer{color:var(--muted)}
 <script src="videos/videos.js"></script>
 <script>
 Object.assign(FIELDS, POSTER_FIELDS);
+const ICON={mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',image:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',film:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>',download:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',eraser:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 21Z"/><path d="M22 21H7M5 11l9 9"/></svg>',undo:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',reset:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',share:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',play:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg>',calendar:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('i[data-ic]').forEach(i=>i.outerHTML=ICON[i.dataset.ic]));
 const ITEM=n=>TEMPLATES.find(t=>t.id===n)||POSTERS.find(t=>t.id===n)||VIDEOS.find(t=>t.id===n)||{};
 const KIND_OF=n=>POSTERS.some(t=>t.id===n)?'poster':VIDEOS.some(t=>t.id===n)?'video':'card';
 const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)]+ITEM(n).file;
 </script>
 <div class="toran" aria-hidden="true"></div>
-<section class="hero">
+<header class="topbar"><nav aria-label="Main"><a href="#top" class="tb-brand">Wedding Card Studio</a>
+  <div class="tb-links"><a href="#cards">Cards</a><a href="#posters">Posters</a><a href="#videos">Videos</a></div>
+  <a href="#cards" class="btn tb-cta">Make my card</a></nav></header>
+<section class="hero" id="top">
   <div class="hero-in">
     <p class="wordmark">Wedding Card <b>Studio</b></p>
     <h1 class="hero-title">Your wedding card, ready before the chai gets cold.</h1>
@@ -411,7 +443,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)
 <section class="samples" id="samples">
   <h2>Sample Designs</h2>
   <p class="hint" id="sHint">Tap any card, then press “Edit this card”.</p>
-  <div class="chips kinds" role="tablist" aria-label="What do you want to make"><button type="button" role="tab" data-k="card" aria-pressed="true" aria-selected="true">💌 Wedding cards</button><button type="button" role="tab" data-k="poster" aria-pressed="false" aria-selected="false">🖼️ Wedding posters</button><button type="button" role="tab" data-k="video" aria-pressed="false" aria-selected="false">🎬 Video invites</button><span id="sCount" class="s-count"></span></div>
+  <div class="chips kinds" role="tablist" aria-label="What do you want to make"><button type="button" role="tab" data-k="card" aria-pressed="true" aria-selected="true"><i class="ic" data-ic="mail" aria-hidden="true"></i>Wedding cards</button><button type="button" role="tab" data-k="poster" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="image" aria-hidden="true"></i>Wedding posters</button><button type="button" role="tab" data-k="video" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="film" aria-hidden="true"></i>Video invites</button><span id="sCount" class="s-count"></span></div>
   <div class="fancy-select" hidden><span class="fs-ico">✨</span>
     <select id="sFilter">
       <option value="all">All samples</option>
@@ -422,28 +454,28 @@ const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)
   <div class="s-grid" id="sGrid"></div>
 </section>
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Card preview"><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous card">‹</button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next card">›</button><div style="text-align:center"><p id="lbName" class="lb-name"></p><img id="lbImg" alt="Sample card">
-  <div class="actions"><a class="btn gold" id="lbDl" download>⬇ Download</a><button class="btn gold" id="lbUse">✏️ <span id="lbUseTxt">Edit this card</span></button><button class="btn alt" id="lbClose" style="color:#fff;border-color:#fff">✕ Close</button></div></div></div>
+  <div class="actions"><a class="btn gold" id="lbDl" download><i class="ic" data-ic="download" aria-hidden="true"></i>Download</a><button class="btn gold" id="lbUse"><i class="ic" data-ic="pen" aria-hidden="true"></i><span id="lbUseTxt">Edit this card</span></button><button class="btn alt" id="lbClose" style="color:#fff;border-color:#fff"><i class="ic" data-ic="x" aria-hidden="true"></i>Close</button></div></div></div>
 
 <section id="editor" class="editor hidden">
   <h2><span id="edTitle">Edit your card</span><span id="edName" class="ed-name"></span></h2>
-  <p class="ed-note">Type in the boxes and the card changes as you type. To change any other line on the card, use <b>Erase an area</b> to wipe it, then <b>Add text</b> to write your own. Drag any changed or added text on the card to move it. Use 📅 and 🕒 to pick dates and times.</p>
+  <p class="ed-note">Type in the boxes and the card changes as you type. To change any other line on the card, use <b>Erase an area</b> to wipe it, then <b>Add text</b> to write your own. Drag any changed or added text on the card to move it. Use <b>Pick date</b> and <b>Pick time</b> under those boxes.</p>
   <div class="ed-grid">
     <div class="ed-prev">
       <canvas id="edCanvas" aria-label="Your card preview"></canvas>
-      <p class="ed-mode" id="edMode" hidden>🧽 Erase mode: drag a box over the text you want to remove.</p>
+      <p class="ed-mode" id="edMode" hidden>Erase mode: drag a box over the text you want to remove.</p>
     </div>
     <div>
       <div class="ed-tools">
-        <button type="button" class="btn alt" id="edAddText">＋ Add text</button>
-        <button type="button" class="btn alt" id="edErase" aria-pressed="false">🧽 Erase an area</button>
-        <button type="button" class="btn alt" id="edUnerase" disabled>↶ Undo erase</button>
+        <button type="button" class="btn alt" id="edAddText"><i class="ic" data-ic="plus" aria-hidden="true"></i>Add text</button>
+        <button type="button" class="btn alt" id="edErase" aria-pressed="false"><i class="ic" data-ic="eraser" aria-hidden="true"></i>Erase an area</button>
+        <button type="button" class="btn alt" id="edUnerase" disabled><i class="ic" data-ic="undo" aria-hidden="true"></i>Undo erase</button>
       </div>
       <form class="ed-form" id="edTexts" onsubmit="return false" hidden></form>
       <form class="ed-form" id="edForm" onsubmit="return false"></form>
       <div class="actions">
-        <button class="btn" id="edDl">⬇ Download (PNG)</button>
-        <button class="btn gold" id="edWa">Share on WhatsApp</button>
-        <button class="btn alt" id="edReset">↺ Reset to sample</button>
+        <button class="btn" id="edDl"><i class="ic" data-ic="download" aria-hidden="true"></i>Download (PNG)</button>
+        <button class="btn gold" id="edWa"><i class="ic" data-ic="share" aria-hidden="true"></i>Share on WhatsApp</button>
+        <button class="btn alt" id="edReset"><i class="ic" data-ic="reset" aria-hidden="true"></i>Reset to sample</button>
         <button class="btn alt" id="edOther">Choose another design</button>
       </div>
     </div>
@@ -457,7 +489,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)
     <div class="ed-prev">
       <canvas id="veCanvas" aria-label="Your video preview"></canvas>
       <div class="ve-bar">
-        <button type="button" class="btn alt" id="vePlay" aria-label="Play">▶</button>
+        <button type="button" class="btn alt" id="vePlay" aria-label="Play"><i class="ic" data-ic="play" aria-hidden="true"></i></button>
         <input type="range" id="veSeek" min="0" max="1000" value="0" aria-label="Video position">
         <span id="veTime" class="ve-time">0:00</span>
       </div>
@@ -466,9 +498,9 @@ const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)
       <form class="ed-form" id="veForm" onsubmit="return false"><fieldset><legend>Names, date & venue</legend><div id="veFields"></div></fieldset></form>
       <p class="ed-mode" id="veStatus" hidden></p>
       <div class="actions">
-        <button class="btn" id="veMake">🎬 Make my video</button>
-        <button class="btn gold" id="veWa" disabled>Share on WhatsApp</button>
-        <button class="btn alt" id="veReset">↺ Reset to sample</button>
+        <button class="btn" id="veMake"><i class="ic" data-ic="film" aria-hidden="true"></i>Make my video</button>
+        <button class="btn gold" id="veWa" disabled><i class="ic" data-ic="share" aria-hidden="true"></i>Share on WhatsApp</button>
+        <button class="btn alt" id="veReset"><i class="ic" data-ic="reset" aria-hidden="true"></i>Reset to sample</button>
         <button class="btn alt" id="veOther">Choose another video</button>
       </div>
     </div>
@@ -494,7 +526,8 @@ waL.textContent = 'WhatsApp us (' + CONFIG.whatsapp + ')';
 
 /* ================= SAMPLE DESIGNS ================= */
 const $ = id => document.getElementById(id);
-const REL_ICON = {hindu:'🪔',muslim:'🌙',christian:'✝️',general:'💍'};
+const REL_ICON = {hindu:'',muslim:'',christian:'',general:''};
+const REL_NAME = {hindu:'Hindu',muslim:'Nikah',christian:'Christian',general:'Any wedding'};
 const editId = n => ITEM(n).useInstead || n;
 const LB={list:[],i:0}, SK={kind:'card'};
 function renderSamples(){
@@ -506,13 +539,13 @@ function renderSamples(){
   if(!shown.length){ $('sGrid').innerHTML=`<div class="s-empty"><b>${k==='video'?'Video invites':'Wedding posters'} are on their way.</b><span>New designs are added here soon. Till then, pick a wedding card — you can edit it the same way.</span><button type="button" class="btn alt" onclick="document.querySelector('.kinds [data-k=card]').click()">See wedding cards</button></div>`; return; }
   if(k==='video'){ $('sGrid').replaceChildren(...shown.map(t=>{ const fig=document.createElement('figure');
       fig.innerHTML=t.poster?`<img src="videos/${t.poster}" loading="lazy" alt="${t.name} video invite">`:`<video src="videos/${t.file}#t=1" muted playsinline preload="metadata" aria-label="${t.name} video invite"></video>`;
-      fig.insertAdjacentHTML('beforeend',`<span class="s-play" aria-hidden="true">▶</span><figcaption><b>${t.name}</b><span>${REL_ICON[t.religion]||'🎬'} Video invite</span></figcaption>`);
+      fig.insertAdjacentHTML('beforeend',`<span class="s-play" aria-hidden="true">${ICON.play}</span><figcaption><b>${t.name}</b><span>${REL_NAME[t.religion]||'Video invite'}</span></figcaption>`);
       fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label',t.name+', edit this video');
       fig.onclick=()=>openVideo(t.id); fig.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openVideo(t.id); } };
       return fig; })); return; }
   $('sGrid').replaceChildren(...shown.map(t=>{
     const n=t.id, fig=document.createElement('figure');
-    fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="${t.name||'Sample'} wedding ${noun}"><figcaption><b>${t.name||'Sample '+n}</b><span>${REL_ICON[t.religion]||''} ${noun[0].toUpperCase()+noun.slice(1)} ${String(n).replace(/\D/g,'')*1}</span></figcaption>`;
+    fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="${t.name||'Sample'} wedding ${noun}"><figcaption><b>${t.name||'Sample '+n}</b><span>${REL_NAME[t.religion]||''}</span></figcaption>`;
     fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label',(t.name||'Card '+n)+', open preview'); fig.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fig.onclick(); } };
     fig.onclick=()=>{ LB.list=shown; LB.i=shown.indexOf(t); $('lbImg').src=CARD(n); $('lbName').textContent=t.name||''; $('lbImg').dataset.n=n; $('lbDl').href=CARD(n); $('lbDl').download=`sample-card-${n}.jpg`; $('lightbox').classList.remove('hidden'); };
     return fig; }));
@@ -520,6 +553,8 @@ function renderSamples(){
 $('sFilter').onchange=renderSamples;
 document.querySelectorAll('.kinds button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.kinds button').forEach(x=>{ x.setAttribute('aria-pressed',x===b); x.setAttribute('aria-selected',x===b); }); SK.kind=b.dataset.k; renderSamples(); });
 renderSamples();
+function goHash(){ const k={'#cards':'card','#posters':'poster','#videos':'video'}[location.hash]; if(!k) return; document.querySelector(`.kinds [data-k=${k}]`).click(); $('samples').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+addEventListener('hashchange',goHash); goHash();
 function lbStep(d){ if(!LB.list.length) return; LB.i=(LB.i+d+LB.list.length)%LB.list.length; const t=LB.list[LB.i], n=t.id; $('lbImg').src=CARD(n); $('lbName').textContent=t.name||''; $('lbImg').dataset.n=n; $('lbDl').href=CARD(n); $('lbDl').download=`sample-card-${n}.jpg`; }
 $('lbPrev').onclick=e=>{e.stopPropagation(); lbStep(-1);}; $('lbNext').onclick=e=>{e.stopPropagation(); lbStep(1);};
 document.addEventListener('keydown',e=>{ if($('lightbox').classList.contains('hidden')) return; if(e.key==='Escape') $('lightbox').classList.add('hidden'); if(e.key==='ArrowLeft') lbStep(-1); if(e.key==='ArrowRight') lbStep(1); });
@@ -676,12 +711,12 @@ function pickerRow(f,inp){
   const row=document.createElement('div'); row.className='ed-pick'; let any=false;
   if(isDateKey(f)){ const g=dateGroup(f[0]);
     if(!buildForm.dateShown.has(g)){ buildForm.dateShown.add(g); any=true;
-      row.insertAdjacentHTML('beforeend',`<label>📅 Pick date<input type="date"></label>`);
+      row.insertAdjacentHTML('beforeend',`<label>${ICON.calendar}Pick date<input type="date"></label>`);
       row.lastChild.querySelector('input').onchange=e=>{ if(!e.target.value) return; const d=new Date(e.target.value+'T00:00');
         ED.fields.filter(x=>isDateKey(x)&&dateGroup(x[0])===g).forEach(x=>{ const v=fillDate(ED.vals[x[0]]||x[2],d); ED.vals[x[0]]=v; const el=$('ed_'+x[0]); if(el) el.value=v; });
         drawEditor(); }; } }
   if(isTimeKey(f)){ any=true;
-    row.insertAdjacentHTML('beforeend',`<label>🕒 Pick time<input type="time"></label>`);
+    row.insertAdjacentHTML('beforeend',`<label>${ICON.clock}Pick time<input type="time"></label>`);
     row.lastChild.querySelector('input').onchange=e=>{ if(!e.target.value) return; const v=fillTime(ED.vals[f[0]]||f[2],e.target.value); ED.vals[f[0]]=v; inp.value=v; drawEditor(); }; }
   return any?row:null;
 }
@@ -874,8 +909,8 @@ function veDraw(){
   if(veVid.duration){ $('veSeek').value=Math.round(now/veVid.duration*1000); $('veTime').textContent=veFmt(now)+' / '+veFmt(veVid.duration); }
 }
 function veLoop(){ veDraw(); if(!veVid.paused&&!veVid.ended) VE.raf=requestAnimationFrame(veLoop); }
-veVid.onplay=()=>{ $('vePlay').textContent='❚❚'; $('vePlay').setAttribute('aria-label','Pause'); veLoop(); };
-veVid.onpause=()=>{ $('vePlay').textContent='▶'; $('vePlay').setAttribute('aria-label','Play'); veDraw(); };
+veVid.onplay=()=>{ $('vePlay').innerHTML=ICON.pause; $('vePlay').setAttribute('aria-label','Pause'); veLoop(); };
+veVid.onpause=()=>{ $('vePlay').innerHTML=ICON.play; $('vePlay').setAttribute('aria-label','Play'); veDraw(); };
 $('vePlay').onclick=()=>{ if(VE.rec) return; veVid.muted=false; veVid.paused?veVid.play():veVid.pause(); };
 $('veSeek').oninput=e=>{ if(VE.rec||!veVid.duration) return; veVid.currentTime=e.target.value/1000*veVid.duration; };
 // drag a visible text to move it
@@ -896,9 +931,9 @@ $('veMake').onclick=async()=>{
   const chunks=[]; const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5e6}); VE.rec=rec;
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{ VE.rec=null; VE.blob=new Blob(chunks,{type:mime.split(';')[0]}); ['veMake','veReset','veOther','vePlay'].forEach(i=>$(i).disabled=false); $('veWa').disabled=false;
-    $('veStatus').textContent='✅ Your video is ready. It has been downloaded — you can also share it on WhatsApp.'; saveBlob(VE.blob,veSlug()+'.'+(mime.includes('mp4')?'mp4':'webm')); };
+    $('veStatus').textContent='Your video is ready. It has been downloaded — you can also share it on WhatsApp.'; saveBlob(VE.blob,veSlug()+'.'+(mime.includes('mp4')?'mp4':'webm')); };
   ['veMake','veReset','veOther','vePlay'].forEach(i=>$(i).disabled=true); $('veWa').disabled=true;
-  $('veStatus').hidden=false; $('veStatus').textContent='🎬 Making your video… keep this tab open until it finishes.';
+  $('veStatus').hidden=false; $('veStatus').textContent='Making your video… keep this tab open until it finishes.';
   veVid.pause(); veVid.currentTime=0; veVid.muted=false; await new Promise(r=>veVid.addEventListener('seeked',r,{once:true}));
   veVid.onended=()=>{ rec.state==='recording'&&rec.stop(); veVid.onended=null; };
   rec.start(); veVid.play();
