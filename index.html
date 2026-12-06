@@ -395,6 +395,18 @@ footer{color:var(--muted)}
   .s-count{display:none}
   .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .s-grid figcaption b{font-size:15px}}
+
+/* ===== Background: a mehndi mandala glowing behind the hero arch, a jaali lattice under the page ===== */
+body{background:var(--pista) url(assets/bg-jaali.svg) 0 0/48px 48px}
+.hero{background:
+  radial-gradient(circle at 76% 48%,#F2A71B33 0,#F2A71B12 22%,transparent 44%),
+  url(assets/bg-mandala.svg) 76% 48%/min(980px,130vw) no-repeat,
+  radial-gradient(ellipse at 20% 0%,#2A4C39 0,transparent 60%),
+  var(--henna)}
+@media (max-width:860px){.hero{background:
+  radial-gradient(circle at 50% 78%,#F2A71B33 0,#F2A71B12 24%,transparent 48%),
+  url(assets/bg-mandala.svg) 50% 78%/min(760px,170vw) no-repeat,
+  var(--henna)}}
 </style>
 </head>
 <body>
