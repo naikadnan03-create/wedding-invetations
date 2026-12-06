@@ -398,15 +398,31 @@ footer{color:var(--muted)}
 
 /* ===== Background: a mehndi mandala glowing behind the hero arch, a jaali lattice under the page ===== */
 body{background:var(--pista) url(assets/bg-jaali.svg) 0 0/48px 48px}
-.hero{background:
-  radial-gradient(circle at 76% 48%,#F2A71B33 0,#F2A71B12 22%,transparent 44%),
-  url(assets/bg-mandala.svg) 76% 48%/min(980px,130vw) no-repeat,
-  radial-gradient(ellipse at 20% 0%,#2A4C39 0,transparent 60%),
-  var(--henna)}
-@media (max-width:860px){.hero{background:
-  radial-gradient(circle at 50% 78%,#F2A71B33 0,#F2A71B12 24%,transparent 48%),
-  url(assets/bg-mandala.svg) 50% 78%/min(760px,170vw) no-repeat,
-  var(--henna)}}
+.hero{position:relative;isolation:isolate;overflow:clip;
+  background:radial-gradient(ellipse at 20% 0%,#2A4C39 0,transparent 60%),var(--henna)}
+/* the mandala and its glow are layers of their own so they can move */
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;left:76%;top:48%;translate:-50% -50%;aspect-ratio:1;pointer-events:none}
+.hero::before{width:min(980px,130vw);background:url(assets/bg-mandala.svg) center/contain no-repeat;
+  animation:mandalaIn 1.8s cubic-bezier(.2,.7,.2,1) .2s both,mandalaSpin 240s linear 2s infinite}
+.hero::after{width:min(820px,110vw);background:radial-gradient(circle,#F2A71B38 0,#F2A71B14 32%,transparent 64%);
+  animation:mandalaIn 1.8s ease-out both,diya 6s ease-in-out 2s infinite alternate}
+@keyframes mandalaIn{from{opacity:0;scale:.8}}
+@keyframes mandalaSpin{to{rotate:360deg}}
+@keyframes diya{to{opacity:.6;scale:1.06}}
+@media (max-width:860px){
+  .hero::before,.hero::after{left:50%;top:78%}
+  .hero::before{width:min(760px,170vw)}
+  .hero::after{width:min(640px,140vw)}}
+/* sample cards arrive one after another as they scroll in, and again when you switch tabs */
+.reveal-on .s-grid figure:not(.seen){opacity:0}
+.s-grid figure.seen{animation:cardIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cardIn{from{opacity:0;translate:0 22px;scale:.96}}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.s-grid figure.seen{animation:none!important}}
+/* Load more: under the gallery, centred */
+.s-more{display:flex;flex-direction:column;align-items:center;gap:8px;margin:28px 0 8px}
+.s-more[hidden]{display:none}
+.s-more .btn{padding:12px 32px;box-shadow:0 0 0 2px var(--henna) inset}
+.s-more span{color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -464,6 +480,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',card:'templates/'})[KIND_OF(n)
       <option value="general">General</option>
     </select></div>
   <div class="s-grid" id="sGrid"></div>
+  <div class="s-more" id="sMore" hidden><button type="button" class="btn alt" id="sMoreBtn">Load more cards</button><span id="sMoreNote"></span></div>
 </section>
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Card preview"><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous card">‹</button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next card">›</button><div style="text-align:center"><p id="lbName" class="lb-name"></p><img id="lbImg" alt="Sample card">
   <div class="actions"><a class="btn gold" id="lbDl" download><i class="ic" data-ic="download" aria-hidden="true"></i>Download</a><button class="btn gold" id="lbUse"><i class="ic" data-ic="pen" aria-hidden="true"></i><span id="lbUseTxt">Edit this card</span></button><button class="btn alt" id="lbClose" style="color:#fff;border-color:#fff"><i class="ic" data-ic="x" aria-hidden="true"></i>Close</button></div></div></div>
@@ -541,10 +558,17 @@ const $ = id => document.getElementById(id);
 const REL_ICON = {hindu:'',muslim:'',christian:'',general:''};
 const REL_NAME = {hindu:'Hindu',muslim:'Nikah',christian:'Christian',general:'Any wedding'};
 const editId = n => ITEM(n).useInstead || n;
-const LB={list:[],i:0}, SK={kind:'card'};
-function renderSamples(){
+const LB={list:[],i:0}, SK={kind:'card',limit:0};
+const PAGE={card:10,poster:4};   // how many designs show at first, and how many each "Load more" adds
+function renderSamples(more){
   const k=SK.kind, shown=(k==='poster'?POSTERS:k==='video'?VIDEOS:TEMPLATES).filter(t=>t.inPicker!==false);
   const noun={card:'card',poster:'poster',video:'video'}[k];
+  const per=PAGE[k]||Infinity, before=more===true?Math.min(SK.limit,shown.length):0;
+  SK.limit=more===true?SK.limit+per:per;
+  const upto=Math.min(SK.limit,shown.length);
+  $('sMore').hidden=!(upto<shown.length);
+  $('sMoreBtn').textContent=`Load more ${noun}s`;
+  $('sMoreNote').textContent=`${upto} of ${shown.length} shown`;
   $('sCount').textContent=shown.length?shown.length+' designs':'';
   $('sHint').textContent=k==='video'?'Tap any video to put your names on it.':`Tap any ${noun}, then press “Edit this ${noun}”.`;
   $('lbUseTxt').textContent=`Edit this ${noun}`;
@@ -555,14 +579,17 @@ function renderSamples(){
       fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label',t.name+', edit this video');
       fig.onclick=()=>openVideo(t.id); fig.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openVideo(t.id); } };
       return fig; })); return; }
-  $('sGrid').replaceChildren(...shown.map(t=>{
+  const figs=shown.slice(before,upto).map(t=>{
     const n=t.id, fig=document.createElement('figure');
     fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="${t.name||'Sample'} wedding ${noun}"><figcaption><b>${t.name||'Sample '+n}</b><span>${REL_NAME[t.religion]||''}</span></figcaption>`;
     fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label',(t.name||'Card '+n)+', open preview'); fig.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fig.onclick(); } };
     fig.onclick=()=>{ LB.list=shown; LB.i=shown.indexOf(t); $('lbImg').src=CARD(n); $('lbName').textContent=t.name||''; $('lbImg').dataset.n=n; $('lbDl').href=CARD(n); $('lbDl').download=`sample-card-${n}.jpg`; $('lightbox').classList.remove('hidden'); };
-    return fig; }));
+    return fig; });
+  if(before){ $('sGrid').append(...figs); figs[0]&&figs[0].focus({preventScroll:true}); }
+  else $('sGrid').replaceChildren(...figs);
 }
-$('sFilter').onchange=renderSamples;
+$('sMoreBtn').onclick=()=>renderSamples(true);
+$('sFilter').onchange=()=>renderSamples();
 document.querySelectorAll('.kinds button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.kinds button').forEach(x=>{ x.setAttribute('aria-pressed',x===b); x.setAttribute('aria-selected',x===b); }); SK.kind=b.dataset.k; renderSamples(); });
 renderSamples();
 function goHash(){ const k={'#cards':'card','#posters':'poster','#videos':'video'}[location.hash]; if(!k) return; document.querySelector(`.kinds [data-k=${k}]`).click(); $('samples').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
@@ -1023,6 +1050,21 @@ if (window.Motion && !RM){
   arch.addEventListener('pointerleave',()=>{ if(!drag) v.style.transform=''; });
   // save battery: pause when the hero is off screen
   new IntersectionObserver(([en])=>{ if(still||drag) return; en.isIntersecting?v.play().catch(()=>{}):v.pause(); }).observe(v);
+})();
+</script>
+
+<!-- ================= SAMPLE CARDS: staggered entrance as cards scroll into view or the grid is re-rendered ================= -->
+<script>
+(()=>{
+  const g=document.getElementById('sGrid');
+  if(!g || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('reveal-on');
+  const io=new IntersectionObserver(es=>{ let i=0;
+    es.forEach(e=>{ if(!e.isIntersecting) return;
+      e.target.style.animationDelay=Math.min(i++,8)*70+'ms'; e.target.classList.add('seen'); io.unobserve(e.target); });
+  },{rootMargin:'0px 0px -6% 0px'});
+  const watch=()=>g.querySelectorAll('figure:not(.seen)').forEach(f=>io.observe(f));
+  new MutationObserver(watch).observe(g,{childList:true}); watch();
 })();
 </script>
 </body>
