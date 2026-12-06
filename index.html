@@ -575,13 +575,13 @@ function renderSamples(more){
   if(!shown.length){ $('sGrid').innerHTML=`<div class="s-empty"><b>${k==='video'?'Video invites':'Wedding posters'} are on their way.</b><span>New designs are added here soon. Till then, pick a wedding card — you can edit it the same way.</span><button type="button" class="btn alt" onclick="document.querySelector('.kinds [data-k=card]').click()">See wedding cards</button></div>`; return; }
   if(k==='video'){ $('sGrid').replaceChildren(...shown.map(t=>{ const fig=document.createElement('figure');
       fig.innerHTML=t.poster?`<img src="videos/${t.poster}" loading="lazy" alt="${t.name} video invite">`:`<video src="videos/${t.file}#t=1" muted playsinline preload="metadata" aria-label="${t.name} video invite"></video>`;
-      fig.insertAdjacentHTML('beforeend',`<span class="s-play" aria-hidden="true">${ICON.play}</span><figcaption><b>${t.name}</b><span>${REL_NAME[t.religion]||'Video invite'}</span></figcaption>`);
+      fig.insertAdjacentHTML('beforeend',`<span class="s-play" aria-hidden="true">${ICON.play}</span><figcaption><b>${t.name}</b></figcaption>`);
       fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label',t.name+', edit this video');
       fig.onclick=()=>openVideo(t.id); fig.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openVideo(t.id); } };
       return fig; })); return; }
   const figs=shown.slice(before,upto).map(t=>{
     const n=t.id, fig=document.createElement('figure');
-    fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="${t.name||'Sample'} wedding ${noun}"><figcaption><b>${t.name||'Sample '+n}</b><span>${REL_NAME[t.religion]||''}</span></figcaption>`;
+    fig.innerHTML=`<img src="${CARD(n)}" loading="lazy" alt="${t.name||'Sample'} wedding ${noun}"><figcaption><b>${t.name||'Sample '+n}</b></figcaption>`;
     fig.tabIndex=0; fig.setAttribute('role','button'); fig.setAttribute('aria-label',(t.name||'Card '+n)+', open preview'); fig.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fig.onclick(); } };
     fig.onclick=()=>{ LB.list=shown; LB.i=shown.indexOf(t); $('lbImg').src=CARD(n); $('lbName').textContent=t.name||''; $('lbImg').dataset.n=n; $('lbDl').href=CARD(n); $('lbDl').download=`sample-card-${n}.jpg`; $('lightbox').classList.remove('hidden'); };
     return fig; });
