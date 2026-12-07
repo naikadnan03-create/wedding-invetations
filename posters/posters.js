@@ -10,7 +10,12 @@
       Fields na do to bhi poster khulega: "Erase an area" + "Add text" se sab badal sakte hain.
 */
 const POSTERS = [
-  // {id:'p01', name:'Marigold Welcome Board', religion:'hindu', file:'poster-01.jpg'},
+  {id:'p01', name:'Rose Garden Welcome', religion:'hindu', file:'1796566141063.png'},
+  {id:'p02', name:'Marigold Lantern Welcome', religion:'hindu', file:'1796566183920.png'},
+  {id:'p03', name:'Ivory Gold Arch', religion:'hindu', file:'1796566207198.png'},
+  {id:'p04', name:'Blush Ganesh Arch', religion:'hindu', file:'1796566235255.png'},
+  {id:'p05', name:'Pink Reception Welcome', religion:'general', file:'1796566259982.png'},
+  // {id:'p06', name:'Marigold Welcome Board', religion:'hindu', file:'poster-06.jpg'},
 ];
 const POSTER_FIELDS = {
   // p01: [
