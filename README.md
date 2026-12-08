@@ -27,3 +27,28 @@ The samples section has three tabs: **Wedding cards**, **Wedding posters** and *
   Visitors type their names, drag texts into place and press **Make my video**; the browser records the result (MP4 in Chrome/Edge, WebM elsewhere) with its sound.
 
 Until a tab has samples, it shows a short "on their way" note.
+
+## Other invitations (birthday, cricket, baby shower …)
+
+New tab **Other invitations** with a category filter. Every category has its own folder inside `invitations/`:
+
+```
+invitations/
+  birthday/  cricket/  baby-shower/  anniversary/  housewarming/
+  aqiqah/  engagement/  graduation/  corporate-event/  festival-party/
+  invitations.js   <- list of categories + designs
+  fields.js        <- live-edit boxes for each design
+```
+
+### Naya design add karna (same category me)
+1. Image us category ke folder me daalo, jaise `invitations/birthday/birthday-02.jpg`
+2. `invitations/invitations.js` ke `INVITES` me line jodo:
+   ```js
+   {id:'i11', name:'Pink Princess Birthday', cat:'birthday', file:'birthday/birthday-02.jpg'},
+   ```
+3. (Optional) `invitations/fields.js` me `'i11':[ ... ]` jodo taaki naam/date/venue live edit ho. Na do to bhi **Erase an area + Add text** se edit hoga.
+
+### Nayi category add karna
+1. `invitations/<new-category>/` folder banao aur usme image daalo.
+2. `INVITE_CATS` me line jodo: `{id:'new-category', name:'Display Name', icon:'🎉'},`
+3. `INVITES` me us category ka design jodo (`cat:'new-category'`).
