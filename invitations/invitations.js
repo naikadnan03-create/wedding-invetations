@@ -31,4 +31,12 @@ const INVITES = [
   {id:'i08', name:'Navy Gold Graduation', cat:'graduation', file:'graduation/graduation-01.jpg'},
   {id:'i09', name:'Blue Chart Grand Opening', cat:'corporate-event', file:'corporate-event/corporate-event-01.jpg'},
   {id:'i10', name:'Rangoli Festival Night', cat:'festival-party', file:'festival-party/festival-party-01.jpg'},
+  {id:'i11', name:'Cricket Call 1', cat:'cricket', file:'cricket/Cricket%2002%20(1).jpg'},
+  {id:'i12', name:'Cricket Call 2', cat:'cricket', file:'cricket/Cricket%2002%20(2).jpg'},
+  {id:'i13', name:'Cricket Call 3', cat:'cricket', file:'cricket/Cricket%2002%20(3).jpg'},
+  {id:'i14', name:'Cricket Call 4', cat:'cricket', file:'cricket/Cricket%2002%20(4).jpg'},
+  {id:'i15', name:'Cricket Call 5', cat:'cricket', file:'cricket/Cricket%2002%20(5).jpg'},
+  {id:'i16', name:'Cricket Call 6', cat:'cricket', file:'cricket/Cricket%2002%20(6).jpg'},
+  {id:'i17', name:'Cricket Call 7', cat:'cricket', file:'cricket/Cricket%2002%20(7).jpg'},
+  {id:'i18', name:'Cricket Call 8', cat:'cricket', file:'cricket/Cricket%2002%20(8).jpg'},
 ];
