@@ -665,7 +665,13 @@ function fieldColours(f,fallbackInk){
     inside.sort((a,b)=>dist(b,paper)-dist(a,paper));
     const top=inside.slice(0,Math.max(1,Math.ceil(inside.length*.06)));
     const avg=[0,1,2].map(c=>Math.round(top.reduce((s,p)=>s+p[c],0)/top.length));
-    if(dist(avg,paper)>70) ink=avg; }
+    if(dist(avg,paper)>70) ink=avg;
+    if(ED.cdata){   // with a text-free copy: the letters are exactly what differs from it; take their usual colour
+      const {cdata}=ED, px=[]; let max=0;
+      for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++){ const i=(y*w+x)*4, o=[data[i],data[i+1],data[i+2]], d=dist(o,[cdata[i],cdata[i+1],cdata[i+2]]);
+        if(d>60){ px.push([o,d]); if(d>max) max=d; } }
+      const letters=px.filter(p=>p[1]>max*.55).map(p=>p[0]);
+      if(letters.length>20) ink=[0,1,2].map(c=>median(letters.map(p=>p[c]))); } }
   const fb = fallbackInk || (lum(paper)<110?'#f6e7c8':'#5c1428');
   const top=paperAround(x0,y0,x1,y1,'top'), bot=paperAround(x0,y0,x1,y1,'bot');
   return {paper:hex(paper), ink: ink?hex(ink):fb, top:hex(top), bot:hex(bot)};
@@ -679,7 +685,11 @@ async function openEditor(id){
   await Promise.all([...new Set(['Great Vibes','Cormorant Garamond',...fields.map(f=>DEF_FONT[f[7]])])].filter(Boolean).map(useFont));
   const w=img.naturalWidth,h=img.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h;
   const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0);
-  ED = {id,img,w,h,fields,k:Math.max(1,1400/w),data:x.getImageData(0,0,w,h).data,texts:[],erased:[],sel:null};
+  // text-free copy of the design (optional): old text is lifted out with it instead of a cover box
+  let clean=null;
+  if(ITEM(id).clean){ try{ clean = await (imgCache['clean:'+id] ||= loadImg(CARD(id).replace(ITEM(id).file,ITEM(id).clean))); }catch{ console.warn('Clean image not found for',id); } }
+  ED = {id,img,clean,w,h,fields,k:Math.max(1,1400/w),data:x.getImageData(0,0,w,h).data,texts:[],erased:[],sel:null};
+  if(clean){ x.drawImage(clean,0,0); ED.cdata=x.getImageData(0,0,w,h).data; }
   ED.cols = Object.fromEntries(fields.map(f=>[f[0],fieldColours(f,FIELD_INK[id])]));
   fields.forEach(f=>{ if(f[8]) ED.cols[f[0]]={...ED.cols[f[8]]}; });   // father line: same ink & paper as the name above it
   resetValues();
@@ -837,6 +847,15 @@ function selectText(id){ ED.sel=id; document.querySelectorAll('#edTexts .ed-item
 /* ---- drawing ---- */
 let drawPending=false;
 function scheduleDraw(){ if(drawPending) return; drawPending=true; requestAnimationFrame(()=>{ drawPending=false; drawEditor(); }); }
+// paint the text-free copy over a field (and its outline / glow), but never over another field's box
+function lift(ctx,f){
+  const [key,, ,x0,y0,x1,y1]=f, p=Math.max(5,Math.round((y1-y0)*.1)), X0=Math.max(0,x0-p),Y0=Math.max(0,y0-p),X1=Math.min(ED.w,x1+p),Y1=Math.min(ED.h,y1+p);
+  ctx.save(); ctx.beginPath(); ctx.rect(X0,Y0,X1-X0,Y1-Y0);
+  ED.fields.forEach(o=>{ if(o[0]===key||!o[2]) return; const [, , ,a,b,c,d]=o;
+    if(a<X1&&c>X0&&b<Y1&&d>Y0){ const ia=Math.max(a,X0),ib=Math.max(b,Y0),ic=Math.min(c,X1),id=Math.min(d,Y1);
+      if(!(ia<=x0&&ic>=x1&&ib<=y0&&id>=y1)) ctx.rect(ia,ib,ic-ia,id-ib); } });
+  ctx.clip('evenodd'); ctx.drawImage(ED.clean,X0,Y0,X1-X0,Y1-Y0,X0,Y0,X1-X0,Y1-Y0); ctx.restore();
+}
 function cover(ctx,x0,y0,x1,y1,paper,top,bot){
   ctx.save(); ctx.fillStyle=paper;
   if(top&&bot&&top!==bot){ const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,top); g.addColorStop(1,bot); ctx.fillStyle=g; } ctx.filter='blur(3px)'; ctx.fillRect(x0-6,y0-5,x1-x0+12,y1-y0+10);
@@ -853,7 +872,8 @@ function drawEditor(forExport=false){
     const [key,,orig,x0,y0,x1,y1,kind]=f, val=vals[key]??'', st=style[key];
     const styled = st.font!==DEF_FONT[kind] || st.scale!==100 || st.color!==cols[key].ink;
     if(val===orig && !styled) return;          // untouched: keep the printed original
-    if(orig) cover(ctx,x0,y0,x1,y1,cols[key].paper,cols[key].top,cols[key].bot);
+    if(orig&&ED.clean) lift(ctx,f);
+    else if(orig) cover(ctx,x0,y0,x1,y1,cols[key].paper,cols[key].top,cols[key].bot);
     const o=ED.off[key]||{dx:0,dy:0}, X0=x0+o.dx,Y0=y0+o.dy,X1=x1+o.dx,Y1=y1+o.dy;
     if(!orig&&f[8]&&val) cover(ctx,X0+10,Y0,X1-10,Y1,cols[key].paper);   // added father line: clean strip behind it
     drawField(ctx,val,X0,Y0,X1,Y1,kind,st);

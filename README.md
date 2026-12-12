@@ -52,3 +52,11 @@ invitations/
 1. `invitations/<new-category>/` folder banao aur usme image daalo.
 2. `INVITE_CATS` me line jodo: `{id:'new-category', name:'Display Name', icon:'🎉'},`
 3. `INVITES` me us category ka design jodo (`cat:'new-category'`).
+
+### Clean (bina text) copy — photo wale designs ke liye
+Photo wale posters par purana text blur box se dhakne ki jagah ek **saaf copy** se hatta hai.
+Design ki bina-text wali image `invitations/<category>/clean/` me rakho aur `INVITES` ki line me `clean` jodo:
+```js
+{id:'i11', name:'Cricket Call 1', cat:'cricket', file:'cricket/Cricket%2002%20(1).jpg', clean:'cricket/clean/cricket-1-clean.jpg'},
+```
+Saaf copy me sirf `fields.js` wale boxes ka text hata ho; baaki design bilkul original jaisa rahe.
