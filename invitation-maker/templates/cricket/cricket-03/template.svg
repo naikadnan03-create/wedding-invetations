@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="736" height="1104" viewBox="0 0 736 1104" data-template="cricket-03">
+  <title>Cricket Is More Than A Game</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="736" height="1104" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="headline" data-label="Headline" data-default="CRICKET" data-align="left" data-box-width="422.28" data-max-lines="1" data-font-size="124.8" data-min-font-size="50" data-editable="true" transform="translate(233 128) scale(1.08 1)" font-family="Anton" font-size="124.8" font-weight="400" font-style="normal" fill="#ECECEC" xml:space="preserve">
+      <tspan x="-195.5" y="39.2">CRICKET</tspan>
+    </text>
+    <text id="subheadline" data-label="Sub-headline" data-default="IS MORE THAN
+A GAME" data-align="left" data-box-width="400" data-max-lines="2" data-font-size="70.32" data-min-font-size="28" data-editable="true" transform="translate(232 263)" font-family="Anton" font-size="70.32" font-weight="400" font-style="normal" fill="#F5C518" xml:space="preserve">
+      <tspan x="-200" y="-22.81">IS MORE THAN</tspan>
+      <tspan x="-200" y="66.99">A GAME</tspan>
+    </text>
+    <text id="tagline" data-label="Tagline" data-default="IT'S PASSION. IT'S EMOTION.
+IT'S OUR LIFE." data-align="left" data-box-width="330" data-max-lines="2" data-font-size="24.31" data-min-font-size="10" data-editable="true" transform="translate(200 369.5)" font-family="Roboto Condensed" font-size="24.31" font-weight="500" font-style="normal" fill="#F2F2F2" xml:space="preserve">
+      <tspan x="-165" y="-8.57">IT'S PASSION. IT'S EMOTION.</tspan>
+      <tspan x="-165" y="23.84">IT'S OUR LIFE.</tspan>
+    </text>
+    <text id="quote_open" data-label="Quote mark" data-default="“" data-align="center" data-box-width="34.03" data-max-lines="1" data-font-size="83.19" data-min-font-size="33" data-editable="false" transform="translate(586 406) scale(0.83 1)" font-family="Anton" font-size="83.19" font-weight="400" font-style="normal" fill="#F5C518" xml:space="preserve">
+      <tspan x="-19.29" y="26.13">“</tspan>
+    </text>
+    <text id="quote" data-label="Quote" data-default="TALENT
+WINS GAMES,
+BUT [[TEAMWORK]]
+WINS
+CHAMPIONSHIPS." data-align="center" data-box-width="160" data-max-lines="6" data-font-size="21.03" data-min-font-size="8" data-editable="true" transform="translate(648 448)" font-family="Roboto Condensed" font-size="21.03" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-33.48" y="-54.7">TALENT</tspan>
+      <tspan x="-58.82" y="-24.05">WINS GAMES,</tspan>
+      <tspan x="-70.76" y="6.61">BUT <tspan fill="#F5C518">TEAMWORK</tspan></tspan>
+      <tspan x="-22.79" y="37.26">WINS</tspan>
+      <tspan x="-77.72" y="67.92">CHAMPIONSHIPS.</tspan>
+    </text>
+    <text id="quote_close" data-label="Quote mark" data-default="”" data-align="center" data-box-width="29.6" data-max-lines="1" data-font-size="75.59" data-min-font-size="30" data-editable="false" transform="translate(696 561) scale(0.8 1)" font-family="Anton" font-size="75.59" font-weight="400" font-style="normal" fill="#F5C518" xml:space="preserve">
+      <tspan x="-17.49" y="23.75">”</tspan>
+    </text>
+    <text id="slogan" data-label="Slogan" data-default="PLAY HARD.  PLAY SMART.  [[PLAY TO WIN.]]" data-align="left" data-box-width="471.92" data-max-lines="1" data-font-size="35.26" data-min-font-size="14" data-editable="true" transform="translate(258 1028) scale(0.68 1)" font-family="Roboto Condensed" font-size="35.26" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-347" y="11.08">PLAY HARD.  PLAY SMART.  <tspan fill="#F5C518">PLAY TO WIN.</tspan></tspan>
+    </text>
+    <text id="footer_tagline" data-label="Footer tagline" data-default="LIVE CRICKET.
+[[LOVE CRICKET.]]" data-align="center" data-box-width="170" data-max-lines="2" data-font-size="29.07" data-min-font-size="12" data-editable="true" transform="translate(590 1060)" font-family="Barlow Condensed" font-size="29.07" font-weight="700" font-style="italic" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-70.32" y="-5.81">LIVE CRICKET.</tspan>
+      <tspan x="-73.66" y="24.08"><tspan fill="#F5C518">LOVE CRICKET.</tspan></tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,537 @@
+{
+  "id": "cricket-04",
+  "name": "Turf Box Cricket Tournament",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 736,
+    "height": 920
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "type": "text",
+      "editable": true,
+      "default": "TURF BOX",
+      "uppercase": true,
+      "left": 533,
+      "top": 87,
+      "width": 365,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 99.59,
+      "minFontSize": 40,
+      "scaleX": 0.91,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "right",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          389,
+          32,
+          697,
+          119
+        ]
+      }
+    },
+    {
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "type": "text",
+      "editable": true,
+      "default": "CRICKET",
+      "uppercase": true,
+      "left": 491,
+      "top": 211,
+      "width": 465,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 157.65,
+      "minFontSize": 63,
+      "scaleX": 0.9,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F4F4F4",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          288,
+          124,
+          697,
+          262
+        ]
+      }
+    },
+    {
+      "id": "title_line_3",
+      "label": "Title line 3",
+      "type": "text",
+      "editable": true,
+      "default": "TOURNAMENT",
+      "uppercase": true,
+      "left": 492.5,
+      "top": 311,
+      "width": 398,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 80.79,
+      "minFontSize": 32,
+      "scaleX": 1.04,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          288,
+          266,
+          697,
+          337
+        ]
+      }
+    },
+    {
+      "id": "subtitle",
+      "label": "Subtitle",
+      "type": "textarea",
+      "editable": true,
+      "default": "[[GET READY FOR THE ULTIMATE]]\nINDOOR CRICKET SHOWDOWN!",
+      "uppercase": true,
+      "left": 489,
+      "top": 376,
+      "width": 420,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 27.74,
+      "minFontSize": 11,
+      "scaleX": 1,
+      "lineHeight": 1.26,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "highlightColor": "#F2C230",
+      "maxLines": 2,
+      "maxHeight": 82,
+      "source": {
+        "originalTextBox": [
+          284,
+          345,
+          694,
+          404
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "editable": true,
+      "default": "11/05/25",
+      "left": 436,
+      "top": 440,
+      "width": 101,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 20.57,
+      "minFontSize": 8,
+      "scaleX": 1.49,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          361,
+          426,
+          488,
+          450
+        ]
+      }
+    },
+    {
+      "id": "timing",
+      "label": "Timing",
+      "type": "text",
+      "editable": true,
+      "default": "Timing 8am - 1pm",
+      "left": 438,
+      "top": 463,
+      "width": 154,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 14.06,
+      "minFontSize": 7,
+      "scaleX": 0.98,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          363,
+          456,
+          489,
+          471
+        ]
+      }
+    },
+    {
+      "id": "entry_fee_label",
+      "label": "Entry fee label",
+      "type": "text",
+      "editable": true,
+      "default": "Entry Fee",
+      "left": 636,
+      "top": 433,
+      "width": 127,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 26.04,
+      "minFontSize": 10,
+      "scaleX": 0.99,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          575,
+          423,
+          691,
+          448
+        ]
+      }
+    },
+    {
+      "id": "entry_fee",
+      "label": "Entry fee",
+      "type": "text",
+      "editable": true,
+      "default": "2500/-",
+      "left": 637,
+      "top": 465,
+      "width": 100,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 18.38,
+      "minFontSize": 7,
+      "scaleX": 1.26,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          575,
+          453,
+          655,
+          474
+        ]
+      }
+    },
+    {
+      "id": "rules",
+      "label": "Rules / details",
+      "type": "textarea",
+      "editable": true,
+      "default": "This is Open Age Category of Turf Cricket Tournament\n7 Main Players with 3 Substitute in Each Team\n7 Overs Per Innings\nTennis Ball Tournament\nMatches will be Conducted on Knockout Basis\nAdvance Payment Rs. 1000/- (Non-refundable)",
+      "left": 497,
+      "top": 581,
+      "width": 400,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 14.72,
+      "minFontSize": 7,
+      "scaleX": 1,
+      "lineHeight": 1.85,
+      "charSpacing": 0,
+      "textAlign": "right",
+      "fill": "#FFFFFF",
+      "maxLines": 7,
+      "maxHeight": 192,
+      "source": {
+        "originalTextBox": [
+          304,
+          498,
+          697,
+          667
+        ]
+      }
+    },
+    {
+      "id": "prize_1_label",
+      "label": "Prize 1 label",
+      "type": "text",
+      "editable": true,
+      "default": "First Prize",
+      "left": 374,
+      "top": 702,
+      "width": 174,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 25,
+      "minFontSize": 10,
+      "scaleX": 0.95,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          293,
+          690,
+          404,
+          710
+        ]
+      }
+    },
+    {
+      "id": "prize_1",
+      "label": "Prize 1",
+      "type": "text",
+      "editable": true,
+      "default": "5000 + Trophy",
+      "left": 377,
+      "top": 728,
+      "width": 178,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 24,
+      "minFontSize": 10,
+      "scaleX": 0.97,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          293,
+          718,
+          460,
+          742
+        ]
+      }
+    },
+    {
+      "id": "prize_2_label",
+      "label": "Prize 2 label",
+      "type": "text",
+      "editable": true,
+      "default": "Runner up",
+      "left": 613,
+      "top": 700,
+      "width": 173,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 23.62,
+      "minFontSize": 9,
+      "scaleX": 0.99,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          529,
+          690,
+          648,
+          713
+        ]
+      }
+    },
+    {
+      "id": "prize_2",
+      "label": "Prize 2",
+      "type": "text",
+      "editable": true,
+      "default": "3000 + Trophy",
+      "left": 614,
+      "top": 728,
+      "width": 179,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 24,
+      "minFontSize": 10,
+      "scaleX": 0.97,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          529,
+          718,
+          695,
+          742
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "Venue",
+      "type": "textarea",
+      "editable": true,
+      "default": "Velammal Sports Academy, Ambal Nagar,\nPallikaranai, Chennai",
+      "left": 486,
+      "top": 790,
+      "width": 420,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 19.02,
+      "minFontSize": 8,
+      "scaleX": 1,
+      "lineHeight": 1.09,
+      "charSpacing": 0,
+      "textAlign": "right",
+      "fill": "#1C1A4F",
+      "maxLines": 2,
+      "maxHeight": 50,
+      "source": {
+        "originalTextBox": [
+          286,
+          770,
+          695,
+          811
+        ]
+      }
+    },
+    {
+      "id": "invite_line",
+      "label": "Invitation line",
+      "type": "text",
+      "editable": true,
+      "default": "Join us for an exciting day of cricketing action!",
+      "left": 498,
+      "top": 836,
+      "width": 426,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 18.05,
+      "minFontSize": 7,
+      "scaleX": 0.94,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "right",
+      "fill": "#F2C230",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          306,
+          828,
+          696,
+          847
+        ]
+      }
+    },
+    {
+      "id": "registration_label",
+      "label": "Registration label",
+      "type": "text",
+      "editable": true,
+      "default": "FOR REGISTRATION",
+      "uppercase": true,
+      "left": 547,
+      "top": 865,
+      "width": 318,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 20.28,
+      "minFontSize": 8,
+      "scaleX": 0.95,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "right",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          517,
+          856,
+          696,
+          871
+        ]
+      }
+    },
+    {
+      "id": "phone",
+      "label": "Phone numbers",
+      "type": "text",
+      "editable": true,
+      "default": "+91 81221 16402 | +91 90808 89863",
+      "left": 497,
+      "top": 887,
+      "width": 393,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 19.59,
+      "minFontSize": 8,
+      "scaleX": 1.02,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "right",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          363,
+          877,
+          696,
+          896
+        ]
+      }
+    }
+  ]
+}

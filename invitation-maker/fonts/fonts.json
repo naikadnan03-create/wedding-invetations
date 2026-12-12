@@ -1,0 +1,106 @@
+{
+ "Anton": {
+  "normal": [
+   400
+  ],
+  "italic": []
+ },
+ "Bebas Neue": {
+  "normal": [
+   400
+  ],
+  "italic": []
+ },
+ "Oswald": {
+  "normal": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ "Barlow Condensed": {
+  "normal": [
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ "Poppins": {
+  "normal": [
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   600,
+   700,
+   800,
+   900
+  ]
+ },
+ "Montserrat": {
+  "normal": [
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": [
+   700,
+   800,
+   900
+  ]
+ },
+ "Roboto Condensed": {
+  "normal": [
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "italic": [
+   600,
+   700,
+   800
+  ]
+ },
+ "Hind": {
+  "normal": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ "Teko": {
+  "normal": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ "Permanent Marker": {
+  "normal": [
+   400
+  ],
+  "italic": []
+ }
+}

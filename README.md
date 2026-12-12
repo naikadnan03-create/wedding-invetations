@@ -60,3 +60,7 @@ Design ki bina-text wali image `invitations/<category>/clean/` me rakho aur `INV
 {id:'i11', name:'Cricket Call 1', cat:'cricket', file:'cricket/Cricket%2002%20(1).jpg', clean:'cricket/clean/cricket-1-clean.jpg'},
 ```
 Saaf copy me sirf `fields.js` wale boxes ka text hata ho; baaki design bilkul original jaisa rahe.
+
+## Invitation Maker (cricket templates, layer wala editor)
+Folder `invitation-maker/` me 9 cricket templates hain jinme har text alag layer hai — background image kabhi nahi badalti, sirf text badalta hai.
+Site par kholo: `/invitation-maker/demo/` (poori jaankari `invitation-maker/README.md` me).

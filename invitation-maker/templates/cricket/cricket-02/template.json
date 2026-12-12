@@ -1,0 +1,408 @@
+{
+  "id": "cricket-02",
+  "name": "Cricket Match Prediction",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 736,
+    "height": 1104
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "type": "text",
+      "editable": true,
+      "default": "CRICKET",
+      "uppercase": true,
+      "left": 249.5,
+      "top": 88,
+      "width": 407,
+      "angle": -5,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 126.05,
+      "minFontSize": 50,
+      "scaleX": 1.03,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          60,
+          22,
+          446,
+          143
+        ]
+      }
+    },
+    {
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "type": "text",
+      "editable": true,
+      "default": "MATCH",
+      "uppercase": true,
+      "left": 241,
+      "top": 214,
+      "width": 481,
+      "angle": -5,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 177.24,
+      "minFontSize": 71,
+      "scaleX": 0.83,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F9C80E",
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          74,
+          130,
+          413,
+          284
+        ]
+      }
+    },
+    {
+      "id": "title_line_3",
+      "label": "Title line 3",
+      "type": "text",
+      "editable": true,
+      "default": "PREDICTION",
+      "uppercase": true,
+      "left": 226,
+      "top": 323,
+      "width": 543,
+      "angle": -5,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 126.61,
+      "minFontSize": 51,
+      "scaleX": 0.79,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          22,
+          256,
+          434,
+          381
+        ]
+      }
+    },
+    {
+      "id": "banner_text",
+      "label": "Red banner",
+      "type": "text",
+      "editable": true,
+      "default": "TODAY",
+      "uppercase": true,
+      "left": 259,
+      "top": 410,
+      "width": 235,
+      "angle": -5,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 92.26,
+      "minFontSize": 37,
+      "scaleX": 0.94,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          165,
+          366,
+          358,
+          447
+        ]
+      }
+    },
+    {
+      "id": "question_line_1",
+      "label": "Question line 1",
+      "type": "text",
+      "editable": true,
+      "default": "WHO WILL",
+      "uppercase": true,
+      "left": 177,
+      "top": 623,
+      "width": 247,
+      "angle": -4,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 67.96,
+      "minFontSize": 27,
+      "scaleX": 1.03,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#121A2E",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          56,
+          589,
+          302,
+          652
+        ]
+      }
+    },
+    {
+      "id": "question_line_2",
+      "label": "Question line 2",
+      "type": "text",
+      "editable": true,
+      "default": "WIN TODAY",
+      "uppercase": true,
+      "left": 219,
+      "top": 688,
+      "width": 314,
+      "angle": -4,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 80.09,
+      "minFontSize": 32,
+      "scaleX": 1.05,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          60,
+          645,
+          384,
+          724
+        ]
+      }
+    },
+    {
+      "id": "question_mark",
+      "label": "Question mark",
+      "type": "text",
+      "editable": false,
+      "default": "?",
+      "left": 410,
+      "top": 660,
+      "width": 61,
+      "angle": -4,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 131.18,
+      "minFontSize": 52,
+      "scaleX": 0.99,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F9C80E",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          386,
+          607,
+          441,
+          702
+        ]
+      }
+    },
+    {
+      "id": "cta_line_1",
+      "label": "Call to action line 1",
+      "type": "text",
+      "editable": true,
+      "default": "GET EXPERT MATCH",
+      "uppercase": true,
+      "left": 234,
+      "top": 741,
+      "width": 315,
+      "angle": -6,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 44.81,
+      "minFontSize": 18,
+      "scaleX": 0.95,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          91,
+          708,
+          379,
+          770
+        ]
+      }
+    },
+    {
+      "id": "cta_line_2",
+      "label": "Call to action line 2",
+      "type": "text",
+      "editable": true,
+      "default": "PREDICTIONS NOW!",
+      "uppercase": true,
+      "left": 245,
+      "top": 772,
+      "width": 333,
+      "angle": -6,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 48.27,
+      "minFontSize": 19,
+      "scaleX": 0.96,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFD23A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          91,
+          737,
+          399,
+          804
+        ]
+      }
+    },
+    {
+      "id": "slogan",
+      "label": "Slogan (yellow bar)",
+      "type": "text",
+      "editable": true,
+      "default": "DON'T JUST GUESS, [[PLAY SMART!]]",
+      "uppercase": true,
+      "left": 420,
+      "top": 995,
+      "width": 514,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 42.53,
+      "minFontSize": 17,
+      "scaleX": 1.01,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#141414",
+      "highlightColor": "#C8102E",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          170,
+          978,
+          670,
+          1013
+        ]
+      }
+    },
+    {
+      "id": "button_text",
+      "label": "Button text",
+      "type": "text",
+      "editable": true,
+      "default": "CLICK TO GET THE WINNING EDGE!",
+      "uppercase": true,
+      "left": 403,
+      "top": 1033,
+      "width": 367,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 30.25,
+      "minFontSize": 12,
+      "scaleX": 1.04,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          218,
+          1021,
+          589,
+          1043
+        ]
+      }
+    },
+    {
+      "id": "website",
+      "label": "Website",
+      "type": "text",
+      "editable": true,
+      "default": "www.[[khelooyar2]].com",
+      "left": 402.5,
+      "top": 1079,
+      "width": 397,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 30.92,
+      "minFontSize": 12,
+      "scaleX": 1.19,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "highlightColor": "#F9C80E",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          190,
+          1066,
+          613,
+          1095
+        ]
+      }
+    }
+  ]
+}

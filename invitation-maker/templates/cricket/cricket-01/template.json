@@ -1,0 +1,264 @@
+{
+  "id": "cricket-01",
+  "name": "Premier Cricket League – Tournament Call",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "event_type",
+      "label": "Event type",
+      "type": "text",
+      "editable": true,
+      "default": "TOURNAMENT CALL",
+      "uppercase": true,
+      "left": 539,
+      "top": 516,
+      "width": 883,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 34.29,
+      "minFontSize": 14,
+      "scaleX": 0.86,
+      "lineHeight": 1,
+      "charSpacing": 260,
+      "textAlign": "center",
+      "fill": "#F7F5F0",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          348,
+          503,
+          731,
+          527
+        ]
+      }
+    },
+    {
+      "id": "event_title",
+      "label": "Tournament name",
+      "type": "textarea",
+      "editable": true,
+      "default": "PREMIER\nCRICKET LEAGUE",
+      "uppercase": true,
+      "left": 540,
+      "top": 642.5,
+      "width": 900,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 73.93,
+      "minFontSize": 30,
+      "scaleX": 1,
+      "lineHeight": 1.12,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F8D248",
+      "maxLines": 3,
+      "maxHeight": 222,
+      "source": {
+        "originalTextBox": [
+          236,
+          567,
+          842,
+          713
+        ]
+      }
+    },
+    {
+      "id": "match_format",
+      "label": "Format",
+      "type": "text",
+      "editable": true,
+      "default": "T20  •  LEATHER BALL",
+      "uppercase": true,
+      "left": 540,
+      "top": 771,
+      "width": 982,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 35.21,
+      "minFontSize": 14,
+      "scaleX": 0.88,
+      "lineHeight": 1,
+      "charSpacing": 150,
+      "textAlign": "center",
+      "fill": "#F7F5F0",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          345,
+          756,
+          735,
+          782
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "editable": true,
+      "default": "SUNDAY, 22 MARCH 2026",
+      "uppercase": true,
+      "left": 539.5,
+      "top": 851,
+      "width": 929,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 34.32,
+      "minFontSize": 14,
+      "scaleX": 0.95,
+      "lineHeight": 1,
+      "charSpacing": 90,
+      "textAlign": "center",
+      "fill": "#F7F5F0",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          312,
+          836,
+          767,
+          867
+        ]
+      }
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "type": "text",
+      "editable": true,
+      "default": "Match starts 7:00 AM",
+      "left": 539.5,
+      "top": 907,
+      "width": 844,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 35.21,
+      "minFontSize": 14,
+      "scaleX": 1.02,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F7F5F0",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          354,
+          892,
+          725,
+          918
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "Venue",
+      "type": "textarea",
+      "editable": true,
+      "default": "Gandhi Ground, Malvan",
+      "left": 539,
+      "top": 987,
+      "width": 868,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 33.37,
+      "minFontSize": 13,
+      "scaleX": 1.01,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F7F5F0",
+      "maxLines": 2,
+      "maxHeight": 72,
+      "source": {
+        "originalTextBox": [
+          338,
+          971,
+          739,
+          1002
+        ]
+      }
+    },
+    {
+      "id": "entry_fee",
+      "label": "Entry fee",
+      "type": "text",
+      "editable": true,
+      "default": "Team entry fee: ₹2,500",
+      "left": 539.5,
+      "top": 1066,
+      "width": 895,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 31.22,
+      "minFontSize": 12,
+      "scaleX": 0.96,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F5CF5C",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          369,
+          1052,
+          709,
+          1084
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "label": "Registration / contact",
+      "type": "text",
+      "editable": true,
+      "default": "Register: +91 98765 43210",
+      "left": 540,
+      "top": 1126,
+      "width": 878,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 30.54,
+      "minFontSize": 12,
+      "scaleX": 0.98,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F7F5F0",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          351,
+          1112,
+          729,
+          1144
+        ]
+      }
+    }
+  ]
+}

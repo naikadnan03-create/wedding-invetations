@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1080" height="1350" viewBox="0 0 1080 1350" data-template="cricket-01">
+  <title>Premier Cricket League – Tournament Call</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="1080" height="1350" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="event_type" data-label="Event type" data-default="TOURNAMENT CALL" data-align="center" data-box-width="759.38" data-max-lines="1" data-font-size="34.29" data-min-font-size="14" data-editable="true" transform="translate(539 516) scale(0.86 1)" font-family="Poppins" font-size="34.29" font-weight="500" font-style="normal" fill="#F7F5F0" letter-spacing="8.92" xml:space="preserve">
+      <tspan x="-223.52" y="10.77">TOURNAMENT CALL</tspan>
+    </text>
+    <text id="event_title" data-label="Tournament name" data-default="PREMIER
+CRICKET LEAGUE" data-align="center" data-box-width="900" data-max-lines="3" data-font-size="73.93" data-min-font-size="30" data-editable="true" transform="translate(540 642.5)" font-family="Poppins" font-size="73.93" font-weight="700" font-style="normal" fill="#F8D248" xml:space="preserve">
+      <tspan x="-156.1" y="-23.56">PREMIER</tspan>
+      <tspan x="-305.88" y="70.01">CRICKET LEAGUE</tspan>
+    </text>
+    <text id="match_format" data-label="Format" data-default="T20  •  LEATHER BALL" data-align="center" data-box-width="864.16" data-max-lines="1" data-font-size="35.21" data-min-font-size="14" data-editable="true" transform="translate(540 771) scale(0.88 1)" font-family="Poppins" font-size="35.21" font-weight="500" font-style="normal" fill="#F7F5F0" letter-spacing="5.28" xml:space="preserve">
+      <tspan x="-223.57" y="11.06">T20  •  LEATHER BALL</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="SUNDAY, 22 MARCH 2026" data-align="center" data-box-width="882.55" data-max-lines="1" data-font-size="34.32" data-min-font-size="14" data-editable="true" transform="translate(539.5 851) scale(0.95 1)" font-family="Poppins" font-size="34.32" font-weight="500" font-style="normal" fill="#F7F5F0" letter-spacing="3.09" xml:space="preserve">
+      <tspan x="-242.14" y="10.78">SUNDAY, 22 MARCH 2026</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="Match starts 7:00 AM" data-align="center" data-box-width="860.88" data-max-lines="1" data-font-size="35.21" data-min-font-size="14" data-editable="true" transform="translate(539.5 907) scale(1.02 1)" font-family="Poppins" font-size="35.21" font-weight="500" font-style="normal" fill="#F7F5F0" xml:space="preserve">
+      <tspan x="-184.87" y="11.06">Match starts 7:00 AM</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="Gandhi Ground, Malvan" data-align="center" data-box-width="876.68" data-max-lines="2" data-font-size="33.37" data-min-font-size="13" data-editable="true" transform="translate(539 987) scale(1.01 1)" font-family="Poppins" font-size="33.37" font-weight="500" font-style="normal" fill="#F7F5F0" xml:space="preserve">
+      <tspan x="-199.12" y="10.48">Gandhi Ground, Malvan</tspan>
+    </text>
+    <text id="entry_fee" data-label="Entry fee" data-default="Team entry fee: ₹2,500" data-align="center" data-box-width="859.2" data-max-lines="1" data-font-size="31.22" data-min-font-size="12" data-editable="true" transform="translate(539.5 1066) scale(0.96 1)" font-family="Poppins" font-size="31.22" font-weight="500" font-style="normal" fill="#F5CF5C" xml:space="preserve">
+      <tspan x="-178.55" y="9.81">Team entry fee: ₹2,500</tspan>
+    </text>
+    <text id="contact" data-label="Registration / contact" data-default="Register: +91 98765 43210" data-align="center" data-box-width="860.44" data-max-lines="1" data-font-size="30.54" data-min-font-size="12" data-editable="true" transform="translate(540 1126) scale(0.98 1)" font-family="Poppins" font-size="30.54" font-weight="500" font-style="normal" fill="#F7F5F0" xml:space="preserve">
+      <tspan x="-194.62" y="9.59">Register: +91 98765 43210</tspan>
+    </text>
+  </g>
+</svg>

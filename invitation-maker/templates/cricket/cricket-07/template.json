@@ -1,0 +1,452 @@
+{
+  "id": "cricket-07",
+  "name": "LPL – Lalganj Premium League",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 736,
+    "height": 1104
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "short_name",
+      "label": "Short name",
+      "type": "text",
+      "editable": true,
+      "default": "LPL",
+      "uppercase": true,
+      "left": 364,
+      "top": 177,
+      "width": 435,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "fontSize": 194.44,
+      "minFontSize": 78,
+      "scaleX": 0.83,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "stroke": "#4A2A00",
+      "strokeWidth": 3,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          205,
+          100,
+          520,
+          240
+        ]
+      }
+    },
+    {
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "type": "text",
+      "editable": true,
+      "default": "LALGANJ",
+      "uppercase": true,
+      "left": 368,
+      "top": 280,
+      "width": 336,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 60.5,
+      "minFontSize": 24,
+      "scaleX": 1.07,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          212,
+          256,
+          524,
+          300
+        ]
+      }
+    },
+    {
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "type": "text",
+      "editable": true,
+      "default": "PREMIUM LEAGUE",
+      "uppercase": true,
+      "left": 372,
+      "top": 350,
+      "width": 822,
+      "angle": -2,
+      "fontFamily": "Montserrat",
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "fontSize": 80.39,
+      "minFontSize": 32,
+      "scaleX": 0.63,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF27A"
+          ],
+          [
+            1,
+            "#F6B800"
+          ]
+        ]
+      },
+      "stroke": "#2A1A00",
+      "strokeWidth": 1,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          124,
+          310,
+          622,
+          385
+        ]
+      }
+    },
+    {
+      "id": "banner_text",
+      "label": "Red banner",
+      "type": "text",
+      "editable": true,
+      "default": "OPEN CRICKET TOURNAMENT",
+      "uppercase": true,
+      "left": 369,
+      "top": 428,
+      "width": 480,
+      "angle": -4,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 45.8,
+      "minFontSize": 18,
+      "scaleX": 1.17,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          103,
+          392,
+          638,
+          461
+        ]
+      }
+    },
+    {
+      "id": "sub_banner",
+      "label": "Yellow banner",
+      "type": "text",
+      "editable": true,
+      "default": "FULL BOUNDARY",
+      "uppercase": true,
+      "left": 366.5,
+      "top": 477,
+      "width": 249,
+      "angle": -3,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 39.51,
+      "minFontSize": 16,
+      "scaleX": 1.17,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#1A1A1A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          233,
+          455,
+          499,
+          497
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "Venue",
+      "type": "text",
+      "editable": true,
+      "default": "[[स्थानः]] हनुमानगढ़ी, लालगंज, आजमगढ़",
+      "left": 391,
+      "top": 538,
+      "width": 497,
+      "angle": 0,
+      "fontFamily": "Hind",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 35.56,
+      "minFontSize": 14,
+      "scaleX": 0.95,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "highlightColor": "#FFD54A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          160,
+          516,
+          621,
+          559
+        ]
+      }
+    },
+    {
+      "id": "prize_1",
+      "label": "First prize",
+      "type": "text",
+      "editable": true,
+      "default": "₹1,00,000",
+      "left": 172,
+      "top": 698,
+      "width": 376,
+      "angle": -3,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 73.72,
+      "minFontSize": 29,
+      "scaleX": 0.64,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "stroke": "#7A0000",
+      "strokeWidth": 1,
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          58,
+          662,
+          286,
+          735
+        ]
+      }
+    },
+    {
+      "id": "prize_2",
+      "label": "Second prize",
+      "type": "text",
+      "editable": true,
+      "default": "₹50,000",
+      "left": 576,
+      "top": 703,
+      "width": 307,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 67.82,
+      "minFontSize": 27,
+      "scaleX": 0.65,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          484,
+          674,
+          668,
+          732
+        ]
+      }
+    },
+    {
+      "id": "entry_fee",
+      "label": "Entry fee",
+      "type": "text",
+      "editable": true,
+      "default": "₹15,000",
+      "left": 367,
+      "top": 835,
+      "width": 330,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 77.87,
+      "minFontSize": 31,
+      "scaleX": 0.65,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          269,
+          802,
+          466,
+          869
+        ]
+      }
+    },
+    {
+      "id": "status",
+      "label": "Status line",
+      "type": "text",
+      "editable": true,
+      "default": "COMING SOON...",
+      "uppercase": true,
+      "left": 386.5,
+      "top": 945.5,
+      "width": 514,
+      "angle": -6,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "fontSize": 89.16,
+      "minFontSize": 36,
+      "scaleX": 0.78,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF27A"
+          ],
+          [
+            1,
+            "#F6B800"
+          ]
+        ]
+      },
+      "stroke": "#1A1200",
+      "strokeWidth": 1,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          199,
+          896,
+          576,
+          993
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "type": "text",
+      "editable": true,
+      "default": "LPL – LALGANJ PREMIUM LEAGUE",
+      "uppercase": true,
+      "left": 357.5,
+      "top": 1049,
+      "width": 497,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 32.73,
+      "minFontSize": 13,
+      "scaleX": 0.77,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F7E7A1",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          184,
+          1035,
+          532,
+          1059
+        ]
+      }
+    }
+  ]
+}

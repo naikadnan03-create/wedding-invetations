@@ -1,0 +1,536 @@
+{
+  "id": "cricket-06",
+  "name": "Friends Eleven – Grand Final",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 736,
+    "height": 1104
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "team_name",
+      "label": "Team / organizer",
+      "type": "text",
+      "editable": true,
+      "default": "FRIENDS",
+      "uppercase": true,
+      "left": 369.5,
+      "top": 110,
+      "width": 675,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 900,
+      "fontStyle": "normal",
+      "fontSize": 129.24,
+      "minFontSize": 52,
+      "scaleX": 0.74,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
+        ]
+      },
+      "stroke": "#3B3F46",
+      "strokeWidth": 2,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          149,
+          57,
+          594,
+          154
+        ]
+      }
+    },
+    {
+      "id": "team_name_2",
+      "label": "Team / organizer line 2",
+      "type": "text",
+      "editable": true,
+      "default": "ELEVEN",
+      "uppercase": true,
+      "left": 373,
+      "top": 189,
+      "width": 462,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 900,
+      "fontStyle": "normal",
+      "fontSize": 98.46,
+      "minFontSize": 39,
+      "scaleX": 0.78,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "stroke": "#5A3B00",
+      "strokeWidth": 2,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          215,
+          150,
+          531,
+          221
+        ]
+      }
+    },
+    {
+      "id": "team_count",
+      "label": "Big number",
+      "type": "text",
+      "editable": true,
+      "default": "24",
+      "left": 377,
+      "top": 275,
+      "width": 219,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 900,
+      "fontStyle": "normal",
+      "fontSize": 147.27,
+      "minFontSize": 59,
+      "scaleX": 1.05,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "stroke": "#5A3B00",
+      "strokeWidth": 2,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          272,
+          214,
+          480,
+          322
+        ]
+      }
+    },
+    {
+      "id": "teams_label",
+      "label": "Teams label",
+      "type": "text",
+      "editable": true,
+      "default": "BEST TEAMS",
+      "uppercase": true,
+      "left": 372,
+      "top": 348,
+      "width": 310,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 45.28,
+      "minFontSize": 18,
+      "scaleX": 0.87,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
+        ]
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          240,
+          330,
+          505,
+          363
+        ]
+      }
+    },
+    {
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "type": "text",
+      "editable": true,
+      "default": "CRICKET",
+      "uppercase": true,
+      "left": 371,
+      "top": 421,
+      "width": 480,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 900,
+      "fontStyle": "normal",
+      "fontSize": 100.28,
+      "minFontSize": 40,
+      "scaleX": 0.83,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
+        ]
+      },
+      "stroke": "#2C2F35",
+      "strokeWidth": 2,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          178,
+          380,
+          567,
+          456
+        ]
+      }
+    },
+    {
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "type": "text",
+      "editable": true,
+      "default": "TOURNAMENT",
+      "uppercase": true,
+      "left": 380.5,
+      "top": 486,
+      "width": 406,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 51.57,
+      "minFontSize": 21,
+      "scaleX": 0.89,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          205,
+          465,
+          556,
+          503
+        ]
+      }
+    },
+    {
+      "id": "year",
+      "label": "Year",
+      "type": "text",
+      "editable": true,
+      "default": "2026",
+      "left": 374.5,
+      "top": 524,
+      "width": 167,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 40.18,
+      "minFontSize": 16,
+      "scaleX": 0.9,
+      "lineHeight": 1,
+      "charSpacing": 200,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
+        ]
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          318,
+          508,
+          431,
+          538
+        ]
+      }
+    },
+    {
+      "id": "headline",
+      "label": "Headline",
+      "type": "text",
+      "editable": true,
+      "default": "GRAND FINAL",
+      "uppercase": true,
+      "left": 382,
+      "top": 617,
+      "width": 573,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 117.79,
+      "minFontSize": 47,
+      "scaleX": 0.98,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "stroke": "#6B3E00",
+      "strokeWidth": 2,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          115,
+          551,
+          651,
+          656
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "editable": true,
+      "default": "12 July 2026 | Sunday",
+      "left": 398.5,
+      "top": 708,
+      "width": 332,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 36.82,
+      "minFontSize": 15,
+      "scaleX": 1.04,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          232,
+          692,
+          567,
+          728
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "Venue",
+      "type": "text",
+      "editable": true,
+      "default": "Friends Eleven Ground",
+      "left": 392.5,
+      "top": 798,
+      "width": 385,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "fontSize": 42.54,
+      "minFontSize": 17,
+      "scaleX": 0.9,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          227,
+          779,
+          559,
+          812
+        ]
+      }
+    },
+    {
+      "id": "invite_text",
+      "label": "Invitation text",
+      "type": "textarea",
+      "editable": true,
+      "default": "ALL CRICKET FANS ARE WARMLY INVITED\nTO WITNESS THIS HISTORIC CLASH!",
+      "uppercase": true,
+      "left": 358,
+      "top": 1060,
+      "width": 400,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "fontSize": 25.6,
+      "minFontSize": 10,
+      "scaleX": 1,
+      "lineHeight": 0.97,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 2,
+      "maxHeight": 66,
+      "source": {
+        "originalTextBox": [
+          179,
+          1036,
+          537,
+          1082
+        ]
+      }
+    }
+  ]
+}

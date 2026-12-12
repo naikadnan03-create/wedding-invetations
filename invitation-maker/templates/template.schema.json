@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Invitation template",
+  "type": "object",
+  "required": ["id", "name", "canvas", "background", "fields"],
+  "properties": {
+    "id": { "type": "string", "description": "Unique template id (folder name)." },
+    "name": { "type": "string" },
+    "category": { "type": "string" },
+    "version": { "type": "integer" },
+    "canvas": {
+      "type": "object", "required": ["width", "height"],
+      "properties": { "width": { "type": "number" }, "height": { "type": "number" } },
+      "description": "Original background size in pixels. Exports use this resolution."
+    },
+    "background": {
+      "type": "object", "required": ["src"],
+      "properties": {
+        "src": { "type": "string", "description": "Text-free background drawn under the layers (never modified by the engine)." },
+        "original": { "type": "string", "description": "Untouched original artwork, kept for reference." }
+      }
+    },
+    "fontsCss": { "type": "string", "description": "Path (relative to the template) of fonts.css, used by SVG export." },
+    "preview": { "type": "string" },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "default", "left", "top", "width", "fontFamily", "fontSize"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Unique layer id, e.g. bride_name, venue, date." },
+          "label": { "type": "string", "description": "Form label shown to users." },
+          "type": { "enum": ["text", "textarea"] },
+          "editable": { "type": "boolean", "description": "false = decorative layer, not shown in the form." },
+          "default": { "type": "string", "description": "Default text. [[x]] = highlightColor, {{x}} = highlight2Color, \\n = new line." },
+          "uppercase": { "type": "boolean", "description": "Force capitals (design is all caps)." },
+          "left": { "type": "number", "description": "Centre X of the text box (px)." },
+          "top": { "type": "number", "description": "Centre Y of the text box (px)." },
+          "width": { "type": "number", "description": "Text box width before scaleX. Text wraps/shrinks to stay inside." },
+          "angle": { "type": "number" },
+          "fontFamily": { "type": "string" },
+          "fontWeight": { "type": ["number", "string"] },
+          "fontStyle": { "enum": ["normal", "italic"] },
+          "fontSize": { "type": "number", "description": "Design size = maximum size; auto-fit only shrinks." },
+          "minFontSize": { "type": "number" },
+          "scaleX": { "type": "number", "description": "Horizontal stretch used to match the original lettering width." },
+          "lineHeight": { "type": "number" },
+          "charSpacing": { "type": "number", "description": "Letter spacing in 1/1000 em (Fabric units)." },
+          "textAlign": { "enum": ["left", "center", "right", "justify"] },
+          "fill": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "object", "properties": { "type": { "const": "linear" }, "direction": { "enum": ["vertical", "horizontal"] }, "stops": { "type": "array" } } }
+            ]
+          },
+          "highlightColor": { "type": "string" },
+          "highlight2Color": { "type": "string" },
+          "stroke": { "type": "string" },
+          "strokeWidth": { "type": "number" },
+          "shadow": { "type": "object", "properties": { "color": { "type": "string" }, "blur": { "type": "number" }, "offsetX": { "type": "number" }, "offsetY": { "type": "number" } } },
+          "maxLines": { "type": "integer", "minimum": 1 },
+          "maxHeight": { "type": "number", "description": "Maximum text height (px, before scale) for multi-line layers." },
+          "source": { "type": "object", "description": "Where the text sat in the original artwork (reference only)." }
+        }
+      }
+    }
+  }
+}

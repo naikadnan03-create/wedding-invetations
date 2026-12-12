@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "cricket-01",
+      "name": "Premier Cricket League – Tournament Call",
+      "category": "cricket",
+      "path": "cricket/cricket-01/template.json",
+      "preview": "cricket/cricket-01/preview.jpg",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "cricket-02",
+      "name": "Cricket Match Prediction",
+      "category": "cricket",
+      "path": "cricket/cricket-02/template.json",
+      "preview": "cricket/cricket-02/preview.jpg",
+      "width": 736,
+      "height": 1104
+    },
+    {
+      "id": "cricket-03",
+      "name": "Cricket Is More Than A Game",
+      "category": "cricket",
+      "path": "cricket/cricket-03/template.json",
+      "preview": "cricket/cricket-03/preview.jpg",
+      "width": 736,
+      "height": 1104
+    },
+    {
+      "id": "cricket-04",
+      "name": "Turf Box Cricket Tournament",
+      "category": "cricket",
+      "path": "cricket/cricket-04/template.json",
+      "preview": "cricket/cricket-04/preview.jpg",
+      "width": 736,
+      "height": 920
+    },
+    {
+      "id": "cricket-05",
+      "name": "Campus Cricket League",
+      "category": "cricket",
+      "path": "cricket/cricket-05/template.json",
+      "preview": "cricket/cricket-05/preview.jpg",
+      "width": 735,
+      "height": 1041
+    },
+    {
+      "id": "cricket-06",
+      "name": "Friends Eleven – Grand Final",
+      "category": "cricket",
+      "path": "cricket/cricket-06/template.json",
+      "preview": "cricket/cricket-06/preview.jpg",
+      "width": 736,
+      "height": 1104
+    },
+    {
+      "id": "cricket-07",
+      "name": "LPL – Lalganj Premium League",
+      "category": "cricket",
+      "path": "cricket/cricket-07/template.json",
+      "preview": "cricket/cricket-07/preview.jpg",
+      "width": 736,
+      "height": 1104
+    },
+    {
+      "id": "cricket-08",
+      "name": "Mhasla Premier League",
+      "category": "cricket",
+      "path": "cricket/cricket-08/template.json",
+      "preview": "cricket/cricket-08/preview.jpg",
+      "width": 736,
+      "height": 1104
+    },
+    {
+      "id": "cricket-09",
+      "name": "Aflatoon Premier League",
+      "category": "cricket",
+      "path": "cricket/cricket-09/template.json",
+      "preview": "cricket/cricket-09/preview.jpg",
+      "width": 736,
+      "height": 1150
+    }
+  ]
+}

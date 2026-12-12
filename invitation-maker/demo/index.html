@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation Maker — Template Editor</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../engine/invitation-editor.css">
+<!-- Fabric.js 6 (bundled copy; CDN alternative: https://cdn.jsdelivr.net/npm/fabric@6.9.1/dist/index.min.js) -->
+<script src="../lib/fabric.min.js"></script>
+<script src="../engine/invitation-engine.js"></script>
+</head>
+<body style="margin:0">
+<div class="inv-app" id="app">
+  <aside class="inv-panel">
+    <h2>Templates</h2>
+    <div class="inv-gallery" id="gallery"></div>
+  </aside>
+
+  <main class="inv-stage">
+    <div class="inv-toolbar">
+      <button class="inv-btn primary" id="dl-png">Download PNG</button>
+      <button class="inv-btn" id="dl-jpg">Download JPG</button>
+      <button class="inv-btn" id="dl-svg">Download SVG</button>
+      <button class="inv-btn" id="save-design">Save design (.json)</button>
+      <label class="inv-btn" style="display:inline-flex;align-items:center;gap:6px">Load design<input type="file" id="load-design" accept=".json" hidden></label>
+      <button class="inv-btn" id="reset">Reset</button>
+      <button class="inv-btn" id="toggle-builder" aria-pressed="false">Template builder</button>
+    </div>
+    <div class="inv-canvas-wrap" id="canvas-wrap"><canvas id="canvas"></canvas></div>
+    <p class="inv-hint">Click any text on the card to move, resize (corner = text size, side = box width) or rotate it. Double-click to type directly on the card.</p>
+  </main>
+
+  <aside class="inv-panel">
+    <h2>Your details</h2>
+    <form class="inv-form" id="form" autocomplete="off" onsubmit="return false"></form>
+    <p class="inv-hint">Tip: wrap words in <code>[[ ]]</code> to use the layer's highlight colour, e.g. <code>SGC [[MOHALI]]</code>.</p>
+
+    <div class="inv-style" id="style-panel">
+      <h2 id="style-title">Text style</h2>
+      <div class="inv-field"><label>Font</label><select id="st-font"></select></div>
+      <div class="inv-row">
+        <div class="inv-field"><label>Weight</label><select id="st-weight"></select></div>
+        <div class="inv-seg" style="flex:0 0 auto;margin-top:18px"><button type="button" id="st-italic" aria-pressed="false" style="padding:7px 12px;font-style:italic">I</button></div>
+      </div>
+      <div class="inv-field"><label>Size <span id="st-size-val"></span></label><input type="range" id="st-size" min="6" max="300" step="0.5"></div>
+      <div class="inv-row">
+        <div class="inv-seg" id="st-align">
+          <button type="button" data-v="left">Left</button><button type="button" data-v="center">Center</button><button type="button" data-v="right">Right</button>
+        </div>
+        <input type="color" id="st-color" title="Text colour">
+        <input type="color" id="st-hl" title="Highlight colour [[ ]]">
+      </div>
+      <div class="inv-row">
+        <div class="inv-field"><label>Max lines</label><input type="number" id="st-lines" min="1" max="12"></div>
+        <div class="inv-field"><label>Letter spacing</label><input type="number" id="st-spacing" step="10"></div>
+      </div>
+      <button type="button" class="inv-btn" id="st-reset" style="width:100%">Reset this layer</button>
+    </div>
+
+    <div class="inv-builder inv-style open" id="builder">
+      <h2>Template builder</h2>
+      <p class="inv-hint" style="margin-top:0">Add text layers to any background, position them on the card, then export <code>template.json</code> into a new folder under <code>templates/</code>.</p>
+      <div class="inv-field"><label>New background (JPG/PNG)</label><input type="file" id="b-bg" accept="image/*"></div>
+      <div class="inv-row">
+        <div class="inv-field"><label>Layer ID</label><input id="b-id" placeholder="bride_name"></div>
+        <div class="inv-field"><label>Label</label><input id="b-label" placeholder="Bride name"></div>
+      </div>
+      <div class="inv-row">
+        <button type="button" class="inv-btn" id="b-add">Add text layer</button>
+        <button type="button" class="inv-btn" id="b-remove">Remove selected</button>
+      </div>
+      <button type="button" class="inv-btn primary" id="b-export" style="width:100%">Export template.json</button>
+    </div>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

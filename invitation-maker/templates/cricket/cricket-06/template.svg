@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="736" height="1104" viewBox="0 0 736 1104" data-template="cricket-06">
+  <title>Friends Eleven – Grand Final</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+    <linearGradient id="grad-team_name" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E6E8EC"/><stop offset="1" stop-color="#A9AFB8"/></linearGradient>
+    <filter id="shadow-team_name" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+    <linearGradient id="grad-team_name_2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A6"/><stop offset="0.45" stop-color="#F7C531"/><stop offset="1" stop-color="#C98A0B"/></linearGradient>
+    <filter id="shadow-team_name_2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+    <linearGradient id="grad-team_count" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A6"/><stop offset="0.45" stop-color="#F7C531"/><stop offset="1" stop-color="#C98A0B"/></linearGradient>
+    <filter id="shadow-team_count" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+    <linearGradient id="grad-teams_label" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E6E8EC"/><stop offset="1" stop-color="#A9AFB8"/></linearGradient>
+    <filter id="shadow-teams_label" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="rgba(0,0,0,0.5)"/></filter>
+    <linearGradient id="grad-title_line_1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E6E8EC"/><stop offset="1" stop-color="#A9AFB8"/></linearGradient>
+    <filter id="shadow-title_line_1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+    <linearGradient id="grad-title_line_2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A6"/><stop offset="0.45" stop-color="#F7C531"/><stop offset="1" stop-color="#C98A0B"/></linearGradient>
+    <filter id="shadow-title_line_2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="rgba(0,0,0,0.5)"/></filter>
+    <linearGradient id="grad-year" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E6E8EC"/><stop offset="1" stop-color="#A9AFB8"/></linearGradient>
+    <linearGradient id="grad-headline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A6"/><stop offset="0.45" stop-color="#F7C531"/><stop offset="1" stop-color="#C98A0B"/></linearGradient>
+    <filter id="shadow-headline" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+  </defs>
+  <image id="background" x="0" y="0" width="736" height="1104" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="team_name" data-label="Team / organizer" data-default="FRIENDS" data-align="center" data-box-width="499.5" data-max-lines="1" data-font-size="129.24" data-min-font-size="52" data-editable="true" transform="translate(369.5 110) scale(0.74 1)" font-family="Montserrat" font-size="129.24" font-weight="900" font-style="normal" fill="url(#grad-team_name)" stroke="#3B3F46" stroke-width="2" stroke-linejoin="round" paint-order="stroke" filter="url(#shadow-team_name)" xml:space="preserve">
+      <tspan x="-303.65" y="40.6">FRIENDS</tspan>
+    </text>
+    <text id="team_name_2" data-label="Team / organizer line 2" data-default="ELEVEN" data-align="center" data-box-width="360.36" data-max-lines="1" data-font-size="98.46" data-min-font-size="39" data-editable="true" transform="translate(373 189) scale(0.78 1)" font-family="Montserrat" font-size="98.46" font-weight="900" font-style="normal" fill="url(#grad-team_name_2)" stroke="#5A3B00" stroke-width="2" stroke-linejoin="round" paint-order="stroke" filter="url(#shadow-team_name_2)" xml:space="preserve">
+      <tspan x="-206.81" y="30.93">ELEVEN</tspan>
+    </text>
+    <text id="team_count" data-label="Big number" data-default="24" data-align="center" data-box-width="229.95" data-max-lines="1" data-font-size="147.27" data-min-font-size="59" data-editable="true" transform="translate(377 275) scale(1.05 1)" font-family="Montserrat" font-size="147.27" font-weight="900" font-style="normal" fill="url(#grad-team_count)" stroke="#5A3B00" stroke-width="2" stroke-linejoin="round" paint-order="stroke" filter="url(#shadow-team_count)" xml:space="preserve">
+      <tspan x="-97.2" y="46.26">24</tspan>
+    </text>
+    <text id="teams_label" data-label="Teams label" data-default="BEST TEAMS" data-align="center" data-box-width="269.7" data-max-lines="1" data-font-size="45.28" data-min-font-size="18" data-editable="true" transform="translate(372 348) scale(0.87 1)" font-family="Montserrat" font-size="45.28" font-weight="800" font-style="italic" fill="url(#grad-teams_label)" filter="url(#shadow-teams_label)" xml:space="preserve">
+      <tspan x="-151.64" y="14.22">BEST TEAMS</tspan>
+    </text>
+    <text id="title_line_1" data-label="Title line 1" data-default="CRICKET" data-align="center" data-box-width="398.4" data-max-lines="1" data-font-size="100.28" data-min-font-size="40" data-editable="true" transform="translate(371 421) scale(0.83 1)" font-family="Montserrat" font-size="100.28" font-weight="900" font-style="normal" fill="url(#grad-title_line_1)" stroke="#2C2F35" stroke-width="2" stroke-linejoin="round" paint-order="stroke" filter="url(#shadow-title_line_1)" xml:space="preserve">
+      <tspan x="-233.7" y="31.5">CRICKET</tspan>
+    </text>
+    <text id="title_line_2" data-label="Title line 2" data-default="TOURNAMENT" data-align="center" data-box-width="361.34" data-max-lines="1" data-font-size="51.57" data-min-font-size="21" data-editable="true" transform="translate(380.5 486) scale(0.89 1)" font-family="Montserrat" font-size="51.57" font-weight="800" font-style="normal" fill="url(#grad-title_line_2)" filter="url(#shadow-title_line_2)" xml:space="preserve">
+      <tspan x="-197.41" y="16.2">TOURNAMENT</tspan>
+    </text>
+    <text id="year" data-label="Year" data-default="2026" data-align="center" data-box-width="150.3" data-max-lines="1" data-font-size="40.18" data-min-font-size="16" data-editable="true" transform="translate(374.5 524) scale(0.9 1)" font-family="Montserrat" font-size="40.18" font-weight="800" font-style="normal" fill="url(#grad-year)" letter-spacing="8.04" xml:space="preserve">
+      <tspan x="-62.78" y="12.62">2026</tspan>
+    </text>
+    <text id="headline" data-label="Headline" data-default="GRAND FINAL" data-align="center" data-box-width="561.54" data-max-lines="1" data-font-size="117.79" data-min-font-size="47" data-editable="true" transform="translate(382 617) scale(0.98 1)" font-family="Anton" font-size="117.79" font-weight="400" font-style="normal" fill="url(#grad-headline)" stroke="#6B3E00" stroke-width="2" stroke-linejoin="round" paint-order="stroke" filter="url(#shadow-headline)" xml:space="preserve">
+      <tspan x="-275.55" y="37">GRAND FINAL</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="12 July 2026 | Sunday" data-align="center" data-box-width="345.28" data-max-lines="1" data-font-size="36.82" data-min-font-size="15" data-editable="true" transform="translate(398.5 708) scale(1.04 1)" font-family="Roboto Condensed" font-size="36.82" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-162.27" y="11.57">12 July 2026 | Sunday</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="Friends Eleven Ground" data-align="center" data-box-width="346.5" data-max-lines="1" data-font-size="42.54" data-min-font-size="17" data-editable="true" transform="translate(392.5 798) scale(0.9 1)" font-family="Roboto Condensed" font-size="42.54" font-weight="700" font-style="italic" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-184.44" y="13.36">Friends Eleven Ground</tspan>
+    </text>
+    <text id="invite_text" data-label="Invitation text" data-default="ALL CRICKET FANS ARE WARMLY INVITED
+TO WITNESS THIS HISTORIC CLASH!" data-align="center" data-box-width="400" data-max-lines="2" data-font-size="25.6" data-min-font-size="10" data-editable="true" transform="translate(358 1060)" font-family="Barlow Condensed" font-size="25.6" font-weight="700" font-style="italic" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-178.71" y="-5.99">ALL CRICKET FANS ARE WARMLY INVITED</tspan>
+      <tspan x="-153.63" y="22.07">TO WITNESS THIS HISTORIC CLASH!</tspan>
+    </text>
+  </g>
+</svg>

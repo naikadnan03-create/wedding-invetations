@@ -1,0 +1,679 @@
+{
+  "id": "cricket-09",
+  "name": "Aflatoon Premier League",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 736,
+    "height": 1150
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "type": "text",
+      "editable": true,
+      "default": "AFLATOON",
+      "uppercase": true,
+      "left": 365,
+      "top": 84,
+      "width": 427,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 105.99,
+      "minFontSize": 42,
+      "scaleX": 1.1,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F4F4F4",
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          155,
+          25,
+          572,
+          118
+        ]
+      }
+    },
+    {
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "type": "text",
+      "editable": true,
+      "default": "PREMIER LEAGUE",
+      "uppercase": true,
+      "left": 377,
+      "top": 177,
+      "width": 566,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 87.19,
+      "minFontSize": 35,
+      "scaleX": 0.95,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFD21F",
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          125,
+          128,
+          630,
+          205
+        ]
+      }
+    },
+    {
+      "id": "short_name",
+      "label": "Short name",
+      "type": "text",
+      "editable": true,
+      "default": "(APL)",
+      "uppercase": true,
+      "left": 372,
+      "top": 258,
+      "width": 196,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 80.28,
+      "minFontSize": 32,
+      "scaleX": 1.02,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#1B2050",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          290,
+          222,
+          458,
+          290
+        ]
+      }
+    },
+    {
+      "id": "subtitle",
+      "label": "White pill text",
+      "type": "text",
+      "editable": true,
+      "default": "TURF TOURNAMENT",
+      "uppercase": true,
+      "left": 376,
+      "top": 334,
+      "width": 568,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "fontSize": 79.5,
+      "minFontSize": 32,
+      "scaleX": 0.81,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#1B2050",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          157,
+          303,
+          602,
+          360
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "editable": true,
+      "default": "13 & 14",
+      "left": 150,
+      "top": 578,
+      "width": 198,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 68.18,
+      "minFontSize": 27,
+      "scaleX": 0.96,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          56,
+          540,
+          227,
+          600
+        ]
+      }
+    },
+    {
+      "id": "month",
+      "label": "Month",
+      "type": "text",
+      "editable": true,
+      "default": "AUGUST",
+      "uppercase": true,
+      "left": 158,
+      "top": 624,
+      "width": 163,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 49.26,
+      "minFontSize": 20,
+      "scaleX": 1.17,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#8BE04A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          62,
+          604,
+          226,
+          640
+        ]
+      }
+    },
+    {
+      "id": "date_note",
+      "label": "Date note",
+      "type": "text",
+      "editable": true,
+      "default": "(NIGHT TOURNAMENT)",
+      "uppercase": true,
+      "left": 146,
+      "top": 656,
+      "width": 191,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 18.8,
+      "minFontSize": 8,
+      "scaleX": 1,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          60,
+          647,
+          232,
+          666
+        ]
+      }
+    },
+    {
+      "id": "time_start",
+      "label": "Start time",
+      "type": "text",
+      "editable": true,
+      "default": "11 PM",
+      "uppercase": true,
+      "left": 308.5,
+      "top": 572,
+      "width": 98,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 37.81,
+      "minFontSize": 15,
+      "scaleX": 1.03,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          268,
+          551,
+          348,
+          584
+        ]
+      }
+    },
+    {
+      "id": "time_to",
+      "label": "Time separator",
+      "type": "text",
+      "editable": true,
+      "default": "TO",
+      "uppercase": true,
+      "left": 309,
+      "top": 605,
+      "width": 64,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 27.78,
+      "minFontSize": 11,
+      "scaleX": 0.94,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#8BE04A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          299,
+          594,
+          322,
+          614
+        ]
+      }
+    },
+    {
+      "id": "time_end",
+      "label": "End time",
+      "type": "text",
+      "editable": true,
+      "default": "4 AM",
+      "uppercase": true,
+      "left": 310.5,
+      "top": 643,
+      "width": 104,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 37.81,
+      "minFontSize": 15,
+      "scaleX": 0.97,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          275,
+          622,
+          345,
+          655
+        ]
+      }
+    },
+    {
+      "id": "teams",
+      "label": "Teams",
+      "type": "text",
+      "editable": true,
+      "default": "SIX TEAMS",
+      "uppercase": true,
+      "left": 576,
+      "top": 518,
+      "width": 281,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 32.73,
+      "minFontSize": 13,
+      "scaleX": 0.82,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          462,
+          504,
+          582,
+          528
+        ]
+      }
+    },
+    {
+      "id": "player_entry",
+      "label": "Player entry",
+      "type": "text",
+      "editable": true,
+      "default": "PLAYER ENTRY - [[600]]",
+      "uppercase": true,
+      "left": 575,
+      "top": 592,
+      "width": 304,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 30.25,
+      "minFontSize": 12,
+      "scaleX": 0.77,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "highlightColor": "#F8D21C",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          458,
+          580,
+          654,
+          602
+        ]
+      }
+    },
+    {
+      "id": "captain_entry",
+      "label": "Captain entry",
+      "type": "text",
+      "editable": true,
+      "default": "CAPTAIN ENTRY - [[2500]]",
+      "uppercase": true,
+      "left": 575,
+      "top": 645,
+      "width": 330,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 33.97,
+      "minFontSize": 14,
+      "scaleX": 0.71,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "highlightColor": "#F8D21C",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          458,
+          631,
+          686,
+          656
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "Venue",
+      "type": "text",
+      "editable": true,
+      "default": "TOP TURF AREAN",
+      "uppercase": true,
+      "left": 575,
+      "top": 718,
+      "width": 304,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 31.49,
+      "minFontSize": 13,
+      "scaleX": 0.77,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          458,
+          705,
+          630,
+          728
+        ]
+      }
+    },
+    {
+      "id": "venue_note",
+      "label": "Venue note",
+      "type": "text",
+      "editable": true,
+      "default": "(NEAR 56 TALAB TOPSIA)",
+      "uppercase": true,
+      "left": 573,
+      "top": 740.5,
+      "width": 238,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 17.04,
+      "minFontSize": 7,
+      "scaleX": 0.99,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#7FD84A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          456,
+          733,
+          630,
+          749
+        ]
+      }
+    },
+    {
+      "id": "phone_1",
+      "label": "Phone 1",
+      "type": "text",
+      "editable": true,
+      "default": "7439657884",
+      "left": 165,
+      "top": 1101,
+      "width": 126,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 21.42,
+      "minFontSize": 9,
+      "scaleX": 1.07,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          98,
+          1092,
+          213,
+          1108
+        ]
+      }
+    },
+    {
+      "id": "name_1",
+      "label": "Name 1",
+      "type": "text",
+      "editable": true,
+      "default": "- SHANU",
+      "uppercase": true,
+      "left": 172,
+      "top": 1125,
+      "width": 110,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "fontSize": 22.86,
+      "minFontSize": 9,
+      "scaleX": 1.23,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F8D21C",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          105,
+          1116,
+          185,
+          1132
+        ]
+      }
+    },
+    {
+      "id": "phone_2",
+      "label": "Phone 2",
+      "type": "text",
+      "editable": true,
+      "default": "8981772028",
+      "left": 392,
+      "top": 1101,
+      "width": 123,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 21.42,
+      "minFontSize": 9,
+      "scaleX": 1.11,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          325,
+          1092,
+          442,
+          1108
+        ]
+      }
+    },
+    {
+      "id": "name_2",
+      "label": "Name 2",
+      "type": "text",
+      "editable": true,
+      "default": "- SAJID",
+      "uppercase": true,
+      "left": 411,
+      "top": 1125,
+      "width": 111,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "fontSize": 22.86,
+      "minFontSize": 9,
+      "scaleX": 1.22,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F8D21C",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          344,
+          1116,
+          414,
+          1132
+        ]
+      }
+    },
+    {
+      "id": "phone_3",
+      "label": "Phone 3",
+      "type": "text",
+      "editable": true,
+      "default": "8910817530",
+      "left": 622,
+      "top": 1102,
+      "width": 122,
+      "angle": 0,
+      "fontFamily": "Roboto Condensed",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 21.42,
+      "minFontSize": 9,
+      "scaleX": 1.11,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          555,
+          1093,
+          673,
+          1109
+        ]
+      }
+    },
+    {
+      "id": "name_3",
+      "label": "Name 3",
+      "type": "text",
+      "editable": true,
+      "default": "- AAYAN",
+      "uppercase": true,
+      "left": 639,
+      "top": 1125,
+      "width": 111,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "fontSize": 22.86,
+      "minFontSize": 9,
+      "scaleX": 1.23,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F8D21C",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          572,
+          1116,
+          649,
+          1132
+        ]
+      }
+    }
+  ]
+}

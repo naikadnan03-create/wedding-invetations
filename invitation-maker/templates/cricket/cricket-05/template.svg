@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="735" height="1041" viewBox="0 0 735 1041" data-template="cricket-05">
+  <title>Campus Cricket League</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="735" height="1041" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="organizer" data-label="Organizer" data-default="SARASWATI" data-align="left" data-box-width="190.92" data-max-lines="1" data-font-size="36.45" data-min-font-size="15" data-editable="true" transform="translate(314 57) scale(0.74 1)" font-family="Montserrat" font-size="36.45" font-weight="800" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-129" y="11.45">SARASWATI</tspan>
+    </text>
+    <text id="organizer_line_2" data-label="Organizer line 2" data-default="GROUP OF COLLEGES" data-align="left" data-box-width="190.18" data-max-lines="1" data-font-size="20.28" data-min-font-size="8" data-editable="true" transform="translate(315 83) scale(0.74 1)" font-family="Montserrat" font-size="20.28" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-128.5" y="6.37">GROUP OF COLLEGES</tspan>
+    </text>
+    <text id="organizer_place" data-label="Organizer place" data-default="Mohali, Punjab" data-align="center" data-box-width="90.72" data-max-lines="1" data-font-size="9.2" data-min-font-size="7" data-editable="true" transform="translate(305 96) scale(0.72 1)" font-family="Montserrat" font-size="9.2" font-weight="600" font-style="normal" fill="#E8E8E8" xml:space="preserve">
+      <tspan x="-35.28" y="2.89">Mohali, Punjab</tspan>
+    </text>
+    <text id="title_line_1" data-label="Title line 1" data-default="CAMPUS" data-align="center" data-box-width="462.22" data-max-lines="1" data-font-size="100.77" data-min-font-size="40" data-editable="true" transform="translate(368 181.5) rotate(-5) scale(1.21 1)" font-family="Anton" font-size="100.77" font-weight="400" font-style="normal" fill="#F2F2F2" xml:space="preserve">
+      <tspan x="-156.84" y="31.66">CAMPUS</tspan>
+    </text>
+    <text id="title_line_2" data-label="Title line 2" data-default="CRICKET" data-align="center" data-box-width="563.34" data-max-lines="1" data-font-size="148.37" data-min-font-size="59" data-editable="true" transform="translate(362.5 313.5) rotate(-6) scale(1.23 1)" font-family="Anton" font-size="148.37" font-weight="400" font-style="normal" fill="#F2F2F2" xml:space="preserve">
+      <tspan x="-217.41" y="46.61">CRICKET</tspan>
+    </text>
+    <text id="title_line_3" data-label="Title line 3" data-default="LEAGUE" data-align="center" data-box-width="540.08" data-max-lines="1" data-font-size="148.95" data-min-font-size="60" data-editable="true" transform="translate(353 430) rotate(-8) scale(0.86 1)" font-family="Permanent Marker" font-size="148.95" font-weight="400" font-style="normal" fill="#F0A020" xml:space="preserve">
+      <tspan x="-303.35" y="46.79">LEAGUE</tspan>
+    </text>
+    <text id="tagline" data-label="Tagline" data-default="PLAY TO WIN. PLAY WITH PRIDE." data-align="center" data-box-width="292.8" data-max-lines="1" data-font-size="26.53" data-min-font-size="11" data-editable="true" transform="translate(342.5 508) rotate(-5) scale(0.61 1)" font-family="Montserrat" font-size="26.53" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-229.58" y="8.33">PLAY TO WIN. PLAY WITH PRIDE.</tspan>
+    </text>
+    <text id="banner_text" data-label="Banner text" data-default="SGC [[MOHALI]]" data-align="center" data-box-width="254.4" data-max-lines="1" data-font-size="55.81" data-min-font-size="22" data-editable="true" transform="translate(350 562) rotate(-4) scale(1.06 1)" font-family="Barlow Condensed" font-size="55.81" font-weight="800" font-style="italic" fill="#1A1A1A" xml:space="preserve">
+      <tspan x="-116.31" y="17.53">SGC <tspan fill="#C4161C">MOHALI</tspan></tspan>
+    </text>
+    <text id="motto" data-label="Motto" data-default="ONE TEAM.
+[[ONE DREAM.]]
+ONE VICTORY." data-align="left" data-box-width="160" data-max-lines="3" data-font-size="31.27" data-min-font-size="13" data-editable="true" transform="translate(159 659.5) rotate(-4)" font-family="Barlow Condensed" font-size="31.27" font-weight="700" font-style="italic" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-80" y="-29.4">ONE TEAM.</tspan>
+      <tspan x="-80" y="9.82"><tspan fill="#F39C12">ONE DREAM.</tspan></tspan>
+      <tspan x="-80" y="49.05">ONE VICTORY.</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="7TH, 8TH, 9TH
+SEPTEMBER 2026" data-align="left" data-box-width="140" data-max-lines="2" data-font-size="17.51" data-min-font-size="7" data-editable="true" transform="translate(208 864.5)" font-family="Roboto Condensed" font-size="17.51" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-70" y="-7.86">7TH, 8TH, 9TH</tspan>
+      <tspan x="-70" y="18.86">SEPTEMBER 2026</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="MAIN GROUND
+SGC MOHALI" data-align="center" data-box-width="170" data-max-lines="2" data-font-size="17.09" data-min-font-size="7" data-editable="true" transform="translate(387 866.5)" font-family="Roboto Condensed" font-size="17.09" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-50.89" y="-7.76">MAIN GROUND</tspan>
+      <tspan x="-44.78" y="18.5">SGC MOHALI</tspan>
+    </text>
+    <text id="open_for" data-label="Open for" data-default="ALL STUDENTS" data-align="center" data-box-width="169.6" data-max-lines="1" data-font-size="21.42" data-min-font-size="9" data-editable="true" transform="translate(588 862) scale(0.8 1)" font-family="Roboto Condensed" font-size="21.42" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-65.78" y="6.73">ALL STUDENTS</tspan>
+    </text>
+    <text id="slogan" data-label="Slogan" data-default="GATHER YOUR TEAM. SHOW YOUR SKILLS. [[BE THE CHAMPIONS!]]" data-align="center" data-box-width="614.18" data-max-lines="1" data-font-size="34.29" data-min-font-size="14" data-editable="true" transform="translate(381 919) scale(0.82 1)" font-family="Barlow Condensed" font-size="34.29" font-weight="700" font-style="italic" fill="#1B1B3A" xml:space="preserve">
+      <tspan x="-360.68" y="10.77">GATHER YOUR TEAM. SHOW YOUR SKILLS. <tspan fill="#B8121B">BE THE CHAMPIONS!</tspan></tspan>
+    </text>
+    <text id="phone" data-label="Phone numbers" data-default="7973958054   |   8146894711" data-align="left" data-box-width="249.92" data-max-lines="1" data-font-size="22.56" data-min-font-size="9" data-editable="true" transform="translate(376 1007) scale(0.88 1)" font-family="Roboto Condensed" font-size="22.56" font-weight="500" font-style="italic" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-142" y="7.09">7973958054   |   8146894711</tspan>
+    </text>
+  </g>
+</svg>

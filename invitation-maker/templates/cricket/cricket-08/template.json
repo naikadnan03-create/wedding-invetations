@@ -1,0 +1,543 @@
+{
+  "id": "cricket-08",
+  "name": "Mhasla Premier League",
+  "category": "cricket",
+  "version": 1,
+  "canvas": {
+    "width": 736,
+    "height": 1104
+  },
+  "background": {
+    "src": "background.jpg",
+    "original": "original.jpg"
+  },
+  "fontsCss": "../../../fonts/fonts.css",
+  "preview": "preview.jpg",
+  "fields": [
+    {
+      "id": "organizer",
+      "label": "Organized by",
+      "type": "text",
+      "editable": true,
+      "default": "MOMIN PURA",
+      "uppercase": true,
+      "left": 370,
+      "top": 93,
+      "width": 367,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 76.86,
+      "minFontSize": 31,
+      "scaleX": 1.09,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          188,
+          62,
+          550,
+          118
+        ]
+      }
+    },
+    {
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "type": "text",
+      "editable": true,
+      "default": "MHASLA",
+      "uppercase": true,
+      "left": 374.5,
+      "top": 222,
+      "width": 419,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 129.96,
+      "minFontSize": 52,
+      "scaleX": 1.03,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
+        ]
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          174,
+          150,
+          578,
+          264
+        ]
+      }
+    },
+    {
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "type": "text",
+      "editable": true,
+      "default": "PREMIER LEAGUE",
+      "uppercase": true,
+      "left": 384.5,
+      "top": 323,
+      "width": 490,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 77.07,
+      "minFontSize": 31,
+      "scaleX": 0.92,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFE15A"
+          ],
+          [
+            0.5,
+            "#F8A818"
+          ],
+          [
+            1,
+            "#E0620A"
+          ]
+        ]
+      },
+      "stroke": "#3A1800",
+      "strokeWidth": 1,
+      "shadow": {
+        "color": "rgba(0,0,0,0.55)",
+        "blur": 6,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          170,
+          280,
+          600,
+          348
+        ]
+      }
+    },
+    {
+      "id": "season",
+      "label": "Season",
+      "type": "text",
+      "editable": true,
+      "default": "SEASON 01",
+      "uppercase": true,
+      "left": 375.5,
+      "top": 382,
+      "width": 172,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 41.42,
+      "minFontSize": 17,
+      "scaleX": 1.16,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#1E3A8A",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          288,
+          365,
+          466,
+          396
+        ]
+      }
+    },
+    {
+      "id": "tournament_type",
+      "label": "Tournament type",
+      "type": "text",
+      "editable": true,
+      "default": "{{DAY}} & [[NIGHT]]",
+      "uppercase": true,
+      "left": 376,
+      "top": 444,
+      "width": 384,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 900,
+      "fontStyle": "italic",
+      "fontSize": 77.87,
+      "minFontSize": 31,
+      "scaleX": 1.04,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "highlightColor": "#2F55E0",
+      "highlight2Color": "#E2401F",
+      "stroke": "#0B0B0B",
+      "strokeWidth": 2,
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          190,
+          412,
+          566,
+          470
+        ]
+      }
+    },
+    {
+      "id": "dates",
+      "label": "Dates",
+      "type": "text",
+      "editable": true,
+      "default": "24TH, 25TH & 26TH",
+      "uppercase": true,
+      "left": 259,
+      "top": 553,
+      "width": 399,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 39.05,
+      "minFontSize": 16,
+      "scaleX": 0.58,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          143,
+          537,
+          367,
+          571
+        ]
+      }
+    },
+    {
+      "id": "month_year",
+      "label": "Month & year",
+      "type": "text",
+      "editable": true,
+      "default": "MAY 2026",
+      "uppercase": true,
+      "left": 260,
+      "top": 589,
+      "width": 281,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 38.94,
+      "minFontSize": 16,
+      "scaleX": 0.83,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F5B800",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          146,
+          573,
+          311,
+          602
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "Venue",
+      "type": "text",
+      "editable": true,
+      "default": "MHASLA",
+      "uppercase": true,
+      "left": 576,
+      "top": 557,
+      "width": 263,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 45.28,
+      "minFontSize": 18,
+      "scaleX": 0.69,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          488,
+          539,
+          629,
+          572
+        ]
+      }
+    },
+    {
+      "id": "venue_line_2",
+      "label": "Venue line 2",
+      "type": "text",
+      "editable": true,
+      "default": "GROUND",
+      "uppercase": true,
+      "left": 575,
+      "top": 586,
+      "width": 240,
+      "angle": 0,
+      "fontFamily": "Montserrat",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 27.56,
+      "minFontSize": 11,
+      "scaleX": 0.75,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#F5B800",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          485,
+          575,
+          583,
+          596
+        ]
+      }
+    },
+    {
+      "id": "entry_fee",
+      "label": "Entry fee",
+      "type": "text",
+      "editable": true,
+      "default": "₹3,000",
+      "left": 642.5,
+      "top": 735,
+      "width": 188,
+      "angle": -5,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "italic",
+      "fontSize": 49.95,
+      "minFontSize": 20,
+      "scaleX": 0.85,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF27A"
+          ],
+          [
+            1,
+            "#F6B800"
+          ]
+        ]
+      },
+      "stroke": "#1A1200",
+      "strokeWidth": 2,
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          570,
+          708,
+          716,
+          760
+        ]
+      }
+    },
+    {
+      "id": "prize_1",
+      "label": "1st prize",
+      "type": "text",
+      "editable": true,
+      "default": "₹30,000",
+      "left": 116,
+      "top": 769,
+      "width": 218,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 47.93,
+      "minFontSize": 19,
+      "scaleX": 0.74,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          44,
+          748,
+          188,
+          790
+        ]
+      }
+    },
+    {
+      "id": "prize_2",
+      "label": "2nd prize",
+      "type": "text",
+      "editable": true,
+      "default": "₹15,000",
+      "left": 297,
+      "top": 773,
+      "width": 201,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 47.93,
+      "minFontSize": 19,
+      "scaleX": 0.75,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          228,
+          752,
+          366,
+          794
+        ]
+      }
+    },
+    {
+      "id": "prize_3",
+      "label": "3rd prize",
+      "type": "text",
+      "editable": true,
+      "default": "₹5,000",
+      "left": 469,
+      "top": 776,
+      "width": 170,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 800,
+      "fontStyle": "normal",
+      "fontSize": 42.9,
+      "minFontSize": 17,
+      "scaleX": 0.8,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.5)",
+        "blur": 3,
+        "offsetX": 1,
+        "offsetY": 1
+      },
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          410,
+          757,
+          528,
+          794
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "type": "text",
+      "editable": true,
+      "default": "CONTACT: [[SAUD]] 8983488138  |  [[SALMAN]] 8446620118",
+      "uppercase": true,
+      "left": 376,
+      "top": 1083.5,
+      "width": 572,
+      "angle": 0,
+      "fontFamily": "Barlow Condensed",
+      "fontWeight": 700,
+      "fontStyle": "italic",
+      "fontSize": 29.07,
+      "minFontSize": 12,
+      "scaleX": 1.05,
+      "lineHeight": 1,
+      "charSpacing": 0,
+      "textAlign": "left",
+      "fill": "#FFFFFF",
+      "highlightColor": "#F5B800",
+      "maxLines": 1,
+      "source": {
+        "originalTextBox": [
+          77,
+          1070,
+          619,
+          1095
+        ]
+      }
+    }
+  ]
+}

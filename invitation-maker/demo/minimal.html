@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal integration example</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../lib/fabric.min.js"></script>
+<script src="../engine/invitation-engine.js"></script>
+<style>
+  body { font-family: Poppins, sans-serif; display: flex; gap: 24px; padding: 24px; flex-wrap: wrap; }
+  form { display: grid; gap: 10px; width: 320px; align-content: start; }
+  input { padding: 8px; font: inherit; }
+</style>
+</head>
+<body>
+  <!-- Your existing form: give each input data-field="<layer id from template.json>" -->
+  <form id="details" onsubmit="return false">
+    <label>Tournament name <input data-field="event_title" value="PREMIER CRICKET LEAGUE"></label>
+    <label>Date <input data-field="date" value="SUNDAY, 22 MARCH 2026"></label>
+    <label>Venue <input data-field="venue" value="Gandhi Ground, Malvan"></label>
+    <label>Contact <input data-field="contact" value="Register: +91 98765 43210"></label>
+    <button type="button" id="download">Download PNG</button>
+  </form>
+  <canvas id="card"></canvas>
+
+<script>
+(async () => {
+  const inv = await InvitationEngine.load(document.getElementById('card'),
+    '../templates/cricket/cricket-01/template.json', { editable: false, displayWidth: 420 });
+
+  // Every input updates its own text layer in place (auto-fit keeps long text inside its box).
+  document.querySelectorAll('[data-field]').forEach((input) => {
+    inv.setValue(input.dataset.field, input.value);
+    input.addEventListener('input', () => inv.setValue(input.dataset.field, input.value));
+  });
+
+  document.getElementById('download').onclick = () => {
+    const a = document.createElement('a');
+    a.href = inv.toDataURL({ format: 'png' });   // full original resolution; { multiplier: 2 } for 2x
+    a.download = 'invitation.png';
+    a.click();
+  };
+})();
+</script>
+</body>
+</html>

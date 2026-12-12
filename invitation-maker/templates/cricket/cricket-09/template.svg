@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="736" height="1150" viewBox="0 0 736 1150" data-template="cricket-09">
+  <title>Aflatoon Premier League</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+    <filter id="shadow-title_line_1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+    <filter id="shadow-title_line_2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.55)"/></filter>
+  </defs>
+  <image id="background" x="0" y="0" width="736" height="1150" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="title_line_1" data-label="Title line 1" data-default="AFLATOON" data-align="center" data-box-width="469.7" data-max-lines="1" data-font-size="105.99" data-min-font-size="42" data-editable="true" transform="translate(365 84) scale(1.1 1)" font-family="Anton" font-size="105.99" font-weight="400" font-style="normal" fill="#F4F4F4" filter="url(#shadow-title_line_1)" xml:space="preserve">
+      <tspan x="-191.87" y="33.3">AFLATOON</tspan>
+    </text>
+    <text id="title_line_2" data-label="Title line 2" data-default="PREMIER LEAGUE" data-align="center" data-box-width="537.7" data-max-lines="1" data-font-size="87.19" data-min-font-size="35" data-editable="true" transform="translate(377 177) scale(0.95 1)" font-family="Anton" font-size="87.19" font-weight="400" font-style="normal" fill="#FFD21F" filter="url(#shadow-title_line_2)" xml:space="preserve">
+      <tspan x="-266.81" y="27.39">PREMIER LEAGUE</tspan>
+    </text>
+    <text id="short_name" data-label="Short name" data-default="(APL)" data-align="center" data-box-width="199.92" data-max-lines="1" data-font-size="80.28" data-min-font-size="32" data-editable="true" transform="translate(372 258) scale(1.02 1)" font-family="Barlow Condensed" font-size="80.28" font-weight="800" font-style="italic" fill="#1B2050" xml:space="preserve">
+      <tspan x="-81.93" y="25.22">(APL)</tspan>
+    </text>
+    <text id="subtitle" data-label="White pill text" data-default="TURF TOURNAMENT" data-align="center" data-box-width="460.08" data-max-lines="1" data-font-size="79.5" data-min-font-size="32" data-editable="true" transform="translate(376 334) scale(0.81 1)" font-family="Barlow Condensed" font-size="79.5" font-weight="900" font-style="italic" fill="#1B2050" xml:space="preserve">
+      <tspan x="-275.31" y="24.97">TURF TOURNAMENT</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="13 &amp; 14" data-align="left" data-box-width="190.08" data-max-lines="1" data-font-size="68.18" data-min-font-size="27" data-editable="true" transform="translate(150 578) scale(0.96 1)" font-family="Anton" font-size="68.18" font-weight="400" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-99" y="21.42">13 &amp; 14</tspan>
+    </text>
+    <text id="month" data-label="Month" data-default="AUGUST" data-align="left" data-box-width="190.71" data-max-lines="1" data-font-size="49.26" data-min-font-size="20" data-editable="true" transform="translate(158 624) scale(1.17 1)" font-family="Barlow Condensed" font-size="49.26" font-weight="800" font-style="italic" fill="#8BE04A" xml:space="preserve">
+      <tspan x="-81.5" y="15.47">AUGUST</tspan>
+    </text>
+    <text id="date_note" data-label="Date note" data-default="(NIGHT TOURNAMENT)" data-align="center" data-box-width="191" data-max-lines="1" data-font-size="18.8" data-min-font-size="8" data-editable="true" transform="translate(146 656)" font-family="Roboto Condensed" font-size="18.8" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-87.67" y="5.91">(NIGHT TOURNAMENT)</tspan>
+    </text>
+    <text id="time_start" data-label="Start time" data-default="11 PM" data-align="center" data-box-width="100.94" data-max-lines="1" data-font-size="37.81" data-min-font-size="15" data-editable="true" transform="translate(308.5 572) scale(1.03 1)" font-family="Anton" font-size="37.81" font-weight="400" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-39.96" y="11.88">11 PM</tspan>
+    </text>
+    <text id="time_to" data-label="Time separator" data-default="TO" data-align="center" data-box-width="60.16" data-max-lines="1" data-font-size="27.78" data-min-font-size="11" data-editable="true" transform="translate(309 605) scale(0.94 1)" font-family="Barlow Condensed" font-size="27.78" font-weight="800" font-style="italic" fill="#8BE04A" xml:space="preserve">
+      <tspan x="-12.76" y="8.73">TO</tspan>
+    </text>
+    <text id="time_end" data-label="End time" data-default="4 AM" data-align="center" data-box-width="100.88" data-max-lines="1" data-font-size="37.81" data-min-font-size="15" data-editable="true" transform="translate(310.5 643) scale(0.97 1)" font-family="Anton" font-size="37.81" font-weight="400" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-37.05" y="11.88">4 AM</tspan>
+    </text>
+    <text id="teams" data-label="Teams" data-default="SIX TEAMS" data-align="left" data-box-width="230.42" data-max-lines="1" data-font-size="32.73" data-min-font-size="13" data-editable="true" transform="translate(576 518) scale(0.82 1)" font-family="Roboto Condensed" font-size="32.73" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-140.5" y="10.28">SIX TEAMS</tspan>
+    </text>
+    <text id="player_entry" data-label="Player entry" data-default="PLAYER ENTRY - [[600]]" data-align="left" data-box-width="234.08" data-max-lines="1" data-font-size="30.25" data-min-font-size="12" data-editable="true" transform="translate(575 592) scale(0.77 1)" font-family="Roboto Condensed" font-size="30.25" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-152" y="9.5">PLAYER ENTRY - <tspan fill="#F8D21C">600</tspan></tspan>
+    </text>
+    <text id="captain_entry" data-label="Captain entry" data-default="CAPTAIN ENTRY - [[2500]]" data-align="left" data-box-width="234.3" data-max-lines="1" data-font-size="33.97" data-min-font-size="14" data-editable="true" transform="translate(575 645) scale(0.71 1)" font-family="Roboto Condensed" font-size="33.97" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-165" y="10.67">CAPTAIN ENTRY - <tspan fill="#F8D21C">2500</tspan></tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="TOP TURF AREAN" data-align="left" data-box-width="234.08" data-max-lines="1" data-font-size="31.49" data-min-font-size="13" data-editable="true" transform="translate(575 718) scale(0.77 1)" font-family="Roboto Condensed" font-size="31.49" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-152" y="9.89">TOP TURF AREAN</tspan>
+    </text>
+    <text id="venue_note" data-label="Venue note" data-default="(NEAR 56 TALAB TOPSIA)" data-align="left" data-box-width="235.62" data-max-lines="1" data-font-size="17.04" data-min-font-size="7" data-editable="true" transform="translate(573 740.5) scale(0.99 1)" font-family="Roboto Condensed" font-size="17.04" font-weight="600" font-style="normal" fill="#7FD84A" xml:space="preserve">
+      <tspan x="-119" y="5.35">(NEAR 56 TALAB TOPSIA)</tspan>
+    </text>
+    <text id="phone_1" data-label="Phone 1" data-default="7439657884" data-align="left" data-box-width="134.82" data-max-lines="1" data-font-size="21.42" data-min-font-size="9" data-editable="true" transform="translate(165 1101) scale(1.07 1)" font-family="Roboto Condensed" font-size="21.42" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-63" y="6.73">7439657884</tspan>
+    </text>
+    <text id="name_1" data-label="Name 1" data-default="- SHANU" data-align="left" data-box-width="135.3" data-max-lines="1" data-font-size="22.86" data-min-font-size="9" data-editable="true" transform="translate(172 1125) scale(1.23 1)" font-family="Barlow Condensed" font-size="22.86" font-weight="700" font-style="italic" fill="#F8D21C" xml:space="preserve">
+      <tspan x="-55" y="7.18">- SHANU</tspan>
+    </text>
+    <text id="phone_2" data-label="Phone 2" data-default="8981772028" data-align="left" data-box-width="136.53" data-max-lines="1" data-font-size="21.42" data-min-font-size="9" data-editable="true" transform="translate(392 1101) scale(1.11 1)" font-family="Roboto Condensed" font-size="21.42" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-61.5" y="6.73">8981772028</tspan>
+    </text>
+    <text id="name_2" data-label="Name 2" data-default="- SAJID" data-align="left" data-box-width="135.42" data-max-lines="1" data-font-size="22.86" data-min-font-size="9" data-editable="true" transform="translate(411 1125) scale(1.22 1)" font-family="Barlow Condensed" font-size="22.86" font-weight="700" font-style="italic" fill="#F8D21C" xml:space="preserve">
+      <tspan x="-55.5" y="7.18">- SAJID</tspan>
+    </text>
+    <text id="phone_3" data-label="Phone 3" data-default="8910817530" data-align="left" data-box-width="135.42" data-max-lines="1" data-font-size="21.42" data-min-font-size="9" data-editable="true" transform="translate(622 1102) scale(1.11 1)" font-family="Roboto Condensed" font-size="21.42" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
+      <tspan x="-61" y="6.73">8910817530</tspan>
+    </text>
+    <text id="name_3" data-label="Name 3" data-default="- AAYAN" data-align="left" data-box-width="136.53" data-max-lines="1" data-font-size="22.86" data-min-font-size="9" data-editable="true" transform="translate(639 1125) scale(1.23 1)" font-family="Barlow Condensed" font-size="22.86" font-weight="700" font-style="italic" fill="#F8D21C" xml:space="preserve">
+      <tspan x="-55.5" y="7.18">- AAYAN</tspan>
+    </text>
+  </g>
+</svg>
