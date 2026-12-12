@@ -181,6 +181,9 @@ footer{border-top:2px dashed var(--line);margin-top:24px}
 .ed-note{font-size:14px;color:var(--muted);margin:0}
 @media(max-width:820px){.ed-grid{grid-template-columns:1fr}.ed-prev{position:static}}
 .ed-prev canvas{touch-action:none;cursor:grab}
+.mk-prev{position:sticky;top:12px;display:flex;justify-content:center;min-width:0}
+.mk-prev .canvas-container{border-radius:12px;overflow:hidden;box-shadow:0 2px 4px #4a163018,0 24px 48px -18px #4a163055}
+@media(max-width:820px){.mk-prev{position:static}}
 .ed-prev canvas.erasing{cursor:crosshair}
 .ed-mode{font-size:14px;color:var(--sindoor);font-weight:600;margin:8px 0 0}
 .ed-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -516,6 +519,23 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   </div>
 </section>
 
+<section id="meditor" class="editor hidden" aria-label="Invitation editor">
+  <h2>Edit your invitation<span id="mkName" class="ed-name"></span></h2>
+  <p class="ed-note">Type in the boxes and the card changes as you type — only the text changes, the design stays the same. Long text shrinks to fit. Tap any text on the card to move it, drag a corner to resize it, or double-tap to type on the card.</p>
+  <div class="ed-grid">
+    <div class="mk-prev" id="mkWrap"><p class="ed-mode" id="mkLoading">Loading the design…</p></div>
+    <div>
+      <form class="ed-form" id="mkForm" onsubmit="return false"></form>
+      <div class="actions">
+        <button class="btn" id="mkDl"><i class="ic" data-ic="download" aria-hidden="true"></i>Download (PNG)</button>
+        <button class="btn gold" id="mkWa"><i class="ic" data-ic="share" aria-hidden="true"></i>Share on WhatsApp</button>
+        <button class="btn alt" id="mkReset"><i class="ic" data-ic="reset" aria-hidden="true"></i>Reset to sample</button>
+        <button class="btn alt" id="mkOther">Choose another design</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="veditor" class="editor veditor hidden" aria-label="Video invite editor">
   <h2>Edit your video<span id="veName" class="ed-name"></span></h2>
   <p class="ed-note">Type the names, date and venue — the video changes as you type. Drag any text on the video to move it. When it looks right, press <b>Make my video</b>; it plays through once while it is recorded.</p>
@@ -679,6 +699,8 @@ function fieldColours(f,fallbackInk){
 
 /* ---- open a card ---- */
 async function openEditor(id){
+  if(ITEM(id).maker) return openMaker(id);   // layer templates: their own editor
+  $('meditor').classList.add('hidden');
   $('edName').textContent=ITEM(id).name||''; $('edTitle').textContent='Edit your '+KIND_OF(id); $('veditor').classList.add('hidden'); VE.stop&&VE.stop();
   const fields = withParents(FIELDS[id] || []);   // cards without fields: edit with Erase + Add text
   let img; try{ img = await (imgCache[id] ||= loadImg(CARD(id))); }catch{ alert('Sorry, this card image could not be loaded.'); return; }
@@ -953,6 +975,65 @@ $('edWa').onclick=async()=>{
 $('edReset').onclick=()=>{ resetValues(); ED.texts=[]; ED.erased=[]; $('edUnerase').disabled=true; setErase(false); buildForm(); buildTexts(); drawEditor(); };
 $('edOther').onclick=()=>$('samples').scrollIntoView({behavior:'smooth'});
 
+/* ================= LAYER EDITOR (invitation-maker) =================
+   Designs with a "maker" template open here: every text is its own layer over a text-free background. */
+const MK = {inv:null, item:null};
+const mkScript = src => new Promise((ok,bad)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>bad(new Error('load '+src)); document.head.appendChild(s); });
+let mkReady=null;
+function makerLibs(){
+  return mkReady ||= (async()=>{
+    const l=document.createElement('link'); l.rel='stylesheet'; l.href='invitation-maker/fonts/fonts.css'; document.head.appendChild(l);
+    await mkScript('invitation-maker/lib/fabric.min.js');
+    await mkScript('invitation-maker/engine/invitation-engine.js');
+  })();
+}
+// width of the preview column (measured from the grid, so the card itself never widens the column)
+const mkWidth = () => { const g=$('meditor').querySelector('.ed-grid'), cs=getComputedStyle(g), inner=g.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const col = matchMedia('(max-width:820px)').matches ? inner : (inner-28)/2; return Math.max(240, Math.min(col, 460)); };
+async function openMaker(id){
+  const it=ITEM(id); MK.item=it;
+  $('editor').classList.add('hidden'); $('veditor').classList.add('hidden'); VE.stop&&VE.stop();
+  $('mkName').textContent=it.name||''; $('mkForm').innerHTML='';
+  $('meditor').classList.remove('hidden');
+  $('meditor').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  const wrap=$('mkWrap'); if(MK.inv){ MK.inv.dispose(); MK.inv=null; }
+  wrap.innerHTML='<p class="ed-mode" id="mkLoading">Loading the design…</p>';
+  try{
+    await makerLibs();
+    wrap.innerHTML='<canvas id="mkCanvas" aria-label="Your invitation preview"></canvas>';
+    MK.inv = await InvitationEngine.load($('mkCanvas'), `invitation-maker/templates/${it.maker}/template.json`, {editable:true});
+    MK.inv.fitDisplay(mkWidth());
+  }catch(e){ console.error(e); wrap.innerHTML='<p class="ed-mode">Sorry, this design could not be loaded. Please try again.</p>'; return; }
+  MK.inv.on('change', e=>{ if(!e||!e.fromCanvas) return; const el=document.querySelector(`#mkForm [data-field="${e.id}"]`); if(el) el.value=e.value; });
+  buildMakerForm();
+}
+function buildMakerForm(){
+  const form=$('mkForm'), set=document.createElement('fieldset'); set.innerHTML='<legend>Your details</legend>';
+  MK.inv.fields().forEach(f=>{
+    const multi=f.type==='textarea'||(f.maxLines||1)>1, id='mk_'+f.id;
+    const lab=document.createElement('label'); lab.htmlFor=id; lab.textContent=f.label||f.id;
+    const inp=document.createElement(multi?'textarea':'input'); inp.id=id; inp.dataset.field=f.id;
+    inp.value=MK.inv.getValue(f.id); if(multi) inp.rows=Math.min(6,String(inp.value).split('\n').length);
+    inp.oninput=()=>MK.inv.setValue(f.id,inp.value);
+    inp.onfocus=()=>MK.inv.select(f.id);
+    set.append(lab,inp);
+  });
+  form.replaceChildren(set);
+}
+const mkBlob = () => MK.inv.toBlob({format:'png'});
+const mkSlug = () => (MK.item&&MK.item.name||'invitation').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').toLowerCase();
+$('mkDl').onclick=async()=>{ if(MK.inv) saveBlob(await mkBlob(), mkSlug()+'.png'); };
+$('mkWa').onclick=async()=>{
+  if(!MK.inv) return;
+  const file=new File([await mkBlob()],'invitation.png',{type:'image/png'}), msg="You're invited!";
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],text:msg}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  alert('Tip: download the card first, then attach it in WhatsApp.');
+};
+$('mkReset').onclick=()=>{ if(!MK.inv) return; MK.inv.resetAll(); buildMakerForm(); };
+$('mkOther').onclick=()=>$('samples').scrollIntoView({behavior:'smooth'});
+addEventListener('resize',()=>{ if(MK.inv&&!$('meditor').classList.contains('hidden')) MK.inv.fitDisplay(mkWidth()); });
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ================= VIDEO INVITE EDITOR =================
    The sample video plays on a canvas; each text from videos.js is drawn on top during its time window.
@@ -961,7 +1042,7 @@ const VE={item:null,vals:{},pos:{},raf:0,rec:null,blob:null,ac:null,audio:null};
 const veVid=document.createElement('video'); veVid.playsInline=true; veVid.preload='auto'; veVid.crossOrigin='anonymous';
 const veFmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 VE.stop=()=>{ cancelAnimationFrame(VE.raf); veVid.pause(); };
-function openVideo(id){
+function openVideo(id){ $('meditor').classList.add('hidden');
   const it=VIDEOS.find(v=>v.id===id); if(!it) return;
   VE.item=it; VE.blob=null; $('veWa').disabled=true; $('veStatus').hidden=true;
   VE.vals=Object.fromEntries(it.texts.map(t=>[t.key,t.text])); VE.pos=Object.fromEntries(it.texts.map(t=>[t.key,{x:t.x,y:t.y}]));
