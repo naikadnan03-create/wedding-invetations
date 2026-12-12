@@ -620,11 +620,13 @@ $('lbUse').onclick=()=>{ $('lightbox').classList.add('hidden'); openEditor(editI
 const loadImg = src => new Promise((ok,bad)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>bad(new Error('load '+src)); im.src=src; });
 const imgCache = {};
 let ED = null;
-const DEF_FONT = {s:'Great Vibes', C:'Cormorant Garamond', t:'Cormorant Garamond', b:'Cormorant Garamond'};
-const WEIGHT = {s:'400', C:'700', t:'600', b:'700'};
+const DEF_FONT = {s:'Great Vibes', C:'Cormorant Garamond', t:'Cormorant Garamond', b:'Cormorant Garamond', B:'Oswald', P:'Poppins'};
+const WEIGHT = {s:'400', C:'700', t:'600', b:'700', B:'700', P:'600'};
 const GROUPS = [
   ['Bride, groom & fathers', k=>/^(bride|groom|names|and|brideParents|groomParents)$/.test(k)],
-  ['Event details', k=>KIND_OF(ED.id)==='invite'&&/^(title|name|subtitle|fee|msg|rsvp)$/.test(k)],
+  ['Event details', k=>KIND_OF(ED.id)==='invite'&&/^(org|title|name|subtitle|banner|team|teams|num|line|year|format|msg\d?|quote|slogan|open|rules)$/.test(k)],
+  ['Prizes & entry fee', k=>KIND_OF(ED.id)==='invite'&&/^(prize\d|fee\d?)$/.test(k)],
+  ['Contact', k=>KIND_OF(ED.id)==='invite'&&/^(rsvp|c\d)$/.test(k)],
   ['Parents & family', k=>/Parents|family/.test(k)],
   ['Events', k=>/^e\d/.test(k)],
   ['Date & time', k=>/^(date|day|month|year|time|timenote)$/.test(k)],
@@ -638,6 +640,7 @@ const GROUPS = [
   if(g.length){ const l=document.createElement('link'); l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?'+g.join('&')+'&display=swap'; document.head.appendChild(l); }
   FONTS.filter(f=>f.file).forEach(f=>{ new FontFace(f.name,`url("${f.file}")`).load().then(ff=>{ document.fonts.add(ff); ED&&drawEditor(); }).catch(()=>console.warn('Font file not found:',f.file)); });
 })();
+document.fonts.addEventListener('loadingdone',()=>ED&&scheduleDraw());   // web fonts arrive late: redraw with them
 const fontOptions = sel => FONTS.map(f=>`<option ${f.name===sel?'selected':''} style="font-family:'${f.name}'">${f.name}</option>`).join('');
 const useFont = async name => { try{ await document.fonts.load(`700 40px "${name}"`); await document.fonts.load(`40px "${name}"`); }catch{} };
 
@@ -646,11 +649,12 @@ function lum(c){ return .299*c[0]+.587*c[1]+.114*c[2]; }
 function dist(a,b){ return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]); }
 function median(arr){ const s=arr.slice().sort((a,b)=>a-b); return s[s.length>>1]; }
 const hex = a => '#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');
-function paperAround(x0,y0,x1,y1){
+function paperAround(x0,y0,x1,y1,part){
   const {data,w,h}=ED, px=(x,y)=>{ const i=(y*w+x)*4; return [data[i],data[i+1],data[i+2]]; }, ring=[];
   const X0=Math.max(0,x0-6|0),Y0=Math.max(0,y0-6|0),X1=Math.min(w-1,x1+6|0),Y1=Math.min(h-1,y1+6|0);
-  for(let x=X0;x<=X1;x+=2){ ring.push(px(x,Y0),px(x,Y1)); }
-  for(let y=Y0;y<=Y1;y+=2){ ring.push(px(X0,y),px(X1,y)); }
+  const ym=(Y0+Y1)>>1;
+  for(let x=X0;x<=X1;x+=2){ if(part!=='bot') ring.push(px(x,Y0)); if(part!=='top') ring.push(px(x,Y1)); }
+  for(let y=Y0;y<=Y1;y+=2){ if(part==='top'&&y>ym||part==='bot'&&y<ym) continue; ring.push(px(X0,y),px(X1,y)); }
   return [0,1,2].map(c=>median(ring.map(p=>p[c])));
 }
 // ink = the pixels inside the field that differ most from the paper
@@ -663,7 +667,8 @@ function fieldColours(f,fallbackInk){
     const avg=[0,1,2].map(c=>Math.round(top.reduce((s,p)=>s+p[c],0)/top.length));
     if(dist(avg,paper)>70) ink=avg; }
   const fb = fallbackInk || (lum(paper)<110?'#f6e7c8':'#5c1428');
-  return {paper:hex(paper), ink: ink?hex(ink):fb};
+  const top=paperAround(x0,y0,x1,y1,'top'), bot=paperAround(x0,y0,x1,y1,'bot');
+  return {paper:hex(paper), ink: ink?hex(ink):fb, top:hex(top), bot:hex(bot)};
 }
 
 /* ---- open a card ---- */
@@ -671,7 +676,7 @@ async function openEditor(id){
   $('edName').textContent=ITEM(id).name||''; $('edTitle').textContent='Edit your '+KIND_OF(id); $('veditor').classList.add('hidden'); VE.stop&&VE.stop();
   const fields = withParents(FIELDS[id] || []);   // cards without fields: edit with Erase + Add text
   let img; try{ img = await (imgCache[id] ||= loadImg(CARD(id))); }catch{ alert('Sorry, this card image could not be loaded.'); return; }
-  await Promise.all(['Great Vibes','Cormorant Garamond'].map(useFont));
+  await Promise.all([...new Set(['Great Vibes','Cormorant Garamond',...fields.map(f=>DEF_FONT[f[7]])])].filter(Boolean).map(useFont));
   const w=img.naturalWidth,h=img.naturalHeight, c=document.createElement('canvas'); c.width=w; c.height=h;
   const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0);
   ED = {id,img,w,h,fields,k:Math.max(1,1400/w),data:x.getImageData(0,0,w,h).data,texts:[],erased:[],sel:null};
@@ -832,8 +837,9 @@ function selectText(id){ ED.sel=id; document.querySelectorAll('#edTexts .ed-item
 /* ---- drawing ---- */
 let drawPending=false;
 function scheduleDraw(){ if(drawPending) return; drawPending=true; requestAnimationFrame(()=>{ drawPending=false; drawEditor(); }); }
-function cover(ctx,x0,y0,x1,y1,paper){
-  ctx.save(); ctx.fillStyle=paper; ctx.filter='blur(3px)'; ctx.fillRect(x0-6,y0-5,x1-x0+12,y1-y0+10);
+function cover(ctx,x0,y0,x1,y1,paper,top,bot){
+  ctx.save(); ctx.fillStyle=paper;
+  if(top&&bot&&top!==bot){ const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,top); g.addColorStop(1,bot); ctx.fillStyle=g; } ctx.filter='blur(3px)'; ctx.fillRect(x0-6,y0-5,x1-x0+12,y1-y0+10);
   ctx.filter='none'; ctx.fillRect(x0-3,y0-2,x1-x0+6,y1-y0+4); ctx.restore();
 }
 function drawEditor(forExport=false){
@@ -847,7 +853,7 @@ function drawEditor(forExport=false){
     const [key,,orig,x0,y0,x1,y1,kind]=f, val=vals[key]??'', st=style[key];
     const styled = st.font!==DEF_FONT[kind] || st.scale!==100 || st.color!==cols[key].ink;
     if(val===orig && !styled) return;          // untouched: keep the printed original
-    if(orig) cover(ctx,x0,y0,x1,y1,cols[key].paper);
+    if(orig) cover(ctx,x0,y0,x1,y1,cols[key].paper,cols[key].top,cols[key].bot);
     const o=ED.off[key]||{dx:0,dy:0}, X0=x0+o.dx,Y0=y0+o.dy,X1=x1+o.dx,Y1=y1+o.dy;
     if(!orig&&f[8]&&val) cover(ctx,X0+10,Y0,X1-10,Y1,cols[key].paper);   // added father line: clean strip behind it
     drawField(ctx,val,X0,Y0,X1,Y1,kind,st);
@@ -862,9 +868,9 @@ function drawEditor(forExport=false){
 }
 function drawField(ctx,val,x0,y0,x1,y1,kind,st){
   const lines=val.split('\n').map(s=>s.trim()).filter(Boolean); if(!lines.length) return;
-  const caps=kind==='C', script=st.font==='Great Vibes'||kind==='s', W=x1-x0, lh=(y1-y0)/lines.length, cx=(x0+x1)/2, sc=st.scale/100;
+  const caps=kind==='C'||kind==='B', script=st.font==='Great Vibes'||kind==='s', W=x1-x0, lh=(y1-y0)/lines.length, cx=(x0+x1)/2, sc=st.scale/100;
   ctx.fillStyle=st.color; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  if('letterSpacing' in ctx) ctx.letterSpacing = caps ? '0.06em' : '0px';
+  if('letterSpacing' in ctx) ctx.letterSpacing = kind==='C' ? '0.06em' : kind==='B' ? '0.02em' : '0px';
   const maxW = W*(script?1.25:1.12)*Math.max(1,sc);
   lines.forEach((line,i)=>{
     const s = caps ? line.toUpperCase() : line;

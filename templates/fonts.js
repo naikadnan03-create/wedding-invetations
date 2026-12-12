@@ -15,6 +15,8 @@ const FONTS = [
   {name:'Parisienne', google:true},
   {name:'Alex Brush', google:true},
   {name:'Poppins', google:true},
+  {name:'Oswald', google:true},
+  {name:'Montserrat', google:true},
   {name:'Yatra One', google:true},
   {name:'Noto Serif Devanagari', google:true},
   {name:'Noto Nastaliq Urdu', google:true},
