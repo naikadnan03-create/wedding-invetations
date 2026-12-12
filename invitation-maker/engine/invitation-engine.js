@@ -161,13 +161,18 @@
     const minSize = field.minFontSize || Math.max(8, Math.round(maxSize * 0.35));
     const maxLines = field.maxLines || 1;
     const maxHeight = field.maxHeight || Infinity;
-    let size = maxSize;
-    for (let guard = 0; guard < 400; guard++) {
+    const fitsAt = (size) => {
       tb.set({ fontSize: size, width: field.width });
       tb.initDimensions();
-      const fits = tb.textLines.length <= maxLines && tb.width <= field.width + 0.5 && tb.height <= maxHeight + 0.5;
-      if (fits || size <= minSize) break;
-      size = Math.max(minSize, size - Math.max(0.5, size * 0.02));
+      return tb.textLines.length <= maxLines && tb.width <= field.width + 0.5 && tb.height <= maxHeight + 0.5;
+    };
+    // binary search for the largest size that fits (a few measurements per keystroke instead of dozens)
+    if (!fitsAt(maxSize)) {
+      let lo = minSize, hi = maxSize;
+      if (fitsAt(lo)) {
+        while (hi - lo > 0.5) { const mid = (lo + hi) / 2; if (fitsAt(mid)) lo = mid; else hi = mid; }
+      }
+      fitsAt(lo);
     }
     // Words that still do not fit at the minimum size: compress horizontally instead of overflowing.
     tb.set({ scaleX: field.scaleX || 1 });
@@ -195,7 +200,7 @@
         preserveObjectStacking: true,
         selection: false,
         backgroundColor: '#ffffff',
-        enableRetinaScaling: true,
+        enableRetinaScaling: false,   // the card is shown smaller than its real size, so extra screen pixels only slow phones down
       });
       this.fitDisplay(this.options.displayWidth);
       this._bindEditing();

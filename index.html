@@ -493,7 +493,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Card preview"><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous card">‹</button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next card">›</button><div style="text-align:center"><p id="lbName" class="lb-name"></p><img id="lbImg" alt="Sample card">
   <div class="actions"><a class="btn gold" id="lbDl" download><i class="ic" data-ic="download" aria-hidden="true"></i>Download</a><button class="btn gold" id="lbUse"><i class="ic" data-ic="pen" aria-hidden="true"></i><span id="lbUseTxt">Edit this card</span></button><button class="btn alt" id="lbClose" style="color:#fff;border-color:#fff"><i class="ic" data-ic="x" aria-hidden="true"></i>Close</button></div></div></div>
 
-<section id="editor" class="editor hidden">
+<section id="editor" class="editor hidden" data-lenis-prevent>
   <h2><span id="edTitle">Edit your card</span><span id="edName" class="ed-name"></span></h2>
   <p class="ed-note">Type in the boxes and the card changes as you type. To change any other line on the card, use <b>Erase an area</b> to wipe it, then <b>Add text</b> to write your own. Drag any changed or added text on the card to move it. Use <b>Pick date</b> and <b>Pick time</b> under those boxes.</p>
   <div class="ed-grid">
@@ -519,7 +519,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   </div>
 </section>
 
-<section id="meditor" class="editor hidden" aria-label="Invitation editor">
+<section id="meditor" class="editor hidden" aria-label="Invitation editor" data-lenis-prevent>
   <h2>Edit your invitation<span id="mkName" class="ed-name"></span></h2>
   <p class="ed-note">Type in the boxes and the card changes as you type — only the text changes, the design stays the same. Long text shrinks to fit. Tap any text on the card to move it, drag a corner to resize it, or double-tap to type on the card.</p>
   <div class="ed-grid">
@@ -536,7 +536,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   </div>
 </section>
 
-<section id="veditor" class="editor veditor hidden" aria-label="Video invite editor">
+<section id="veditor" class="editor veditor hidden" aria-label="Video invite editor" data-lenis-prevent>
   <h2>Edit your video<span id="veName" class="ed-name"></span></h2>
   <p class="ed-note">Type the names, date and venue — the video changes as you type. Drag any text on the video to move it. When it looks right, press <b>Make my video</b>; it plays through once while it is recorded.</p>
   <div class="ed-grid">
@@ -884,8 +884,11 @@ function cover(ctx,x0,y0,x1,y1,paper,top,bot){
   ctx.filter='none'; ctx.fillRect(x0-3,y0-2,x1-x0+6,y1-y0+4); ctx.restore();
 }
 function drawEditor(forExport=false){
-  const {img,w,h,k,fields,vals,cols,style}=ED, cv=$('edCanvas');
-  cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+  const {img,w,h,fields,vals,cols,style}=ED, cv=$('edCanvas');
+  // preview: only as many pixels as the screen shows (big canvases made typing freeze on phones); download: full size
+  const k = forExport ? ED.k : Math.min(ED.k, Math.max(.25, (cv.clientWidth||460)*Math.min(devicePixelRatio||1,2)/w));
+  const CW=Math.round(w*k), CH=Math.round(h*k);
+  if(cv.width!==CW||cv.height!==CH){ cv.width=CW; cv.height=CH; }
   const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,cv.width,cv.height);
   ctx.save(); ctx.scale(k,k);
   ED.erased.forEach(e=>cover(ctx,e.x0,e.y0,e.x1,e.y1,e.paper));
