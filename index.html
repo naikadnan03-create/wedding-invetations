@@ -580,6 +580,41 @@ footer a:hover{color:var(--accent)}
 .ha span .ic{width:22px;height:22px;color:var(--ink-2)}
 .ha:hover span .ic{color:var(--accent)}
 @media (max-width:640px){.tb-brand span{display:none}.tb-brand{font-size:19px;gap:8px}.tb-brand .ic{width:26px;height:26px}.topbar .btn.tb-cta{padding:8px 14px;font-size:14px}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cats .cat{min-height:100px;padding:12px}.cat-nm{font-size:13px}}
+/* ===== Softer pass: rounded corners, light rules, gentle shadows and easing ===== */
+:root{--rule:#E8E8EC;--rule-2:#D6D6DC;--r-s:12px;--r-m:18px;--r-l:24px;--soft:0 1px 2px #1111110a,0 8px 24px -12px #11111124;--soft-h:0 2px 4px #1111110d,0 18px 36px -16px #11111133;--ease:cubic-bezier(.22,.8,.3,1)}
+.topbar{border-bottom:1px solid var(--rule);box-shadow:0 1px 12px -6px #11111118}
+.topbar .btn.tb-cta,.hero .btn.hero-cta,.btn,.chips button,.s-more .btn,.ve-bar .btn,.lb-nav,#lbClose{border-radius:var(--r-s)!important}
+.btn,.chips button,.ha,.s-grid figure,.cats .cat,.cat-ic,.lb-nav{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease),border-color .35s var(--ease)}
+.btn:hover:not(:disabled){transform:translateY(-1px)!important;box-shadow:var(--soft)!important}
+.btn.alt{box-shadow:inset 0 0 0 1px var(--rule-2)}
+.hero{border-bottom:0}
+.hero-kicker{border-top-width:3px;border-radius:2px}
+.hero-title{font-weight:650!important;letter-spacing:-.035em}
+.hero-art{gap:12px;background:none;border:0}
+.ha{border-radius:var(--r-m);overflow:hidden;box-shadow:var(--soft);background:var(--paper)}
+.ha:hover{transform:translateY(-4px);box-shadow:var(--soft-h)}
+.ha span{border-top:1px solid var(--rule)}
+.ha img{filter:none}
+.how h2,.samples h2{border-top:0;padding-top:0}
+.how-grid{border-top:0;gap:16px}
+.how-grid>div,.how-grid>div+div{background:var(--panel)!important;border:0!important;border-radius:var(--r-l)!important;padding:24px!important}
+.chips button{box-shadow:inset 0 0 0 1px var(--rule)}
+.cats{gap:10px!important;border:0}
+.cats .cat{border:0;border-radius:var(--r-m)!important;background:var(--panel);min-height:108px}
+.cats .cat:hover{background:#EFEFF2;transform:translateY(-2px)!important}
+.cat-ic{border-radius:var(--r-s);background:var(--paper)}
+.cats .cat[aria-pressed=true]{background:var(--ink)}
+.s-grid figure{border:0;border-radius:var(--r-m);box-shadow:var(--soft)}
+.s-grid figure:hover{transform:translateY(-4px);box-shadow:var(--soft-h)}
+.s-grid figcaption{border-top:1px solid var(--rule)}
+.s-empty,.ed-form,.ed-item,.fancy-select{border-radius:var(--r-l)!important}
+.editor{border-top:0!important;background:var(--paper);border-radius:28px;box-shadow:var(--soft)}
+input,select,textarea,.ed-form input,.ed-form textarea,.ed-item input,.ed-item select,.ed-item textarea{border-radius:10px!important}
+.ed-prev canvas,.mk-prev .canvas-container{border-radius:var(--r-m);box-shadow:var(--soft-h)}
+.lightbox img{border-radius:var(--r-m)}
+.lb-nav{border-radius:50%!important}
+footer{border-top:1px solid var(--rule)!important}
+@media (prefers-reduced-motion:reduce){.ha:hover,.s-grid figure:hover,.cats .cat:hover,.btn:hover{transform:none!important}}
 </style>
 </head>
 <body>
