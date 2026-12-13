@@ -21,12 +21,12 @@
     },
     {
       "id": "cricket-03",
-      "name": "Cricket Is More Than A Game",
+      "name": "Cricket Premier League – Night Match",
       "category": "cricket",
       "path": "cricket/cricket-03/template.json",
       "preview": "cricket/cricket-03/preview.jpg",
-      "width": 736,
-      "height": 1104
+      "width": 831,
+      "height": 1248
     },
     {
       "id": "cricket-04",
@@ -34,8 +34,8 @@
       "category": "cricket",
       "path": "cricket/cricket-04/template.json",
       "preview": "cricket/cricket-04/preview.jpg",
-      "width": 736,
-      "height": 920
+      "width": 896,
+      "height": 1120
     },
     {
       "id": "cricket-05",
@@ -43,8 +43,8 @@
       "category": "cricket",
       "path": "cricket/cricket-05/template.json",
       "preview": "cricket/cricket-05/preview.jpg",
-      "width": 735,
-      "height": 1041
+      "width": 832,
+      "height": 1178
     },
     {
       "id": "cricket-06",
@@ -52,8 +52,8 @@
       "category": "cricket",
       "path": "cricket/cricket-06/template.json",
       "preview": "cricket/cricket-06/preview.jpg",
-      "width": 736,
-      "height": 1104
+      "width": 831,
+      "height": 1248
     },
     {
       "id": "cricket-07",

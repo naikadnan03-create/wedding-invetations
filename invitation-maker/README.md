@@ -40,10 +40,10 @@ python3 -m http.server 8080      # or: npx serve .
 |---|---|---|
 | cricket-01 | Premier Cricket League – Tournament Call | 8 |
 | cricket-02 | Cricket Match Prediction | 12 |
-| cricket-03 | Cricket Is More Than A Game | 8 |
-| cricket-04 | Turf Box Cricket Tournament | 17 |
-| cricket-05 | Campus Cricket League | 14 |
-| cricket-06 | Friends Eleven – Grand Final | 11 |
+| cricket-03 | Cricket Premier League – Night Match (new background) | 12 |
+| cricket-04 | Turf Box Cricket Tournament (new background) | 12 |
+| cricket-05 | Campus Cricket League (new background) | 12 |
+| cricket-06 | Friends Eleven – Grand Final (new background) | 9 |
 | cricket-07 | LPL – Lalganj Premium League (Hindi venue line) | 11 |
 | cricket-08 | Mhasla Premier League | 14 |
 | cricket-09 | Aflatoon Premier League | 21 |
@@ -129,6 +129,8 @@ All changes are stored as overrides in `getState()`.
 The background must already be text-free where the dynamic text goes. If your artwork has text baked in, remove it in an image editor first (Photoshop Generative Fill / content-aware fill), then save that as `background.jpg`.
 
 ## About the backgrounds in this kit
+
+- **cricket-03 … cricket-06** now use fully text-free backgrounds supplied by the owner (no old-text smudges). Their text layers were laid out fresh for these backgrounds; `original.jpg` is the same background.
 
 - `original.jpg` is your file, unchanged.
 - `background.jpg` for **cricket-02 … cricket-09** is the `clean/` version from your repository. In some flat panels that clean version still showed faint old letters: the button and website bars (02), the date/time/entry panels and phone row (09), the prize boxes, dates and contact line (08), the quote and slogan (03), the info bar (05), the date/venue boxes (06) and the venue pill (07). Only those letter pixels were filled in. The "SEASON 01" white label box in 08 was rebuilt from the original by removing just the navy letters.

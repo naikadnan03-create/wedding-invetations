@@ -1,75 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="736" height="920" viewBox="0 0 736 920" data-template="cricket-04">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="896" height="1120" viewBox="0 0 896 1120" data-template="cricket-04">
   <title>Turf Box Cricket Tournament</title>
   <defs>
     <style>@import url("../../../fonts/fonts.css");</style>
+    <filter id="shadow-title_1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.75)"/></filter>
+    <linearGradient id="grad-title_2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E6E8EC"/><stop offset="1" stop-color="#A9AFB8"/></linearGradient>
+    <filter id="shadow-title_2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.75)"/></filter>
+    <filter id="shadow-title_3" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.75)"/></filter>
+    <filter id="shadow-subtitle" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-date" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-fee" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-rules" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-prize_1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-prize_2" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-venue" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.75)"/></filter>
+    <filter id="shadow-invite_line" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
+    <filter id="shadow-contact" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.85)"/></filter>
   </defs>
-  <image id="background" x="0" y="0" width="736" height="920" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <image id="background" x="0" y="0" width="896" height="1120" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
   <g id="text-layers">
-    <text id="title_line_1" data-label="Title line 1" data-default="TURF BOX" data-align="right" data-box-width="332.15" data-max-lines="1" data-font-size="99.59" data-min-font-size="40" data-editable="true" transform="translate(533 87) scale(0.91 1)" font-family="Anton" font-size="99.59" font-weight="400" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-158.87" y="31.29">TURF BOX</tspan>
+    <text id="title_1" data-label="Title line 1" data-default="TURF BOX" data-align="center" data-box-width="420" data-max-lines="1" data-font-size="96" data-min-font-size="38.4" data-editable="true" transform="translate(650 115)" font-family="Anton" font-size="96" font-weight="400" font-style="normal" fill="#F7C531" filter="url(#shadow-title_1)" xml:space="preserve">
+      <tspan x="-164.53" y="30.16">TURF BOX</tspan>
     </text>
-    <text id="title_line_2" data-label="Title line 2" data-default="CRICKET" data-align="center" data-box-width="418.5" data-max-lines="1" data-font-size="157.65" data-min-font-size="63" data-editable="true" transform="translate(491 211) scale(0.9 1)" font-family="Anton" font-size="157.65" font-weight="400" font-style="normal" fill="#F4F4F4" xml:space="preserve">
-      <tspan x="-231.01" y="49.52">CRICKET</tspan>
+    <text id="title_2" data-label="Title line 2" data-default="CRICKET" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="150" data-min-font-size="60" data-editable="true" transform="translate(630 250)" font-family="Anton" font-size="150" font-weight="400" font-style="normal" fill="url(#grad-title_2)" filter="url(#shadow-title_2)" xml:space="preserve">
+      <tspan x="-219.8" y="47.12">CRICKET</tspan>
     </text>
-    <text id="title_line_3" data-label="Title line 3" data-default="TOURNAMENT" data-align="center" data-box-width="413.92" data-max-lines="1" data-font-size="80.79" data-min-font-size="32" data-editable="true" transform="translate(492.5 311) scale(1.04 1)" font-family="Anton" font-size="80.79" font-weight="400" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-196.59" y="25.38">TOURNAMENT</tspan>
+    <text id="title_3" data-label="Title line 3" data-default="TOURNAMENT" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="92" data-min-font-size="36.8" data-editable="true" transform="translate(630 375)" font-family="Anton" font-size="92" font-weight="400" font-style="normal" fill="#F7C531" filter="url(#shadow-title_3)" xml:space="preserve">
+      <tspan x="-223.87" y="28.9">TOURNAMENT</tspan>
     </text>
-    <text id="subtitle" data-label="Subtitle" data-default="[[GET READY FOR THE ULTIMATE]]
-INDOOR CRICKET SHOWDOWN!" data-align="center" data-box-width="420" data-max-lines="2" data-font-size="27.74" data-min-font-size="11" data-editable="true" transform="translate(489 376)" font-family="Poppins" font-size="27.74" font-weight="400" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-195.75" y="-11.03"><tspan fill="#F2C230">GET READY FOR THE ULTIMATE</tspan></tspan>
-      <tspan x="-207.11" y="28.46">INDOOR CRICKET SHOWDOWN!</tspan>
+    <text id="subtitle" data-label="Subtitle" data-default="GET READY FOR THE ULTIMATE
+INDOOR CRICKET SHOWDOWN!" data-align="center" data-box-width="480" data-max-lines="2" data-font-size="30" data-min-font-size="12" data-editable="true" transform="translate(630 465)" font-family="Oswald" font-size="30" font-weight="500" font-style="normal" fill="#FFFFFF" filter="url(#shadow-subtitle)" xml:space="preserve">
+      <tspan x="-173.28" y="-8.37">GET READY FOR THE ULTIMATE</tspan>
+      <tspan x="-177.31" y="27.22">INDOOR CRICKET SHOWDOWN!</tspan>
     </text>
-    <text id="date" data-label="Date" data-default="11/05/25" data-align="left" data-box-width="150.49" data-max-lines="1" data-font-size="20.57" data-min-font-size="8" data-editable="true" transform="translate(436 440) scale(1.49 1)" font-family="Poppins" font-size="20.57" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-50.5" y="6.46">11/05/25</tspan>
+    <text id="date" data-label="Date &amp; time" data-default="[[11 MAY 2025]]  |  8 AM – 1 PM" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="36" data-min-font-size="14.4" data-editable="true" transform="translate(630 545)" font-family="Oswald" font-size="36" font-weight="700" font-style="normal" fill="#FFFFFF" filter="url(#shadow-date)" xml:space="preserve">
+      <tspan x="-204.79" y="11.31"><tspan fill="#F7C531">11 MAY 2025</tspan>  |  8 AM – 1 PM</tspan>
     </text>
-    <text id="timing" data-label="Timing" data-default="Timing 8am - 1pm" data-align="left" data-box-width="150.92" data-max-lines="1" data-font-size="14.06" data-min-font-size="7" data-editable="true" transform="translate(438 463) scale(0.98 1)" font-family="Poppins" font-size="14.06" font-weight="500" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-77" y="4.42">Timing 8am - 1pm</tspan>
+    <text id="fee" data-label="Entry fee" data-default="ENTRY FEE ₹2,500 / TEAM" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="32" data-min-font-size="12.8" data-editable="true" transform="translate(630 600)" font-family="Oswald" font-size="32" font-weight="600" font-style="normal" fill="#F7C531" filter="url(#shadow-fee)" xml:space="preserve">
+      <tspan x="-163.01" y="10.05">ENTRY FEE ₹2,500 / TEAM</tspan>
     </text>
-    <text id="entry_fee_label" data-label="Entry fee label" data-default="Entry Fee" data-align="left" data-box-width="125.73" data-max-lines="1" data-font-size="26.04" data-min-font-size="10" data-editable="true" transform="translate(636 433) scale(0.99 1)" font-family="Poppins" font-size="26.04" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-63.5" y="8.18">Entry Fee</tspan>
+    <text id="rules" data-label="Rules" data-default="Open age category • 7 players + 3 substitutes
+7 overs per innings • Tennis ball
+Knockout matches • Advance ₹1,000 (non-refundable)" data-align="center" data-box-width="500" data-max-lines="3" data-font-size="21" data-min-font-size="8.4" data-editable="true" transform="translate(630 690)" font-family="Poppins" font-size="17.85" font-weight="500" font-style="normal" fill="#E6E8EC" filter="url(#shadow-rules)" xml:space="preserve">
+      <tspan x="-205.02" y="-21.62">Open age category • 7 players + 3 substitutes</tspan>
+      <tspan x="-141.53" y="5.61">7 overs per innings • Tennis ball</tspan>
+      <tspan x="-246.78" y="32.84">Knockout matches • Advance ₹1,000 (non-refundable)</tspan>
     </text>
-    <text id="entry_fee" data-label="Entry fee" data-default="2500/-" data-align="left" data-box-width="126" data-max-lines="1" data-font-size="18.38" data-min-font-size="7" data-editable="true" transform="translate(637 465) scale(1.26 1)" font-family="Poppins" font-size="18.38" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-50" y="5.77">2500/-</tspan>
+    <text id="prize_1" data-label="First prize" data-default="[[FIRST PRIZE]]
+₹5,000 + TROPHY" data-align="center" data-box-width="230" data-max-lines="2" data-font-size="32" data-min-font-size="12.8" data-editable="true" transform="translate(505 805)" font-family="Oswald" font-size="31.7" font-weight="700" font-style="normal" fill="#FFFFFF" filter="url(#shadow-prize_1)" xml:space="preserve">
+      <tspan x="-77.63" y="-8.85"><tspan fill="#F7C531">FIRST PRIZE</tspan></tspan>
+      <tspan x="-114.66" y="28.76">₹5,000 + TROPHY</tspan>
     </text>
-    <text id="rules" data-label="Rules / details" data-default="This is Open Age Category of Turf Cricket Tournament
-7 Main Players with 3 Substitute in Each Team
-7 Overs Per Innings
-Tennis Ball Tournament
-Matches will be Conducted on Knockout Basis
-Advance Payment Rs. 1000/- (Non-refundable)" data-align="right" data-box-width="400" data-max-lines="7" data-font-size="14.72" data-min-font-size="7" data-editable="true" transform="translate(497 581)" font-family="Poppins" font-size="14.72" font-weight="400" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-193.64" y="-72.31">This is Open Age Category of Turf Cricket Tournament</tspan>
-      <tspan x="-132.01" y="-41.53">7 Main Players with 3 Substitute in Each Team</tspan>
-      <tspan x="61.76" y="-10.76">7 Overs Per Innings</tspan>
-      <tspan x="27.95" y="20.01">Tennis Ball Tournament</tspan>
-      <tspan x="-136.87" y="50.78">Matches will be Conducted on Knockout Basis</tspan>
-      <tspan x="-145.96" y="81.55">Advance Payment Rs. 1000/- (Non-refundable)</tspan>
-    </text>
-    <text id="prize_1_label" data-label="Prize 1 label" data-default="First Prize" data-align="left" data-box-width="165.3" data-max-lines="1" data-font-size="25" data-min-font-size="10" data-editable="true" transform="translate(374 702) scale(0.95 1)" font-family="Poppins" font-size="25" font-weight="600" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-87" y="7.85">First Prize</tspan>
-    </text>
-    <text id="prize_1" data-label="Prize 1" data-default="5000 + Trophy" data-align="left" data-box-width="172.66" data-max-lines="1" data-font-size="24" data-min-font-size="10" data-editable="true" transform="translate(377 728) scale(0.97 1)" font-family="Poppins" font-size="24" font-weight="600" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-89" y="7.54">5000 + Trophy</tspan>
-    </text>
-    <text id="prize_2_label" data-label="Prize 2 label" data-default="Runner up" data-align="left" data-box-width="171.27" data-max-lines="1" data-font-size="23.62" data-min-font-size="9" data-editable="true" transform="translate(613 700) scale(0.99 1)" font-family="Poppins" font-size="23.62" font-weight="600" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-86.5" y="7.42">Runner up</tspan>
-    </text>
-    <text id="prize_2" data-label="Prize 2" data-default="3000 + Trophy" data-align="left" data-box-width="173.63" data-max-lines="1" data-font-size="24" data-min-font-size="10" data-editable="true" transform="translate(614 728) scale(0.97 1)" font-family="Poppins" font-size="24" font-weight="600" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-89.5" y="7.54">3000 + Trophy</tspan>
+    <text id="prize_2" data-label="Runner-up prize" data-default="[[RUNNER UP]]
+₹3,000 + TROPHY" data-align="center" data-box-width="230" data-max-lines="2" data-font-size="32" data-min-font-size="12.8" data-editable="true" transform="translate(755 805)" font-family="Oswald" font-size="31.7" font-weight="700" font-style="normal" fill="#FFFFFF" filter="url(#shadow-prize_2)" xml:space="preserve">
+      <tspan x="-75.54" y="-8.85"><tspan fill="#F7C531">RUNNER UP</tspan></tspan>
+      <tspan x="-114.74" y="28.76">₹3,000 + TROPHY</tspan>
     </text>
     <text id="venue" data-label="Venue" data-default="Velammal Sports Academy, Ambal Nagar,
-Pallikaranai, Chennai" data-align="right" data-box-width="420" data-max-lines="2" data-font-size="19.02" data-min-font-size="8" data-editable="true" transform="translate(486 790)" font-family="Poppins" font-size="19.02" font-weight="600" font-style="normal" fill="#1C1A4F" xml:space="preserve">
-      <tspan x="-200.32" y="-5.74">Velammal Sports Academy, Ambal Nagar,</tspan>
-      <tspan x="2.74" y="17.69">Pallikaranai, Chennai</tspan>
+Pallikaranai, Chennai" data-align="center" data-box-width="500" data-max-lines="2" data-font-size="25" data-min-font-size="10" data-editable="true" transform="translate(630 905)" font-family="Poppins" font-size="23.13" font-weight="600" font-style="normal" fill="#F7C531" filter="url(#shadow-venue)" xml:space="preserve">
+      <tspan x="-249.44" y="-6.45">Velammal Sports Academy, Ambal Nagar,</tspan>
+      <tspan x="-126" y="20.98">Pallikaranai, Chennai</tspan>
     </text>
-    <text id="invite_line" data-label="Invitation line" data-default="Join us for an exciting day of cricketing action!" data-align="right" data-box-width="400.44" data-max-lines="1" data-font-size="18.05" data-min-font-size="7" data-editable="true" transform="translate(498 836) scale(0.94 1)" font-family="Poppins" font-size="18.05" font-weight="400" font-style="normal" fill="#F2C230" xml:space="preserve">
-      <tspan x="-204.66" y="5.67">Join us for an exciting day of cricketing action!</tspan>
+    <text id="invite_line" data-label="Invitation line" data-default="Join us for an exciting day of cricketing action!" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="21" data-min-font-size="8.4" data-editable="true" transform="translate(630 975)" font-family="Poppins" font-size="20.21" font-weight="500" font-style="normal" fill="#FFFFFF" filter="url(#shadow-invite_line)" xml:space="preserve">
+      <tspan x="-236.63" y="6.35">Join us for an exciting day of cricketing action!</tspan>
     </text>
-    <text id="registration_label" data-label="Registration label" data-default="FOR REGISTRATION" data-align="right" data-box-width="302.1" data-max-lines="1" data-font-size="20.28" data-min-font-size="8" data-editable="true" transform="translate(547 865) scale(0.95 1)" font-family="Poppins" font-size="20.28" font-weight="700" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-32.97" y="6.37">FOR REGISTRATION</tspan>
-    </text>
-    <text id="phone" data-label="Phone numbers" data-default="+91 81221 16402 | +91 90808 89863" data-align="right" data-box-width="400.86" data-max-lines="1" data-font-size="19.59" data-min-font-size="8" data-editable="true" transform="translate(497 887) scale(1.02 1)" font-family="Poppins" font-size="19.59" font-weight="600" font-style="normal" fill="#FFFFFF" xml:space="preserve">
-      <tspan x="-132.89" y="6.15">+91 81221 16402 | +91 90808 89863</tspan>
+    <text id="contact" data-label="Registration" data-default="FOR REGISTRATION
++91 81221 16402  |  +91 90808 89863" data-align="center" data-box-width="480" data-max-lines="2" data-font-size="28" data-min-font-size="11.2" data-editable="true" transform="translate(630 1040)" font-family="Oswald" font-size="28" font-weight="600" font-style="normal" fill="#FFFFFF" filter="url(#shadow-contact)" xml:space="preserve">
+      <tspan x="-106.33" y="-7.82">FOR REGISTRATION</tspan>
+      <tspan x="-209.87" y="25.41">+91 81221 16402  |  +91 90808 89863</tspan>
     </text>
   </g>
 </svg>

@@ -1,11 +1,11 @@
 {
   "id": "cricket-03",
-  "name": "Cricket Is More Than A Game",
+  "name": "Cricket Premier League – Night Match",
   "category": "cricket",
-  "version": 1,
+  "version": 2,
   "canvas": {
-    "width": 736,
-    "height": 1104
+    "width": 831,
+    "height": 1248
   },
   "background": {
     "src": "background.jpg",
@@ -15,257 +15,408 @@
   "preview": "preview.jpg",
   "fields": [
     {
-      "id": "headline",
-      "label": "Headline",
+      "id": "invite_line",
+      "label": "Top line",
+      "type": "text",
+      "editable": true,
+      "default": "YOU ARE INVITED",
+      "left": 215,
+      "top": 70,
+      "width": 380,
+      "angle": 0,
+      "fontFamily": "Oswald",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 26,
+      "minFontSize": 10.4,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 300,
+      "textAlign": "center",
+      "fill": "#F7C531",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
+    },
+    {
+      "id": "title_1",
+      "label": "Title line 1",
       "type": "text",
       "editable": true,
       "default": "CRICKET",
-      "uppercase": true,
-      "left": 233,
-      "top": 128,
-      "width": 391,
+      "left": 215,
+      "top": 150,
+      "width": 390,
       "angle": 0,
       "fontFamily": "Anton",
       "fontWeight": 400,
       "fontStyle": "normal",
-      "fontSize": 124.8,
-      "minFontSize": 50,
-      "scaleX": 1.08,
-      "lineHeight": 1,
+      "fontSize": 118,
+      "minFontSize": 47.2,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
-      "textAlign": "left",
-      "fill": "#ECECEC",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          27,
-          59,
-          415,
-          168
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
         ]
-      }
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1,
+      "stroke": "#1b2333",
+      "strokeWidth": 1
     },
     {
-      "id": "subheadline",
-      "label": "Sub-headline",
-      "type": "textarea",
+      "id": "title_2",
+      "label": "Title line 2",
+      "type": "text",
       "editable": true,
-      "default": "IS MORE THAN\nA GAME",
-      "uppercase": true,
-      "left": 232,
-      "top": 263,
-      "width": 400,
+      "default": "PREMIER",
+      "left": 215,
+      "top": 262,
+      "width": 390,
       "angle": 0,
       "fontFamily": "Anton",
       "fontWeight": 400,
       "fontStyle": "normal",
-      "fontSize": 70.32,
-      "minFontSize": 28,
+      "fontSize": 96,
+      "minFontSize": 38.4,
       "scaleX": 1,
-      "lineHeight": 1.13,
+      "lineHeight": 1.05,
       "charSpacing": 0,
-      "textAlign": "left",
-      "fill": "#F5C518",
-      "maxLines": 2,
-      "maxHeight": 186,
-      "source": {
-        "originalTextBox": [
-          33,
-          179,
-          392,
-          331
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
         ]
-      }
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
+    },
+    {
+      "id": "title_3",
+      "label": "Title line 3",
+      "type": "text",
+      "editable": true,
+      "default": "LEAGUE 2027",
+      "left": 215,
+      "top": 356,
+      "width": 390,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 72,
+      "minFontSize": 28.8,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
     },
     {
       "id": "tagline",
       "label": "Tagline",
       "type": "textarea",
       "editable": true,
-      "default": "IT'S PASSION. IT'S EMOTION.\nIT'S OUR LIFE.",
-      "uppercase": true,
-      "left": 200,
-      "top": 369.5,
-      "width": 330,
+      "default": "PLAY HARD. PLAY SMART.\n[[PLAY TO WIN.]]",
+      "left": 215,
+      "top": 445,
+      "width": 390,
       "angle": 0,
-      "fontFamily": "Roboto Condensed",
+      "fontFamily": "Oswald",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 30,
+      "minFontSize": 12.0,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 2,
+      "highlightColor": "#F7C531"
+    },
+    {
+      "id": "date",
+      "label": "Date",
+      "type": "text",
+      "editable": true,
+      "default": "SUNDAY, 15 FEBRUARY 2027",
+      "left": 415,
+      "top": 880,
+      "width": 760,
+      "angle": 0,
+      "fontFamily": "Oswald",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 44,
+      "minFontSize": 17.6,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFF3A6"
+          ],
+          [
+            0.45,
+            "#F7C531"
+          ],
+          [
+            1,
+            "#C98A0B"
+          ]
+        ]
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "type": "text",
+      "editable": true,
+      "default": "MATCHES FROM 8:00 AM",
+      "left": 415,
+      "top": 935,
+      "width": 760,
+      "angle": 0,
+      "fontFamily": "Oswald",
       "fontWeight": 500,
       "fontStyle": "normal",
-      "fontSize": 24.31,
-      "minFontSize": 10,
+      "fontSize": 30,
+      "minFontSize": 12.0,
       "scaleX": 1,
-      "lineHeight": 1.18,
-      "charSpacing": 0,
-      "textAlign": "left",
-      "fill": "#F2F2F2",
-      "maxLines": 2,
-      "maxHeight": 72,
-      "source": {
-        "originalTextBox": [
-          37,
-          343,
-          317,
-          393
-        ]
-      }
-    },
-    {
-      "id": "quote_open",
-      "label": "Quote mark",
-      "type": "text",
-      "editable": false,
-      "default": "“",
-      "left": 586,
-      "top": 406,
-      "width": 41,
-      "angle": 0,
-      "fontFamily": "Anton",
-      "fontWeight": 400,
-      "fontStyle": "normal",
-      "fontSize": 83.19,
-      "minFontSize": 33,
-      "scaleX": 0.83,
-      "lineHeight": 1,
-      "charSpacing": 0,
-      "textAlign": "center",
-      "fill": "#F5C518",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          572,
-          360,
-          600,
-          382
-        ]
-      }
-    },
-    {
-      "id": "quote",
-      "label": "Quote",
-      "type": "textarea",
-      "editable": true,
-      "default": "TALENT\nWINS GAMES,\nBUT [[TEAMWORK]]\nWINS\nCHAMPIONSHIPS.",
-      "uppercase": true,
-      "left": 648,
-      "top": 448,
-      "width": 160,
-      "angle": 0,
-      "fontFamily": "Roboto Condensed",
-      "fontWeight": 600,
-      "fontStyle": "normal",
-      "fontSize": 21.03,
-      "minFontSize": 8,
-      "scaleX": 1,
-      "lineHeight": 1.29,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
       "fill": "#FFFFFF",
-      "highlightColor": "#F5C518",
-      "maxLines": 6,
-      "maxHeight": 169,
-      "source": {
-        "originalTextBox": [
-          571,
-          378,
-          724,
-          516
-        ]
-      }
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
     },
     {
-      "id": "quote_close",
-      "label": "Quote mark",
-      "type": "text",
-      "editable": false,
-      "default": "”",
-      "left": 696,
-      "top": 561,
-      "width": 37,
-      "angle": 0,
-      "fontFamily": "Anton",
-      "fontWeight": 400,
-      "fontStyle": "normal",
-      "fontSize": 75.59,
-      "minFontSize": 30,
-      "scaleX": 0.8,
-      "lineHeight": 1,
-      "charSpacing": 0,
-      "textAlign": "center",
-      "fill": "#F5C518",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          683,
-          520,
-          708,
-          540
-        ]
-      }
-    },
-    {
-      "id": "slogan",
-      "label": "Slogan",
+      "id": "venue",
+      "label": "Venue",
       "type": "text",
       "editable": true,
-      "default": "PLAY HARD.  PLAY SMART.  [[PLAY TO WIN.]]",
-      "uppercase": true,
-      "left": 258,
-      "top": 1028,
-      "width": 694,
+      "default": "[[VENUE:]] Gandhi Ground, Malvan",
+      "left": 415,
+      "top": 990,
+      "width": 760,
       "angle": 0,
-      "fontFamily": "Roboto Condensed",
+      "fontFamily": "Poppins",
       "fontWeight": 600,
       "fontStyle": "normal",
-      "fontSize": 35.26,
-      "minFontSize": 14,
-      "scaleX": 0.68,
-      "lineHeight": 1,
+      "fontSize": 28,
+      "minFontSize": 11.2,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
-      "textAlign": "left",
+      "textAlign": "center",
       "fill": "#FFFFFF",
-      "highlightColor": "#F5C518",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
       "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          24,
-          1013,
-          425,
-          1039
-        ]
-      }
+      "highlightColor": "#F7C531"
     },
     {
-      "id": "footer_tagline",
-      "label": "Footer tagline",
-      "type": "textarea",
+      "id": "fee",
+      "label": "Entry fee & prizes",
+      "type": "text",
       "editable": true,
-      "default": "LIVE CRICKET.\n[[LOVE CRICKET.]]",
-      "uppercase": true,
-      "left": 590,
-      "top": 1060,
-      "width": 170,
+      "default": "ENTRY ₹1,500 / TEAM  •  1ST PRIZE ₹21,000",
+      "left": 415,
+      "top": 1045,
+      "width": 760,
       "angle": 0,
-      "fontFamily": "Barlow Condensed",
+      "fontFamily": "Oswald",
+      "fontWeight": 600,
+      "fontStyle": "normal",
+      "fontSize": 28,
+      "minFontSize": 11.2,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#F7C531",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
+    },
+    {
+      "id": "rules",
+      "label": "Details",
+      "type": "text",
+      "editable": true,
+      "default": "Tennis ball • 8 overs a side • 11 players per team",
+      "left": 290,
+      "top": 1105,
+      "width": 520,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 22,
+      "minFontSize": 8.8,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#E6E8EC",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "type": "text",
+      "editable": true,
+      "default": "REGISTER: +91 98765 43210",
+      "left": 290,
+      "top": 1160,
+      "width": 520,
+      "angle": 0,
+      "fontFamily": "Oswald",
       "fontWeight": 700,
-      "fontStyle": "italic",
-      "fontSize": 29.07,
-      "minFontSize": 12,
+      "fontStyle": "normal",
+      "fontSize": 32,
+      "minFontSize": 12.8,
       "scaleX": 1,
-      "lineHeight": 0.91,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
       "fill": "#FFFFFF",
-      "highlightColor": "#F5C518",
-      "maxLines": 2,
-      "maxHeight": 73,
-      "source": {
-        "originalTextBox": [
-          517,
-          1033,
-          662,
-          1084
-        ]
-      }
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
+    },
+    {
+      "id": "organiser",
+      "label": "Organised by",
+      "type": "text",
+      "editable": true,
+      "default": "Organised by Malvan Sports Club",
+      "left": 290,
+      "top": 1210,
+      "width": 520,
+      "angle": 0,
+      "fontFamily": "Poppins",
+      "fontWeight": 500,
+      "fontStyle": "normal",
+      "fontSize": 20,
+      "minFontSize": 8.0,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#C9CED6",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
     }
   ]
 }

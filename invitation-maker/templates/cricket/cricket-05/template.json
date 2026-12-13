@@ -2,10 +2,10 @@
   "id": "cricket-05",
   "name": "Campus Cricket League",
   "category": "cricket",
-  "version": 1,
+  "version": 2,
   "canvas": {
-    "width": 735,
-    "height": 1041
+    "width": 832,
+    "height": 1178
   },
   "background": {
     "src": "background.jpg",
@@ -15,189 +15,148 @@
   "preview": "preview.jpg",
   "fields": [
     {
-      "id": "organizer",
-      "label": "Organizer",
+      "id": "organiser",
+      "label": "College / organiser",
       "type": "text",
       "editable": true,
-      "default": "SARASWATI",
-      "uppercase": true,
-      "left": 314,
-      "top": 57,
-      "width": 258,
+      "default": "SARASWATI GROUP OF COLLEGES",
+      "left": 416,
+      "top": 70,
+      "width": 420,
       "angle": 0,
-      "fontFamily": "Montserrat",
-      "fontWeight": 800,
-      "fontStyle": "normal",
-      "fontSize": 36.45,
-      "minFontSize": 15,
-      "scaleX": 0.74,
-      "lineHeight": 1,
-      "charSpacing": 0,
-      "textAlign": "left",
-      "fill": "#FFFFFF",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          220,
-          42,
-          391,
-          69
-        ]
-      }
-    },
-    {
-      "id": "organizer_line_2",
-      "label": "Organizer line 2",
-      "type": "text",
-      "editable": true,
-      "default": "GROUP OF COLLEGES",
-      "uppercase": true,
-      "left": 315,
-      "top": 83,
-      "width": 257,
-      "angle": 0,
-      "fontFamily": "Montserrat",
-      "fontWeight": 700,
-      "fontStyle": "normal",
-      "fontSize": 20.28,
-      "minFontSize": 8,
-      "scaleX": 0.74,
-      "lineHeight": 1,
-      "charSpacing": 0,
-      "textAlign": "left",
-      "fill": "#FFFFFF",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          220,
-          74,
-          391,
-          89
-        ]
-      }
-    },
-    {
-      "id": "organizer_place",
-      "label": "Organizer place",
-      "type": "text",
-      "editable": true,
-      "default": "Mohali, Punjab",
-      "left": 305,
-      "top": 96,
-      "width": 126,
-      "angle": 0,
-      "fontFamily": "Montserrat",
+      "fontFamily": "Oswald",
       "fontWeight": 600,
       "fontStyle": "normal",
-      "fontSize": 9.2,
-      "minFontSize": 7,
-      "scaleX": 0.72,
-      "lineHeight": 1,
-      "charSpacing": 0,
+      "fontSize": 28,
+      "minFontSize": 11.2,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 80,
       "textAlign": "center",
-      "fill": "#E8E8E8",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          280,
-          92,
-          330,
-          101
-        ]
-      }
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
     },
     {
-      "id": "title_line_1",
+      "id": "title_1",
       "label": "Title line 1",
       "type": "text",
       "editable": true,
       "default": "CAMPUS",
-      "uppercase": true,
-      "left": 368,
-      "top": 181.5,
-      "width": 382,
-      "angle": -5,
+      "left": 416,
+      "top": 190,
+      "width": 640,
+      "angle": 0,
       "fontFamily": "Anton",
       "fontWeight": 400,
       "fontStyle": "normal",
-      "fontSize": 100.77,
-      "minFontSize": 40,
-      "scaleX": 1.21,
-      "lineHeight": 1,
+      "fontSize": 120,
+      "minFontSize": 48.0,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
-      "fill": "#F2F2F2",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          180,
-          112,
-          555,
-          228
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
         ]
-      }
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
     },
     {
-      "id": "title_line_2",
+      "id": "title_2",
       "label": "Title line 2",
       "type": "text",
       "editable": true,
       "default": "CRICKET",
-      "uppercase": true,
-      "left": 362.5,
-      "top": 313.5,
-      "width": 458,
-      "angle": -6,
+      "left": 416,
+      "top": 315,
+      "width": 700,
+      "angle": 0,
       "fontFamily": "Anton",
       "fontWeight": 400,
       "fontStyle": "normal",
-      "fontSize": 148.37,
-      "minFontSize": 59,
-      "scaleX": 1.23,
-      "lineHeight": 1,
+      "fontSize": 140,
+      "minFontSize": 56.0,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
-      "fill": "#F2F2F2",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          98,
-          205,
-          620,
-          385
+      "fill": {
+        "type": "linear",
+        "stops": [
+          [
+            0,
+            "#FFFFFF"
+          ],
+          [
+            0.55,
+            "#E6E8EC"
+          ],
+          [
+            1,
+            "#A9AFB8"
+          ]
         ]
-      }
+      },
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
     },
     {
-      "id": "title_line_3",
+      "id": "title_3",
       "label": "Title line 3",
       "type": "text",
       "editable": true,
       "default": "LEAGUE",
-      "uppercase": true,
-      "left": 353,
-      "top": 430,
-      "width": 628,
-      "angle": -8,
+      "left": 400,
+      "top": 440,
+      "width": 560,
+      "angle": -5,
       "fontFamily": "Permanent Marker",
       "fontWeight": 400,
       "fontStyle": "normal",
-      "fontSize": 148.95,
-      "minFontSize": 60,
-      "scaleX": 0.86,
-      "lineHeight": 1,
+      "fontSize": 110,
+      "minFontSize": 44.0,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
-      "fill": "#F0A020",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          98,
-          335,
-          612,
-          512
-        ]
-      }
+      "fill": "#F5A623",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
     },
     {
       "id": "tagline",
@@ -205,252 +164,229 @@
       "type": "text",
       "editable": true,
       "default": "PLAY TO WIN. PLAY WITH PRIDE.",
-      "uppercase": true,
-      "left": 342.5,
-      "top": 508,
-      "width": 480,
-      "angle": -5,
-      "fontFamily": "Montserrat",
-      "fontWeight": 700,
+      "left": 350,
+      "top": 530,
+      "width": 440,
+      "angle": 0,
+      "fontFamily": "Oswald",
+      "fontWeight": 600,
       "fontStyle": "normal",
-      "fontSize": 26.53,
-      "minFontSize": 11,
-      "scaleX": 0.61,
-      "lineHeight": 1,
-      "charSpacing": 0,
+      "fontSize": 28,
+      "minFontSize": 11.2,
+      "scaleX": 1,
+      "lineHeight": 1.05,
+      "charSpacing": 60,
       "textAlign": "center",
       "fill": "#FFFFFF",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          204,
-          486,
-          481,
-          529
-        ]
-      }
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 1
     },
     {
-      "id": "banner_text",
-      "label": "Banner text",
+      "id": "team",
+      "label": "Team / place",
       "type": "text",
       "editable": true,
       "default": "SGC [[MOHALI]]",
-      "uppercase": true,
-      "left": 350,
-      "top": 562,
-      "width": 240,
-      "angle": -4,
-      "fontFamily": "Barlow Condensed",
-      "fontWeight": 800,
-      "fontStyle": "italic",
-      "fontSize": 55.81,
-      "minFontSize": 22,
-      "scaleX": 1.06,
-      "lineHeight": 1,
+      "left": 300,
+      "top": 590,
+      "width": 360,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 52,
+      "minFontSize": 20.8,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
-      "fill": "#1A1A1A",
-      "highlightColor": "#C4161C",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
       "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          229,
-          532,
-          474,
-          588
-        ]
-      }
+      "highlightColor": "#E0262E"
     },
     {
-      "id": "motto",
-      "label": "Motto",
+      "id": "slogan",
+      "label": "Slogan",
       "type": "textarea",
       "editable": true,
       "default": "ONE TEAM.\n[[ONE DREAM.]]\nONE VICTORY.",
-      "uppercase": true,
-      "left": 159,
-      "top": 659.5,
-      "width": 160,
-      "angle": -4,
-      "fontFamily": "Barlow Condensed",
-      "fontWeight": 700,
-      "fontStyle": "italic",
-      "fontSize": 31.27,
-      "minFontSize": 13,
+      "left": 140,
+      "top": 680,
+      "width": 250,
+      "angle": 0,
+      "fontFamily": "Anton",
+      "fontWeight": 400,
+      "fontStyle": "normal",
+      "fontSize": 40,
+      "minFontSize": 16.0,
       "scaleX": 1,
-      "lineHeight": 1.11,
+      "lineHeight": 1.1,
       "charSpacing": 0,
       "textAlign": "left",
       "fill": "#FFFFFF",
-      "highlightColor": "#F39C12",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
       "maxLines": 3,
-      "maxHeight": 126,
-      "source": {
-        "originalTextBox": [
-          78,
-          606,
-          226,
-          714
-        ]
-      }
+      "highlightColor": "#F5A623"
+    },
+    {
+      "id": "badge",
+      "label": "Badge text",
+      "type": "textarea",
+      "editable": true,
+      "default": "TEAMWORK\n[[DETERMINATION]]\nCHAMPIONSHIP",
+      "left": 402,
+      "top": 815,
+      "width": 140,
+      "angle": 0,
+      "fontFamily": "Oswald",
+      "fontWeight": 700,
+      "fontStyle": "normal",
+      "fontSize": 22,
+      "minFontSize": 8.8,
+      "scaleX": 1,
+      "lineHeight": 1.2,
+      "charSpacing": 0,
+      "textAlign": "center",
+      "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.85)",
+        "blur": 6,
+        "offsetX": 1,
+        "offsetY": 2
+      },
+      "maxLines": 3,
+      "highlightColor": "#F7C531"
     },
     {
       "id": "date",
       "label": "Date",
       "type": "textarea",
       "editable": true,
-      "default": "7TH, 8TH, 9TH\nSEPTEMBER 2026",
-      "uppercase": true,
-      "left": 208,
-      "top": 864.5,
-      "width": 140,
+      "default": "[[DATE]]\n7TH – 9TH SEPT 2026",
+      "left": 150,
+      "top": 1070,
+      "width": 250,
       "angle": 0,
-      "fontFamily": "Roboto Condensed",
+      "fontFamily": "Oswald",
       "fontWeight": 600,
       "fontStyle": "normal",
-      "fontSize": 17.51,
-      "minFontSize": 7,
+      "fontSize": 26,
+      "minFontSize": 10.4,
       "scaleX": 1,
-      "lineHeight": 1.35,
+      "lineHeight": 1.05,
       "charSpacing": 0,
-      "textAlign": "left",
+      "textAlign": "center",
       "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
       "maxLines": 2,
-      "maxHeight": 54,
-      "source": {
-        "originalTextBox": [
-          138,
-          844,
-          263,
-          883
-        ]
-      }
+      "highlightColor": "#F7C531"
     },
     {
       "id": "venue",
       "label": "Venue",
       "type": "textarea",
       "editable": true,
-      "default": "MAIN GROUND\nSGC MOHALI",
-      "uppercase": true,
-      "left": 387,
-      "top": 866.5,
-      "width": 170,
+      "default": "[[VENUE]]\nMAIN GROUND, SGC MOHALI",
+      "left": 416,
+      "top": 1070,
+      "width": 260,
       "angle": 0,
-      "fontFamily": "Roboto Condensed",
+      "fontFamily": "Oswald",
       "fontWeight": 600,
       "fontStyle": "normal",
-      "fontSize": 17.09,
-      "minFontSize": 7,
+      "fontSize": 26,
+      "minFontSize": 10.4,
       "scaleX": 1,
-      "lineHeight": 1.36,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
       "fill": "#FFFFFF",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
       "maxLines": 2,
-      "maxHeight": 53,
-      "source": {
-        "originalTextBox": [
-          337,
-          847,
-          437,
-          885
-        ]
-      }
+      "highlightColor": "#F7C531"
     },
     {
       "id": "open_for",
       "label": "Open for",
-      "type": "text",
+      "type": "textarea",
       "editable": true,
-      "default": "ALL STUDENTS",
-      "uppercase": true,
-      "left": 588,
-      "top": 862,
-      "width": 212,
+      "default": "[[OPEN FOR]]\nALL STUDENTS",
+      "left": 680,
+      "top": 1070,
+      "width": 230,
       "angle": 0,
-      "fontFamily": "Roboto Condensed",
+      "fontFamily": "Oswald",
       "fontWeight": 600,
       "fontStyle": "normal",
-      "fontSize": 21.42,
-      "minFontSize": 9,
-      "scaleX": 0.8,
-      "lineHeight": 1,
+      "fontSize": 26,
+      "minFontSize": 10.4,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
       "fill": "#FFFFFF",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          535,
-          853,
-          640,
-          869
-        ]
-      }
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 2,
+      "highlightColor": "#F7C531"
     },
     {
-      "id": "slogan",
-      "label": "Slogan",
+      "id": "contact",
+      "label": "Contact",
       "type": "text",
       "editable": true,
-      "default": "GATHER YOUR TEAM. SHOW YOUR SKILLS. [[BE THE CHAMPIONS!]]",
-      "uppercase": true,
-      "left": 381,
-      "top": 919,
-      "width": 749,
+      "default": "REGISTER: 7973958054  |  8146894711",
+      "left": 416,
+      "top": 1145,
+      "width": 700,
       "angle": 0,
-      "fontFamily": "Barlow Condensed",
+      "fontFamily": "Oswald",
       "fontWeight": 700,
-      "fontStyle": "italic",
-      "fontSize": 34.29,
-      "minFontSize": 14,
-      "scaleX": 0.82,
-      "lineHeight": 1,
+      "fontStyle": "normal",
+      "fontSize": 28,
+      "minFontSize": 11.2,
+      "scaleX": 1,
+      "lineHeight": 1.05,
       "charSpacing": 0,
       "textAlign": "center",
-      "fill": "#1B1B3A",
-      "highlightColor": "#B8121B",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          88,
-          906,
-          675,
-          930
-        ]
-      }
-    },
-    {
-      "id": "phone",
-      "label": "Phone numbers",
-      "type": "text",
-      "editable": true,
-      "default": "7973958054   |   8146894711",
-      "left": 376,
-      "top": 1007,
-      "width": 284,
-      "angle": 0,
-      "fontFamily": "Roboto Condensed",
-      "fontWeight": 500,
-      "fontStyle": "italic",
-      "fontSize": 22.56,
-      "minFontSize": 9,
-      "scaleX": 0.88,
-      "lineHeight": 1,
-      "charSpacing": 0,
-      "textAlign": "left",
-      "fill": "#FFFFFF",
-      "maxLines": 1,
-      "source": {
-        "originalTextBox": [
-          252,
-          998,
-          476,
-          1017
-        ]
-      }
+      "fill": "#F7C531",
+      "shadow": {
+        "color": "rgba(0,0,0,0.75)",
+        "blur": 10,
+        "offsetX": 2,
+        "offsetY": 3
+      },
+      "maxLines": 1
     }
   ]
 }
