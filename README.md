@@ -57,7 +57,7 @@ invitations/
 Photo wale posters par purana text blur box se dhakne ki jagah ek **saaf copy** se hatta hai.
 Design ki bina-text wali image `invitations/<category>/clean/` me rakho aur `INVITES` ki line me `clean` jodo:
 ```js
-{id:'i11', name:'Cricket Call 1', cat:'cricket', file:'cricket/Cricket%2002%20(1).jpg', clean:'cricket/clean/cricket-1-clean.jpg'},
+{id:'i19', name:'My Design', cat:'birthday', file:'birthday/birthday-02.jpg', clean:'birthday/clean/birthday-02-clean.jpg'},
 ```
 Saaf copy me sirf `fields.js` wale boxes ka text hata ho; baaki design bilkul original jaisa rahe.
 
