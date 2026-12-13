@@ -1,4 +1,4 @@
-# Nimantran Studio — invitation creator
+# Invitation Studio
 
 Open `index.html` (or publish with GitHub Pages: Settings → Pages → Branch `main` / root).
 

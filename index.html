@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nimantran Studio · Invitation creator for every occasion</title>
+<title>Invitation Studio · Make an invitation for every occasion</title>
 <meta name="description" content="Make an invitation for a birthday, cricket match, wedding, baby shower, housewarming or any event. Change the names, date and venue live and download it for WhatsApp.">
-<meta property="og:title" content="Nimantran Studio">
+<meta property="og:title" content="Invitation Studio">
 <meta property="og:description" content="Make an invitation for any occasion and send it on WhatsApp in a minute.">
 <meta property="og:image" content="invitations/birthday/birthday-01.jpg">
 <meta name="theme-color" content="#FFFFFF">
@@ -428,7 +428,7 @@ body{background:var(--pista) url(assets/bg-jaali.svg) 0 0/48px 48px}
 .s-more .btn{padding:12px 32px;box-shadow:0 0 0 2px var(--henna) inset}
 .s-more span{color:var(--muted);font-size:15px}
 
-/* ===== Nimantran Studio — Swiss: white, one sans family, hairline grid, International Orange, folio numerals ===== */
+/* ===== Invitation Studio — Swiss: white, one sans family, hairline grid, International Orange, folio numerals ===== */
 :root{--paper:#FFFFFF;--panel:#F7F7F8;--ink:#111111;--ink-2:#4A4A4F;--rule:#DADADF;--rule-2:#111111;--accent:#FF4F00;--accent-2:#E04500;
   --sans:"Helvetica Neue",Helvetica,Arial,"Hind",system-ui,sans-serif;
   --henna:var(--ink);--henna-2:#2A2A2E;--marigold:var(--accent);--rani:var(--accent);--pista:var(--paper);
@@ -557,6 +557,29 @@ footer{max-width:1200px;margin:48px auto 0;padding:20px 24px 40px;text-align:lef
 footer a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 footer a:hover{color:var(--accent)}
 @media (max-width:720px){.editor{padding:28px 16px 20px}.how,.samples{padding-inline:16px}}
+
+/* ===== Icons: one line-icon set, category tiles, logo mark ===== */
+.tb-brand{display:inline-flex;align-items:center;gap:10px}
+.tb-brand .ic{width:30px;height:30px;stroke-width:1.6;color:var(--ink)}
+.cats{display:grid!important;align-items:stretch!important;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:0!important;border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin:4px 0 28px}
+.cats[hidden]{display:none!important}
+.cats .cat{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;min-height:112px;padding:14px;box-shadow:none;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:left;line-height:1.2;transform:none!important}
+.cat-ic{width:44px;height:44px;display:grid;place-items:center;background:var(--panel);color:var(--ink);transition:background-color .2s,color .2s}
+.cat-ic .ic{width:24px;height:24px;margin:0}
+.cat-nm{font-size:14px;font-weight:500}
+.cats .cat:hover{background:var(--panel)}
+.cats .cat:hover .cat-ic{background:var(--paper);color:var(--accent)}
+.cats .cat[aria-pressed=true]{background:var(--ink);color:#fff}
+.cats .cat[aria-pressed=true] .cat-ic{background:var(--accent);color:#fff}
+.kinds .ic{width:20px;height:20px}
+.lb-nav{display:grid;place-items:center}
+.lb-nav .ic{width:26px;height:26px;margin:0}
+.fs-ico .ic{width:18px;height:18px}
+.ha span{align-items:center}
+.ha em{font-style:normal;flex:1}
+.ha span .ic{width:22px;height:22px;color:var(--ink-2)}
+.ha:hover span .ic{color:var(--accent)}
+@media (max-width:640px){.tb-brand span{display:none}.tb-brand{font-size:19px;gap:8px}.tb-brand .ic{width:26px;height:26px}.topbar .btn.tb-cta{padding:8px 14px;font-size:14px}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.cats .cat{min-height:100px;padding:12px}.cat-nm{font-size:13px}}
 </style>
 </head>
 <body>
@@ -572,18 +595,21 @@ footer a:hover{color:var(--accent)}
 Object.assign(FIELDS, POSTER_FIELDS);
 Object.assign(FIELDS, INVITE_FIELDS);
 const ICON={mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',image:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',film:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>',download:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',eraser:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 21Z"/><path d="M22 21H7M5 11l9 9"/></svg>',undo:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',reset:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',share:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',play:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg>',calendar:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+const ic=d=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+Object.assign(ICON,{logo:ic('<rect x="2" y="5" width="20" height="15" rx="1.5"/><path d="m2.5 6 9.5 7 9.5-7"/><rect x="15" y="1.5" width="7" height="7" fill="#FF4F00" stroke="none"/>'),grid:ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),cake:ic('<path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><path d="M4 16c1.3 0 2-1 4-1s2.7 1.5 4 1.5S14 15 16 15s2.7 1 4 1"/><path d="M2 21h20"/><path d="M7 11V8M12 11V8M17 11V8"/><path d="M7 5.5c-.6-.8-.3-1.7 0-2.5.3.8.6 1.7 0 2.5zM12 5.5c-.6-.8-.3-1.7 0-2.5.3.8.6 1.7 0 2.5zM17 5.5c-.6-.8-.3-1.7 0-2.5.3.8.6 1.7 0 2.5z"/>'),cricket:ic('<rect x="8.6" y="1.2" width="5.8" height="12.5" rx="1.6" transform="rotate(45 11.5 7.5)"/><path d="m7.2 11.8-4.4 4.4" stroke-width="2.6"/><circle cx="18" cy="18" r="3"/><path d="M15.9 16.1c1.2.6 2 2 2 4"/>'),bottle:ic('<path d="M10.5 5.5a1.5 1.5 0 0 1 3 0V7h-3z"/><rect x="7.5" y="7" width="9" height="2.5" rx="1"/><path d="M8.5 9.5h7v10a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M8.5 13H11M8.5 16.5H11"/>'),rings:ic('<circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="m10.5 4.5 1.5-2 1.5 2-1.5 2z"/>'),house:ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 21v-6h4v6"/>'),moon:ic('<path d="M13 3a7 7 0 1 0 8 9.5A7.5 7.5 0 0 1 13 3z"/><path d="m18 3 .7 1.6 1.6.7-1.6.7L18 7.6 17.3 6l-1.6-.7 1.6-.7z"/>'),ring:ic('<circle cx="12" cy="15" r="6"/><path d="M9 5.5 10.5 3h3L15 5.5 12 9z"/><path d="M9 5.5h6"/>'),cap:ic('<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5"/><path d="M22 10v6"/>'),briefcase:ic('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/><path d="M11 13h2v2h-2z"/>'),diya:ic('<path d="M12 3c1.6 2 2.2 3.1 2.2 4.2a2.2 2.2 0 0 1-4.4 0C9.8 6.1 10.4 5 12 3z"/><path d="M3 12h18c0 4.4-4 7.5-9 7.5S3 16.4 3 12z"/><path d="M21 12l1.5-1.5M9 21.5h6"/>'),heart:ic('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'),left:ic('<path d="m15 18-6-6 6-6"/>'),right:ic('<path d="m9 18 6-6-6-6"/>'),tag:ic('<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/>')});
+const CAT_IC={all:'grid',birthday:'cake',cricket:'cricket','baby-shower':'bottle',anniversary:'rings',housewarming:'house',aqiqah:'moon',engagement:'ring',graduation:'cap','corporate-event':'briefcase','festival-party':'diya'};
 document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('i[data-ic]').forEach(i=>i.outerHTML=ICON[i.dataset.ic]));
 const ITEM=n=>TEMPLATES.find(t=>t.id===n)||POSTERS.find(t=>t.id===n)||VIDEOS.find(t=>t.id===n)||INVITES.find(t=>t.id===n)||{};
 const KIND_OF=n=>POSTERS.some(t=>t.id===n)?'poster':VIDEOS.some(t=>t.id===n)?'video':INVITES.some(t=>t.id===n)?'invite':'card';
 const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'templates/'})[KIND_OF(n)]+ITEM(n).file;
 </script>
 <div class="toran" aria-hidden="true"></div>
-<header class="topbar"><nav aria-label="Main"><a href="#top" class="tb-brand">Nimantran<span> Studio</span></a>
+<header class="topbar"><nav aria-label="Main"><a href="#top" class="tb-brand"><i class="logo" data-ic="logo" aria-hidden="true"></i>Invitation<span> Studio</span></a>
   <div class="tb-links"><a href="#invitations">Invitations</a><a href="#cards">Wedding cards</a><a href="#posters">Posters</a><a href="#videos">Videos</a></div>
   <a href="#samples" class="btn tb-cta">Create invitation</a></nav></header>
 <section class="hero" id="top">
   <div class="hero-in">
-    <p class="wordmark">Nimantran <b>Studio</b></p>
+    <p class="wordmark">Invitation <b>Studio</b></p>
     <p class="hero-kicker">Invitation creator</p>
     <h1 class="hero-title">An invitation for every occasion, ready in a minute.</h1>
     <p class="hero-sub">Birthday, cricket match, wedding, baby shower, housewarming — pick a design, change the names, date and venue, and download it for WhatsApp.</p>
@@ -593,10 +619,10 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
     </div>
   </div>
   <div class="hero-art" aria-label="Some of the designs">
-    <button type="button" class="ha" onclick="openEditor('i01')"><img src="invitations/birthday/birthday-01.jpg" alt=""><span><b>01</b>Birthday</span></button>
-    <button type="button" class="ha" onclick="openEditor('i13')"><img src="invitation-maker/templates/cricket/cricket-04/preview.jpg" alt=""><span><b>02</b>Cricket</span></button>
-    <button type="button" class="ha" onclick="openEditor('01')"><img src="templates/card-01.jpg" alt=""><span><b>03</b>Wedding</span></button>
-    <button type="button" class="ha" onclick="openEditor('i03')"><img src="invitations/baby-shower/baby-shower-01.jpg" alt=""><span><b>04</b>Baby shower</span></button>
+    <button type="button" class="ha" onclick="openEditor('i01')"><img src="invitations/birthday/birthday-01.jpg" alt=""><span><b>01</b><em>Birthday</em><i data-ic="cake"></i></span></button>
+    <button type="button" class="ha" onclick="openEditor('i13')"><img src="invitation-maker/templates/cricket/cricket-04/preview.jpg" alt=""><span><b>02</b><em>Cricket</em><i data-ic="cricket"></i></span></button>
+    <button type="button" class="ha" onclick="openEditor('01')"><img src="templates/card-01.jpg" alt=""><span><b>03</b><em>Wedding</em><i data-ic="heart"></i></span></button>
+    <button type="button" class="ha" onclick="openEditor('i03')"><img src="invitations/baby-shower/baby-shower-01.jpg" alt=""><span><b>04</b><em>Baby shower</em><i data-ic="bottle"></i></span></button>
   </div>
 </section>
 
@@ -614,9 +640,9 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
 <section class="samples" id="samples">
   <h2>Designs</h2>
   <p class="hint" id="sHint">Tap any card, then press “Edit this card”.</p>
-  <div class="chips kinds" role="tablist" aria-label="What do you want to make"><button type="button" role="tab" data-k="invite" aria-pressed="true" aria-selected="true"><i class="ic" data-ic="mail" aria-hidden="true"></i>Invitations</button><button type="button" role="tab" data-k="card" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="mail" aria-hidden="true"></i>Wedding cards</button><button type="button" role="tab" data-k="poster" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="image" aria-hidden="true"></i>Wedding posters</button><button type="button" role="tab" data-k="video" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="film" aria-hidden="true"></i>Video invites</button><span id="sCount" class="s-count"></span></div>
+  <div class="chips kinds" role="tablist" aria-label="What do you want to make"><button type="button" role="tab" data-k="invite" aria-pressed="true" aria-selected="true"><i class="ic" data-ic="mail" aria-hidden="true"></i>Invitations</button><button type="button" role="tab" data-k="card" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="heart" aria-hidden="true"></i>Wedding cards</button><button type="button" role="tab" data-k="poster" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="image" aria-hidden="true"></i>Wedding posters</button><button type="button" role="tab" data-k="video" aria-pressed="false" aria-selected="false"><i class="ic" data-ic="film" aria-hidden="true"></i>Video invites</button><span id="sCount" class="s-count"></span></div>
   <div class="chips cats" id="catChips" role="group" aria-label="Invitation category" hidden></div>
-  <div class="fancy-select" hidden><span class="fs-ico">✨</span>
+  <div class="fancy-select" hidden><span class="fs-ico"><i data-ic="tag"></i></span>
     <select id="sFilter">
       <option value="all">All samples</option>
       <option value="hindu">Hindu</option>
@@ -626,7 +652,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   <div class="s-grid" id="sGrid"></div>
   <div class="s-more" id="sMore" hidden><button type="button" class="btn alt" id="sMoreBtn">Load more cards</button><span id="sMoreNote"></span></div>
 </section>
-<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Card preview"><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous card">‹</button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next card">›</button><div style="text-align:center"><p id="lbName" class="lb-name"></p><img id="lbImg" alt="Sample card">
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Card preview"><button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous card"><i data-ic="left"></i></button><button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next card"><i data-ic="right"></i></button><div style="text-align:center"><p id="lbName" class="lb-name"></p><img id="lbImg" alt="Sample card">
   <div class="actions"><a class="btn gold" id="lbDl" download><i class="ic" data-ic="download" aria-hidden="true"></i>Download</a><button class="btn gold" id="lbUse"><i class="ic" data-ic="pen" aria-hidden="true"></i><span id="lbUseTxt">Edit this card</span></button><button class="btn alt" id="lbClose" style="color:#fff;border-color:#fff"><i class="ic" data-ic="x" aria-hidden="true"></i>Close</button></div></div></div>
 
 <section id="editor" class="editor hidden" data-lenis-prevent>
@@ -698,7 +724,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
 </section>
 </main>
 <footer>
-  Made with Nimantran Studio by <b id="bizName"></b><br>
+  Made with Invitation Studio by <b id="bizName"></b><br>
   Need help or custom designs? <a id="waLink" target="_blank" rel="noopener">WhatsApp us</a>
 </footer>
 
@@ -753,8 +779,8 @@ function renderSamples(more){
 /* category chips for "Other invitations" (folders in invitations/) */
 function buildCats(){
   const box=$('catChips'); box.hidden=SK.kind!=='invite'; if(box.hidden) return;
-  const have=new Set(INVITES.map(t=>t.cat)), cats=[{id:'all',name:'All',icon:'✨'}].concat(INVITE_CATS.filter(c=>have.has(c.id)));
-  box.replaceChildren(...cats.map(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=`${c.icon} ${c.name}`; b.setAttribute('aria-pressed',SK.cat===c.id);
+  const have=new Set(INVITES.map(t=>t.cat)), cats=[{id:'all',name:'All'}].concat(INVITE_CATS.filter(c=>have.has(c.id)));
+  box.replaceChildren(...cats.map(c=>{ const b=document.createElement('button'); b.type='button'; b.className='cat'; b.innerHTML=`<span class="cat-ic">${ICON[CAT_IC[c.id]]||ICON.tag}</span><span class="cat-nm">${c.name}</span>`; b.setAttribute('aria-pressed',SK.cat===c.id);
     b.onclick=()=>{ SK.cat=c.id; renderSamples(); }; return b; }));
 }
 $('sMoreBtn').onclick=()=>renderSamples(true);
