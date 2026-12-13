@@ -1,6 +1,6 @@
 # Invitation Maker — editable template kit (Fabric.js)
 
-Nine cricket invitation/poster designs turned into dynamic templates. Every piece of text is its own layer with a unique ID; the website fills the layers from its input fields, and the background image is never touched.
+Six cricket invitation/poster designs turned into dynamic templates. Every piece of text is its own layer with a unique ID; the website fills the layers from its input fields, and the background image is never touched.
 
 ```
 invitation-maker/
@@ -39,13 +39,10 @@ python3 -m http.server 8080      # or: npx serve .
 | ID | Design | Text layers |
 |---|---|---|
 | cricket-01 | Premier Cricket League – Tournament Call | 8 |
-| cricket-02 | Cricket Match Prediction | 12 |
 | cricket-03 | Cricket Premier League – Night Match (new background) | 12 |
 | cricket-04 | Turf Box Cricket Tournament (new background) | 12 |
 | cricket-05 | Campus Cricket League (new background) | 12 |
 | cricket-06 | Friends Eleven – Grand Final (new background) | 9 |
-| cricket-07 | LPL – Lalganj Premium League (Hindi venue line) | 11 |
-| cricket-08 | Mhasla Premier League | 14 |
 | cricket-09 | Aflatoon Premier League | 21 |
 
 ## Integrating with your website

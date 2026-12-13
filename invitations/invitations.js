@@ -35,12 +35,9 @@ const INVITES = [
   {id:'i08', name:'Navy Gold Graduation', cat:'graduation', file:'graduation/graduation-01.jpg'},
   {id:'i09', name:'Blue Chart Grand Opening', cat:'corporate-event', file:'corporate-event/corporate-event-01.jpg'},
   {id:'i10', name:'Rangoli Festival Night', cat:'festival-party', file:'festival-party/festival-party-01.jpg'},
-  {id:'i11', name:'Cricket Call 1', cat:'cricket', file:'cricket/Cricket%2002%20(1).jpg', maker:'cricket/cricket-02'},
   {id:'i12', name:'Cricket Premier League Night', cat:'cricket', file:'../invitation-maker/templates/cricket/cricket-03/preview.jpg', maker:'cricket/cricket-03'},
   {id:'i13', name:'Turf Box Cricket Tournament', cat:'cricket', file:'../invitation-maker/templates/cricket/cricket-04/preview.jpg', maker:'cricket/cricket-04'},
   {id:'i14', name:'Campus Cricket League', cat:'cricket', file:'../invitation-maker/templates/cricket/cricket-05/preview.jpg', maker:'cricket/cricket-05'},
   {id:'i15', name:'Friends Eleven Grand Final', cat:'cricket', file:'../invitation-maker/templates/cricket/cricket-06/preview.jpg', maker:'cricket/cricket-06'},
-  {id:'i16', name:'Cricket Call 6', cat:'cricket', file:'cricket/Cricket%2002%20(6).jpg', maker:'cricket/cricket-07'},
-  {id:'i17', name:'Cricket Call 7', cat:'cricket', file:'cricket/Cricket%2002%20(7).jpg', maker:'cricket/cricket-08'},
   {id:'i18', name:'Cricket Call 8', cat:'cricket', file:'cricket/Cricket%2002%20(8).jpg', maker:'cricket/cricket-09'},
 ];
