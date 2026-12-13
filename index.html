@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitation Studio · Make an invitation for every occasion</title>
-<meta name="description" content="Make an invitation for a birthday, cricket match, wedding, baby shower, housewarming or any event. Change the names, date and venue live and download it for WhatsApp.">
+<meta name="description" content="Make an invitation for a wedding, engagement, birthday, cricket match or housewarming. Change the names, date and venue live and download it for WhatsApp.">
 <meta property="og:title" content="Invitation Studio">
 <meta property="og:description" content="Make an invitation for any occasion and send it on WhatsApp in a minute.">
 <meta property="og:image" content="invitations/birthday/birthday-01.jpg">
@@ -639,6 +639,11 @@ footer a{color:var(--violet)}
 <script src="invitations/invitations.js"></script>
 <script src="invitations/fields.js"></script>
 <script>
+/* Site par sirf yeh categories dikhengi. Kisi aur ko wapas lana ho to uska id is list mein jodo (files invitations/ mein waise hi hain). */
+const SHOW_CATS=['birthday','cricket','housewarming','engagement','anniversary'];
+for(let i=INVITES.length;i--;) if(!SHOW_CATS.includes(INVITES[i].cat)) INVITES.splice(i,1);
+for(let i=INVITE_CATS.length;i--;) if(!SHOW_CATS.includes(INVITE_CATS[i].id)) INVITE_CATS.splice(i,1);
+INVITE_CATS.sort((a,b)=>SHOW_CATS.indexOf(a.id)-SHOW_CATS.indexOf(b.id));
 Object.assign(FIELDS, POSTER_FIELDS);
 Object.assign(FIELDS, INVITE_FIELDS);
 const ICON={mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',image:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',film:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>',download:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',eraser:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 21Z"/><path d="M22 21H7M5 11l9 9"/></svg>',undo:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',reset:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',share:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',play:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg>',calendar:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
@@ -652,13 +657,13 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
 </script>
 <div class="toran" aria-hidden="true"></div>
 <header class="topbar"><nav aria-label="Main"><a href="#top" class="tb-brand"><i class="logo" data-ic="logo" aria-hidden="true"></i>Invitation<span>Studio</span></a>
-  <div class="tb-links"><a href="#invitations">Templates</a><a href="#cards">Wedding</a><a href="#invitations" data-go="invite:birthday">Birthday</a><a href="#invitations" data-go="invite:cricket">Cricket</a><a href="#invitations" data-go="invite:housewarming">Housewarming</a><a href="#invitations" data-go="invite:baby-shower">Baby Shower</a><a href="#videos">Video Invites</a></div>
+  <div class="tb-links"><a href="#invitations">Templates</a><a href="#cards">Wedding</a><a href="#invitations" data-go="invite:birthday">Birthday</a><a href="#invitations" data-go="invite:cricket">Cricket</a><a href="#invitations" data-go="invite:housewarming">Housewarming</a><a href="#videos">Video Invites</a></div>
   <a href="#samples" class="btn tb-cta">Create Free Invite</a></nav></header>
 <section class="hero" id="top">
   <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero-in">
     <h1 class="hero-title">Beautiful Invitations for <em>Every Celebration</em></h1>
-    <p class="hero-sub">Create, customise and share invitations in minutes. Weddings, birthdays, cricket matches, housewarmings, baby showers and video invites.</p>
+    <p class="hero-sub">Create, customise and share invitations in minutes. Weddings, engagements, birthdays, cricket matches and housewarmings.</p>
     <form class="hero-search" id="qForm" role="search"><i data-ic="search"></i><input id="qIn" type="search" placeholder="Search templates, e.g. birthday, cricket, nikah" aria-label="Search templates"><button type="submit" class="btn">Explore</button></form>
     <p class="hero-trend"><span>Popular:</span><button type="button" data-go="card">Wedding</button><button type="button" data-go="invite:birthday">Birthday</button><button type="button" data-go="invite:cricket">Cricket</button><button type="button" data-go="video">Video invites</button></p>
     <div class="hero-actions">
@@ -677,9 +682,9 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   <button type="button" class="q q-bday" data-go="invite:birthday"><i data-ic="cake"></i>Birthday</button>
   <button type="button" class="q q-crk" data-go="invite:cricket"><i data-ic="cricket"></i>Cricket</button>
   <button type="button" class="q q-home" data-go="invite:housewarming"><i data-ic="house"></i>Housewarming</button>
-  <button type="button" class="q q-baby" data-go="invite:baby-shower"><i data-ic="bottle"></i>Baby Shower</button>
+    <button type="button" class="q q-baby" data-go="invite:engagement"><i data-ic="ring"></i>Engagement</button>
+  <button type="button" class="q q-fest" data-go="invite:anniversary"><i data-ic="rings"></i>Anniversary</button>
   <button type="button" class="q q-vid" data-go="video"><i data-ic="film"></i>Video Invites</button>
-  <button type="button" class="q q-fest" data-go="invite:festival-party"><i data-ic="diya"></i>Festivals &amp; Pujas</button>
 </nav>
 
 <main>
