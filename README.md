@@ -1,4 +1,4 @@
-# Wedding Card Studio
+# Nimantran Studio — invitation creator
 
 Open `index.html` (or publish with GitHub Pages: Settings → Pages → Branch `main` / root).
 
