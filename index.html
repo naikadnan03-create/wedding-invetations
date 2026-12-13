@@ -10,7 +10,7 @@
 <meta property="og:image" content="templates/card-02.jpg">
 <meta name="theme-color" content="#1E3A2B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Epilogue:wght@400;500;600;700&family=Rozha+One&family=Hind:wght@400;500;600&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== OWNER SETTINGS: edit in the CONFIG object in the script below ===== */
 /* Palette "Pink City": gulabi paper, aubergine ink, haldi, peacock, sindoor */
@@ -427,6 +427,114 @@ body{background:var(--pista) url(assets/bg-jaali.svg) 0 0/48px 48px}
 .s-more[hidden]{display:none}
 .s-more .btn{padding:12px 32px;box-shadow:0 0 0 2px var(--henna) inset}
 .s-more span{color:var(--muted);font-size:15px}
+
+/* ===== Organic redesign: moss, terracotta, ochre on sand; Fraunces + Epilogue; soft grain; a breathing arch ===== */
+:root{--moss:#606C38;--moss-2:#4E5A2C;--moss-3:#3F4A23;--terra:#C66B3D;--terra-2:#A9562D;--ochre:#C08E3A;--sage:#8B9D83;--clay:#B08B6E;
+  --sand:#E8DCC7;--oat:#D4B895;--leaf:#ECE2CF;--soil:#2F3320;--bark:#5E5341;
+  --henna:var(--moss);--henna-2:var(--moss-2);--marigold:var(--ochre);--rani:var(--terra);--pista:var(--sand);
+  --maroon:var(--moss);--gold:var(--ochre);--sindoor:var(--terra);--cream:var(--sand);--peacock:var(--moss);
+  --ink:var(--soil);--muted:var(--bark);--tint:#E0D1B7;--tint-2:#D9C8AA;
+  --shadow:0 1px 2px #2f332014,0 14px 32px -18px #2f332055;--ease:cubic-bezier(.33,.0,.2,1)}
+body{background:var(--sand);color:var(--soil);font-family:Epilogue,Hind,system-ui,sans-serif;font-size:17px;line-height:1.65}
+/* 2% paper grain over everything */
+body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.wordmark,.hero-title,.editor h2,.ed-form legend,.how-grid i,.s-grid figcaption b,.lb-name,.tb-brand,.s-empty b{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;font-variation-settings:"opsz" 96,"SOFT" 100;letter-spacing:-.015em}
+.btn,.chips button,.fancy-select select,.tb-links a,input,select,textarea{font-family:Epilogue,Hind,sans-serif}
+.ed-name{font-family:Fraunces,serif;font-style:italic;color:var(--terra)}
+/* top bar */
+.topbar{background:#4e5a2ceb}
+.tb-brand{color:var(--sand)}
+.tb-links a{color:#D9D2B8}
+.tb-links a:hover{background:#e8dcc71a;color:var(--sand)}
+.topbar .btn.tb-cta{background:var(--terra)!important;color:var(--sand)!important;border-radius:999px}
+.topbar .btn.tb-cta:hover{background:var(--terra-2)!important}
+/* hero */
+.hero{background:radial-gradient(ellipse at 12% 0%,#6E7B42 0,transparent 55%),radial-gradient(ellipse at 95% 100%,#4E5A2C 0,transparent 60%),var(--moss);color:var(--sand);border-radius:0 0 48px 48px}
+.hero::before{opacity:.35;filter:sepia(.6) saturate(.7)}
+.hero::after{background:radial-gradient(circle,#C08E3A33 0,#C08E3A12 35%,transparent 64%)}
+.hero-title{color:var(--sand);font-weight:400!important;font-size:clamp(44px,6.6vw,88px);line-height:1.02;max-width:13ch}
+.hero-title em{font-style:italic;color:var(--oat)}
+.hero-sub{color:#D9D2B8;max-width:44ch}
+.hero .btn.hero-cta{background:var(--terra)!important;color:var(--sand)!important;border-radius:999px;padding-inline:28px}
+.hero .btn.hero-cta:hover{background:var(--terra-2)!important}
+.hero-link{color:var(--sand);background-image:linear-gradient(var(--ochre),var(--ochre))}
+.hero-link:hover{color:var(--soil)}
+/* differentiator: the arch is a soft pebble that slowly breathes */
+.arch{border-radius:58% 42% 48% 52%/44% 52% 48% 56%;background:var(--moss-3);box-shadow:0 0 0 10px #c08e3a26,0 0 0 22px #e8dcc70f,0 40px 80px -30px #1d2112;
+  animation:pebble 9s ease-in-out infinite alternate}
+@keyframes pebble{0%{border-radius:58% 42% 48% 52%/44% 52% 48% 56%}50%{border-radius:46% 54% 56% 44%/52% 44% 56% 48%}100%{border-radius:52% 48% 42% 58%/48% 58% 42% 52%}}
+.fan{border-radius:22px;box-shadow:0 24px 50px -20px #1d2112}
+/* sections */
+.how h2,.samples h2{color:var(--moss-3);font-size:clamp(32px,4.4vw,52px)}
+.how-grid>div{background:var(--leaf);border-radius:28px;padding:26px 24px 22px;box-shadow:var(--shadow)}
+.how-grid>div:nth-child(2){background:#E3D3B4}
+.how-grid>div:nth-child(3){background:#DCCDB0}
+.how-grid i{color:var(--terra);font-style:italic!important;font-size:56px;line-height:1}
+.how-grid h3{color:var(--moss-3)}
+.how-grid p,.hint{color:var(--bark)}
+/* chips */
+.chips button{background:var(--leaf);color:var(--moss-3);border-radius:999px}
+.chips button:hover{background:#E3D3B4}
+.chips button[aria-pressed=true]{background:var(--moss);color:var(--sand)}
+/* gallery */
+.s-grid{gap:22px}
+.s-grid figure{background:var(--leaf);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.s-grid figure:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--ochre),0 22px 40px -20px #2f332077}
+.s-grid figure:focus-visible{box-shadow:0 0 0 3px var(--terra)}
+.s-grid img,.s-grid video{border-radius:18px 18px 0 0}
+.s-grid figure:hover img{transform:scale(1.04);transition:transform .5s var(--ease)}
+.s-grid figcaption b{color:var(--moss-3);font-size:17px}
+.s-play{background:#3f4a23cc}
+.s-grid figure:hover .s-play{background:var(--terra);color:var(--sand)}
+.s-empty{background:var(--leaf);border-radius:28px}
+.s-empty b{color:var(--moss-3)}
+.s-more .btn{box-shadow:0 0 0 2px var(--moss) inset;border-radius:999px}
+/* buttons */
+.btn{border-radius:999px;transition:transform .35s var(--ease),background-color .35s,box-shadow .35s,color .35s}
+.btn:not(.alt):not(.gold){background:var(--moss);color:var(--sand)}
+.btn:not(.alt):not(.gold):hover{background:var(--moss-2)}
+.btn.gold{background:var(--terra);color:var(--sand)}
+.btn.gold:hover{background:var(--terra-2)}
+.btn.alt{background:var(--leaf);color:var(--moss-3)}
+.btn.alt:hover{background:#E3D3B4}
+.btn:hover:not(:disabled){box-shadow:0 12px 24px -12px #2f332088}
+.btn::after{background:linear-gradient(110deg,transparent 30%,#e8dcc744 50%,transparent 70%)}
+.ed-tools .btn[aria-pressed=true]{background:var(--terra);color:var(--sand)}
+/* lightbox */
+.lightbox{background:#262a19f0}
+.lightbox img{border-radius:20px}
+.lb-name{color:var(--sand)}
+.lb-nav{background:#e8dcc71f;color:var(--sand)}
+.lb-nav:hover{background:var(--ochre);color:var(--soil)}
+#lbClose{background:#e8dcc722!important;color:var(--sand)!important}
+/* editors */
+.editor{background:var(--leaf);border-radius:32px;box-shadow:var(--shadow)}
+.editor h2{color:var(--moss-3)}
+.ed-note{color:var(--bark)}
+.ed-form{background:#E3D5BC;border-radius:24px}
+.ed-form fieldset+fieldset{background:linear-gradient(#D4C3A5,#D4C3A5) top/100% 1px no-repeat}
+.ed-form legend{color:var(--terra)}
+.ed-form label,.ed-row label{color:var(--bark)}
+input,select,textarea,.ed-form input,.ed-form textarea{background:var(--leaf);color:var(--soil);border-radius:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ochre);background:#EFE6D3}
+.ed-item{background:var(--leaf);border-radius:18px}
+.ed-item.sel{box-shadow:0 0 0 2px var(--ochre)}
+.ed-item input,.ed-item select,.ed-item textarea{background:#E3D5BC}
+.ed-style summary,.ed-pick label{color:var(--moss)}
+.ed-pick label .ic{color:var(--terra)}
+.ed-item .rm{color:var(--terra-2)}
+.ed-prev canvas,.mk-prev .canvas-container{border-radius:18px;box-shadow:0 2px 4px #2f332018,0 26px 50px -20px #2f332066}
+.veditor canvas{background:var(--moss-3)}
+.ve-bar input[type=range]{accent-color:var(--terra)}
+.ve-field span{color:var(--moss-3)}
+.ed-mode{color:var(--terra-2)}
+.fancy-select{background:var(--leaf)}
+:focus-visible{outline:3px solid var(--terra)}
+footer{color:var(--bark)}
+footer a{color:var(--terra-2)}
+@media (max-width:720px){.hero{border-radius:0 0 32px 32px}.how-grid>div{border-radius:24px}.editor{border-radius:24px;padding:28px 16px 20px}}
+@media (prefers-reduced-motion:reduce){.arch{animation:none}}
 </style>
 </head>
 <body>
