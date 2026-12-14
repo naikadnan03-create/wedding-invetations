@@ -625,6 +625,7 @@ footer a{color:var(--violet)}
 @media (max-width:720px){.editor{padding:28px 14px 20px;border-radius:20px}.samples,.how{padding-inline:16px}
   .tb-links{display:none}.tb-brand{font-size:18px}.topbar .btn.tb-cta{padding:8px 14px;font-size:13px;white-space:nowrap}
   .s-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s-grid figcaption{flex-direction:column;align-items:flex-start!important}}
+.sf-credit{font-size:12px;letter-spacing:.04em;opacity:.6}.sf-credit b{font-weight:600}
 @media (prefers-reduced-motion:reduce){.confetti i{animation:none}.ha,.s-grid figure,.q{transition:none}}
 /* ===== hero cards: entrance, float, shine, glow, sparkles, 3D tilt ===== */
 .hero-art{transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.2,.7,.2,1);isolation:isolate}
@@ -880,7 +881,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
     <nav class="sf-col" aria-label="Help"><h3>Help</h3>
       <a href="#how">How it works</a><a href="#occasions">Invitation types</a><a href="#samples">Browse templates</a><a href="#top">Search templates</a></nav>
   </div>
-  <div class="sf-bot"><span>© <span id="sfYear"></span> Invitation Studio<span id="bizWrap">, by <b id="bizName"></b></span></span><span id="sfWaNote">Need a custom design? Message us on WhatsApp.</span></div>
+  <div class="sf-bot"><span>© <span id="sfYear"></span> Invitation Studio<span id="bizWrap">, by <b id="bizName"></b></span></span><span id="sfWaNote">Need a custom design? Message us on WhatsApp.</span><span class="sf-credit">Created by <b>Adnan</b></span></div>
 </footer>
 
 <script>
