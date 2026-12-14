@@ -1,6 +1,6 @@
 # Invitation Maker — editable template kit (Fabric.js)
 
-Six cricket invitation/poster designs turned into dynamic templates. Every piece of text is its own layer with a unique ID; the website fills the layers from its input fields, and the background image is never touched.
+Six cricket and five birthday invitation designs turned into dynamic templates. Every piece of text is its own layer with a unique ID; the website fills the layers from its input fields, and the background image is never touched.
 
 ```
 invitation-maker/
@@ -44,6 +44,11 @@ python3 -m http.server 8080      # or: npx serve .
 | cricket-05 | Campus Cricket League (new background) | 12 |
 | cricket-06 | Friends Eleven – Grand Final (new background) | 9 |
 | cricket-09 | Aflatoon Premier League | 21 |
+| birthday-01 | Pink Floral Arch Birthday | 11 |
+| birthday-02 | Blue Teddy First Birthday | 11 |
+| birthday-03 | Lavender Princess Birthday | 11 |
+| birthday-04 | Pink Girl & Kitty Birthday | 10 |
+| birthday-05 | Pink Gingham Cake Birthday | 9 |
 
 ## Integrating with your website
 
@@ -133,6 +138,10 @@ The background must already be text-free where the dynamic text goes. If your ar
 - `background.jpg` for **cricket-02 … cricket-09** is the `clean/` version from your repository. In some flat panels that clean version still showed faint old letters: the button and website bars (02), the date/time/entry panels and phone row (09), the prize boxes, dates and contact line (08), the quote and slogan (03), the info bar (05), the date/venue boxes (06) and the venue pill (07). Only those letter pixels were filled in. The "SEASON 01" white label box in 08 was rebuilt from the original by removing just the navy letters.
 - `background.jpg` for **cricket-01** is the original with its flat navy text area filled in the same navy.
 - **Remaining limitation:** your clean versions have visible smudges where large titles were removed: the yellow/white brush banners in 02, 05, 07, 08 and 09, the red/yellow banners in 07, and the yellow "₹3,000" brush in 08. The new text covers most of them. For a perfect result, retouch those `background.jpg` files in an image editor. Same size = no config change needed.
+
+## About the birthday templates
+
+`birthday-01` … `birthday-05` come from an editable SVG pack. The background image inside each SVG is `background.jpg`, and every `<text>` element became a field with the same font, size, colour, letter-spacing and position. Their fonts (Great Vibes, Playfair Display, Pacifico, Fredoka, Cinzel, Dancing Script, Quicksand; all SIL Open Font License) are in `fonts/` and listed in `fonts.css`. The thin divider line under "turns 21" in birthday-01 is drawn into its background.
 
 ## Fonts
 

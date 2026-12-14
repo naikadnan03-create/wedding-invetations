@@ -2,16 +2,6 @@
    [key, label, sample text, x0, y0, x1, y1, font]  — x/y image ke pixels me (pehle 10 designs 1080 x 1350).
    font: 's' script, 'C' CAPITAL serif, 't' serif, 'b' bold serif, 'B' bold sports caps (Oswald), 'P' sans (Poppins). */
 const INVITE_FIELDS = {
-'i01':[
-  ["title", "Top line", "YOU ARE INVITED TO", 90, 492, 990, 537, "C"],
-  ["name", "Name", "Aarav", 90, 538, 990, 685, "b"],
-  ["subtitle", "Occasion", "TURNS 10!", 90, 681, 990, 762, "C"],
-  ["date", "Date", "SATURDAY, 14 MARCH 2026", 90, 789, 990, 840, "C"],
-  ["time", "Time", "4:00 PM ONWARDS", 90, 844, 990, 895, "C"],
-  ["venue", "Venue", "Sunshine Banquet Hall, Malvan", 90, 924, 990, 975, "t"],
-  ["rsvp", "RSVP", "RSVP: +91 98765 43210", 90, 1017, 990, 1062, "C"],
-  ["msg", "Message", "Join us for cake, games and lots of fun!", 90, 1088, 990, 1131, "t"],
-],
 'i02':[
   ["title", "Top line", "TOURNAMENT CALL", 90, 491, 990, 539, "C"],
   ["name", "Tournament name", "PREMIER\\nCRICKET LEAGUE", 90, 550, 990, 729, "b"],

@@ -102,5 +102,68 @@
    400
   ],
   "italic": []
+ },
+ "Great Vibes": {
+  "normal": [
+   400
+  ],
+  "italic": []
+ },
+ "Playfair Display": {
+  "normal": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ "Pacifico": {
+  "normal": [
+   400
+  ],
+  "italic": []
+ },
+ "Fredoka": {
+  "normal": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ "Cinzel": {
+  "normal": [
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "italic": []
+ },
+ "Dancing Script": {
+  "normal": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
+ },
+ "Quicksand": {
+  "normal": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "italic": []
  }
 }

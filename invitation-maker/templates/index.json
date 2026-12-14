@@ -54,6 +54,51 @@
       "preview": "cricket/cricket-09/preview.jpg",
       "width": 736,
       "height": 1150
+    },
+    {
+      "id": "birthday-01",
+      "name": "Pink Floral Arch Birthday",
+      "category": "birthday",
+      "path": "birthday/birthday-01/template.json",
+      "preview": "birthday/birthday-01/preview.jpg",
+      "width": 846,
+      "height": 1183
+    },
+    {
+      "id": "birthday-02",
+      "name": "Blue Teddy First Birthday",
+      "category": "birthday",
+      "path": "birthday/birthday-02/template.json",
+      "preview": "birthday/birthday-02/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "birthday-03",
+      "name": "Lavender Princess Birthday",
+      "category": "birthday",
+      "path": "birthday/birthday-03/template.json",
+      "preview": "birthday/birthday-03/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "birthday-04",
+      "name": "Pink Girl & Kitty Birthday",
+      "category": "birthday",
+      "path": "birthday/birthday-04/template.json",
+      "preview": "birthday/birthday-04/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "birthday-05",
+      "name": "Pink Gingham Cake Birthday",
+      "category": "birthday",
+      "path": "birthday/birthday-05/template.json",
+      "preview": "birthday/birthday-05/preview.jpg",
+      "width": 831,
+      "height": 1248
     }
   ]
 }

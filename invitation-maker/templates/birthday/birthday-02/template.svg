@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="birthday-02">
+  <title>Blue Teddy First Birthday</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="top_line" data-label="Top line" data-default="You're invited to" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="30" data-min-font-size="12" data-editable="true" transform="translate(415 205.4)" font-family="Fredoka" font-size="30" font-weight="500" font-style="normal" fill="#2E6FC7" letter-spacing="0.99" xml:space="preserve">
+      <tspan x="-116.35" y="9.42">You're invited to</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Little Prince" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="64" data-min-font-size="25.6" data-editable="true" transform="translate(415 279.5)" font-family="Pacifico" font-size="64" font-weight="400" font-style="normal" fill="#A87410" xml:space="preserve">
+      <tspan x="-172.42" y="20.1">Little Prince</tspan>
+    </text>
+    <text id="name" data-label="Name" data-default="AARAV'S" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="54" data-min-font-size="21.6" data-editable="true" transform="translate(418 406.7)" font-family="Fredoka" font-size="54" font-weight="700" font-style="normal" fill="#1C4C96" letter-spacing="5.99" xml:space="preserve">
+      <tspan x="-125.71" y="16.96">AARAV'S</tspan>
+    </text>
+    <text id="birthday_line" data-label="Birthday line" data-default="1st BIRTHDAY" data-align="center" data-box-width="753" data-max-lines="1" data-font-size="46" data-min-font-size="18.4" data-editable="true" transform="translate(422 519.3)" font-family="Fredoka" font-size="46" font-weight="700" font-style="normal" fill="#FFFFFF" letter-spacing="2.99" stroke="#1C4C96" stroke-width="5" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">
+      <tspan x="-157.66" y="14.45">1st BIRTHDAY</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="Sunday, 17 January 2027" data-align="center" data-box-width="756" data-max-lines="1" data-font-size="26" data-min-font-size="10.4" data-editable="true" transform="translate(420 610.7)" font-family="Fredoka" font-size="26" font-weight="600" font-style="normal" fill="#1C4C96" xml:space="preserve">
+      <tspan x="-144.75" y="8.17">Sunday, 17 January 2027</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="5:00 PM onwards" data-align="center" data-box-width="754" data-max-lines="1" data-font-size="24" data-min-font-size="9.6" data-editable="true" transform="translate(410 662.3)" font-family="Fredoka" font-size="24" font-weight="500" font-style="normal" fill="#2E6FC7" letter-spacing="1.01" xml:space="preserve">
+      <tspan x="-98.45" y="7.54">5:00 PM onwards</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="Hotel Sunshine" data-align="center" data-box-width="668" data-max-lines="1" data-font-size="28" data-min-font-size="11.2" data-editable="true" transform="translate(468 776)" font-family="Fredoka" font-size="28" font-weight="700" font-style="normal" fill="#1C4C96" xml:space="preserve">
+      <tspan x="-94.51" y="8.8">Hotel Sunshine</tspan>
+    </text>
+    <text id="venue_address" data-label="Venue address" data-default="Andheri, Mumbai" data-align="center" data-box-width="668" data-max-lines="1" data-font-size="20" data-min-font-size="8" data-editable="true" transform="translate(468 809.6)" font-family="Fredoka" font-size="20" font-weight="500" font-style="normal" fill="#2E6FC7" xml:space="preserve">
+      <tspan x="-75.96" y="6.28">Andheri, Mumbai</tspan>
+    </text>
+    <text id="rsvp_heading" data-label="RSVP heading" data-default="RSVP" data-align="center" data-box-width="263" data-max-lines="1" data-font-size="34" data-min-font-size="13.6" data-editable="true" transform="translate(688 879.1)" font-family="Pacifico" font-size="34" font-weight="400" font-style="normal" fill="#A87410" xml:space="preserve">
+      <tspan x="-53.4" y="10.68">RSVP</tspan>
+    </text>
+    <text id="rsvp_name" data-label="RSVP name" data-default="Mom &amp; Dad" data-align="center" data-box-width="263" data-max-lines="1" data-font-size="22" data-min-font-size="8.8" data-editable="true" transform="translate(688 925)" font-family="Fredoka" font-size="22" font-weight="600" font-style="normal" fill="#1C4C96" xml:space="preserve">
+      <tspan x="-56.68" y="6.91">Mom &amp; Dad</tspan>
+    </text>
+    <text id="rsvp_phone" data-label="RSVP phone" data-default="98765 43210" data-align="center" data-box-width="263" data-max-lines="1" data-font-size="21" data-min-font-size="8.4" data-editable="true" transform="translate(688 959.3)" font-family="Fredoka" font-size="21" font-weight="600" font-style="normal" fill="#1C4C96" xml:space="preserve">
+      <tspan x="-58.03" y="6.6">98765 43210</tspan>
+    </text>
+  </g>
+</svg>

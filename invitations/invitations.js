@@ -25,7 +25,11 @@ const INVITE_CATS = [
   {id:'festival-party', name:'Festival / Eid / Diwali Party', icon:'🪔'},
 ];
 const INVITES = [
-  {id:'i01', name:'Birthday Confetti Balloons', cat:'birthday', file:'birthday/birthday-01.jpg'},
+  {id:'i21', name:'Pink Floral Arch Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-01/preview.jpg', maker:'birthday/birthday-01'},
+  {id:'i22', name:'Blue Teddy First Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-02/preview.jpg', maker:'birthday/birthday-02'},
+  {id:'i23', name:'Lavender Princess Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-03/preview.jpg', maker:'birthday/birthday-03'},
+  {id:'i24', name:'Pink Girl & Kitty Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-04/preview.jpg', maker:'birthday/birthday-04'},
+  {id:'i25', name:'Pink Gingham Cake Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-05/preview.jpg', maker:'birthday/birthday-05'},
   {id:'i02', name:'Night Match Cricket Tournament', cat:'cricket', file:'cricket/cricket-01.jpg', maker:'cricket/cricket-01'},
   {id:'i03', name:'Cloud Nine Baby Shower', cat:'baby-shower', file:'baby-shower/baby-shower-01.jpg'},
   {id:'i04', name:'Golden Rings Anniversary', cat:'anniversary', file:'anniversary/anniversary-01.jpg'},

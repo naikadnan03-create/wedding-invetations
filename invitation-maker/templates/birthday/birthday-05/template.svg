@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="birthday-05">
+  <title>Pink Gingham Cake Birthday</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="heading_1" data-label="Heading 1" data-default="Happy" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="64" data-min-font-size="25.6" data-editable="true" transform="translate(415 229.5)" font-family="Pacifico" font-size="64" font-weight="400" font-style="normal" fill="#C24D73" xml:space="preserve">
+      <tspan x="-88.13" y="20.1">Happy</tspan>
+    </text>
+    <text id="heading_2" data-label="Heading 2" data-default="Birthday" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="76" data-min-font-size="30.4" data-editable="true" transform="translate(415 315.7)" font-family="Pacifico" font-size="76" font-weight="400" font-style="normal" fill="#C24D73" xml:space="preserve">
+      <tspan x="-146.95" y="23.87">Birthday</tspan>
+    </text>
+    <text id="top_line_1" data-label="Top line 1" data-default="YOU'RE INVITED TO CELEBRATE" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="18" data-min-font-size="7.2" data-editable="true" transform="translate(415 414.2)" font-family="Quicksand" font-size="18" font-weight="700" font-style="normal" fill="#8C6468" letter-spacing="4" xml:space="preserve">
+      <tspan x="-187.38" y="5.65">YOU'RE INVITED TO CELEBRATE</tspan>
+    </text>
+    <text id="top_line_2" data-label="Top line 2" data-default="WITH OUR SWEET GIRL" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="18" data-min-font-size="7.2" data-editable="true" transform="translate(415 449.2)" font-family="Quicksand" font-size="18" font-weight="700" font-style="normal" fill="#8C6468" letter-spacing="4" xml:space="preserve">
+      <tspan x="-135.72" y="5.65">WITH OUR SWEET GIRL</tspan>
+    </text>
+    <text id="name" data-label="Name" data-default="Kiara" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="58" data-min-font-size="23.2" data-editable="true" transform="translate(415 521.4)" font-family="Pacifico" font-size="58" font-weight="400" font-style="normal" fill="#5E3E40" xml:space="preserve">
+      <tspan x="-74.41" y="18.22">Kiara</tspan>
+    </text>
+    <text id="age_line" data-label="Age line" data-default="IS TURNING 4" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="32" data-min-font-size="12.8" data-editable="true" transform="translate(415 604.8)" font-family="Quicksand" font-size="32" font-weight="700" font-style="normal" fill="#FFFFFF" letter-spacing="4" stroke="#C24D73" stroke-width="4" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">
+      <tspan x="-125.66" y="10.05">IS TURNING 4</tspan>
+    </text>
+    <text id="date_time" data-label="Date &amp; time" data-default="Sunday, 31 January 2027  •  5 PM" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="24" data-min-font-size="9.6" data-editable="true" transform="translate(415 692.3)" font-family="Quicksand" font-size="24" font-weight="700" font-style="normal" fill="#5E3E40" xml:space="preserve">
+      <tspan x="-188.69" y="7.54">Sunday, 31 January 2027  •  5 PM</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="Sunshine Party Hall, Nashik" data-align="center" data-box-width="764" data-max-lines="1" data-font-size="22" data-min-font-size="8.8" data-editable="true" transform="translate(415 733)" font-family="Quicksand" font-size="22" font-weight="700" font-style="normal" fill="#8C6468" xml:space="preserve">
+      <tspan x="-144.8" y="6.91">Sunshine Party Hall, Nashik</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP: 98765 43210" data-align="center" data-box-width="607" data-max-lines="1" data-font-size="19" data-min-font-size="7.6" data-editable="true" transform="translate(330 813.9)" font-family="Quicksand" font-size="19" font-weight="700" font-style="normal" fill="#8C6468" letter-spacing="1.01" xml:space="preserve">
+      <tspan x="-92.22" y="5.97">RSVP: 98765 43210</tspan>
+    </text>
+  </g>
+</svg>

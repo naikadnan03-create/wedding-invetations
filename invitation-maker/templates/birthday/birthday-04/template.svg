@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="birthday-04">
+  <title>Pink Girl &amp; Kitty Birthday</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="heading" data-label="Heading" data-default="Let's Celebrate!" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="72" data-min-font-size="28.8" data-editable="true" transform="translate(405 222)" font-family="Dancing Script" font-size="72" font-weight="700" font-style="normal" fill="#C4547C" xml:space="preserve">
+      <tspan x="-200.77" y="22.62">Let's Celebrate!</tspan>
+    </text>
+    <text id="top_line_1" data-label="Top line 1" data-default="PLEASE COME TO" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="18" data-min-font-size="7.2" data-editable="true" transform="translate(405 314.2)" font-family="Quicksand" font-size="18" font-weight="700" font-style="normal" fill="#8A6A5C" letter-spacing="5" xml:space="preserve">
+      <tspan x="-106.75" y="5.65">PLEASE COME TO</tspan>
+    </text>
+    <text id="top_line_2" data-label="Top line 2" data-default="THE BIRTHDAY PARTY OF" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="18" data-min-font-size="7.2" data-editable="true" transform="translate(405 344.2)" font-family="Quicksand" font-size="18" font-weight="700" font-style="normal" fill="#8A6A5C" letter-spacing="5" xml:space="preserve">
+      <tspan x="-158.34" y="5.65">THE BIRTHDAY PARTY OF</tspan>
+    </text>
+    <text id="name" data-label="Name" data-default="Myra" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="120" data-min-font-size="48" data-editable="true" transform="translate(405 421.6)" font-family="Dancing Script" font-size="120" font-weight="700" font-style="normal" fill="#C4547C" xml:space="preserve">
+      <tspan x="-119.22" y="37.7">Myra</tspan>
+    </text>
+    <text id="age_line" data-label="Age line" data-default="she's turning 7!" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="30" data-min-font-size="12" data-editable="true" transform="translate(405 515.4)" font-family="Quicksand" font-size="30" font-weight="700" font-style="normal" fill="#5E4034" xml:space="preserve">
+      <tspan x="-108.36" y="9.42">she's turning 7!</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="Saturday, 23 January 2027" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="28" data-min-font-size="11.2" data-editable="true" transform="translate(405 606)" font-family="Quicksand" font-size="28" font-weight="700" font-style="normal" fill="#5E4034" xml:space="preserve">
+      <tspan x="-182.14" y="8.8">Saturday, 23 January 2027</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="4:00 PM – 7:00 PM" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="22" data-min-font-size="8.8" data-editable="true" transform="translate(405 648)" font-family="Quicksand" font-size="22" font-weight="600" font-style="normal" fill="#8A6A5C" letter-spacing="0.99" xml:space="preserve">
+      <tspan x="-101.39" y="6.91">4:00 PM – 7:00 PM</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="Little Bites Café" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="44" data-min-font-size="17.6" data-editable="true" transform="translate(405 720.9)" font-family="Dancing Script" font-size="44" font-weight="700" font-style="normal" fill="#C4547C" xml:space="preserve">
+      <tspan x="-132.86" y="13.82">Little Bites Café</tspan>
+    </text>
+    <text id="venue_address" data-label="Venue address" data-default="Baner Road, Pune" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="20" data-min-font-size="8" data-editable="true" transform="translate(405 765.6)" font-family="Quicksand" font-size="20" font-weight="600" font-style="normal" fill="#8A6A5C" letter-spacing="1" xml:space="preserve">
+      <tspan x="-93.03" y="6.28">Baner Road, Pune</tspan>
+    </text>
+    <text id="closing_line" data-label="Closing line" data-default="Cake, games &amp; lots of fun!" data-align="center" data-box-width="745" data-max-lines="1" data-font-size="20" data-min-font-size="8" data-editable="true" transform="translate(405 833.6)" font-family="Quicksand" font-size="20" font-weight="700" font-style="normal" fill="#5E4034" xml:space="preserve">
+      <tspan x="-127.74" y="6.28">Cake, games &amp; lots of fun!</tspan>
+    </text>
+  </g>
+</svg>

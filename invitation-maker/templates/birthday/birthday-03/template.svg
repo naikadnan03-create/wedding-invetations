@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="birthday-03">
+  <title>Lavender Princess Birthday</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="top_line" data-label="Top line" data-default="PLEASE JOIN US TO CELEBRATE" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="14" data-min-font-size="5.6" data-editable="true" transform="translate(578 200.5)" font-family="Montserrat" font-size="14" font-weight="600" font-style="normal" fill="#7E6496" letter-spacing="3" xml:space="preserve">
+      <tspan x="-155.3" y="4.4">PLEASE JOIN US TO CELEBRATE</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Princess" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="64" data-min-font-size="25.6" data-editable="true" transform="translate(578 354.5)" font-family="Great Vibes" font-size="64" font-weight="400" font-style="normal" fill="#6B3A99" xml:space="preserve">
+      <tspan x="-88.38" y="20.1">Princess</tspan>
+    </text>
+    <text id="name" data-label="Name" data-default="SARA" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="76" data-min-font-size="30.4" data-editable="true" transform="translate(578 430.7)" font-family="Cinzel" font-size="76" font-weight="700" font-style="normal" fill="#4A2A63" letter-spacing="7.98" xml:space="preserve">
+      <tspan x="-116.36" y="23.87">SARA</tspan>
+    </text>
+    <text id="age_line" data-label="Age line" data-default="TURNS EIGHTEEN" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="20" data-min-font-size="8" data-editable="true" transform="translate(578 493.6)" font-family="Cinzel" font-size="20" font-weight="600" font-style="normal" fill="#6B3A99" letter-spacing="5" xml:space="preserve">
+      <tspan x="-123.74" y="6.28">TURNS EIGHTEEN</tspan>
+    </text>
+    <text id="day" data-label="Day" data-default="Saturday" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="46" data-min-font-size="18.4" data-editable="true" transform="translate(578 595.3)" font-family="Great Vibes" font-size="46" font-weight="400" font-style="normal" fill="#6B3A99" xml:space="preserve">
+      <tspan x="-73.85" y="14.45">Saturday</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="6 FEBRUARY 2027" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="28" data-min-font-size="11.2" data-editable="true" transform="translate(578 651)" font-family="Cinzel" font-size="28" font-weight="700" font-style="normal" fill="#4A2A63" letter-spacing="3" xml:space="preserve">
+      <tspan x="-147.53" y="8.8">6 FEBRUARY 2027</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="AT 7:30 IN THE EVENING" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="15" data-min-font-size="6" data-editable="true" transform="translate(578 695.2)" font-family="Montserrat" font-size="15" font-weight="600" font-style="normal" fill="#7E6496" letter-spacing="3" xml:space="preserve">
+      <tspan x="-125.05" y="4.71">AT 7:30 IN THE EVENING</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="The Royal Orchid" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="26" data-min-font-size="10.4" data-editable="true" transform="translate(578 781.7)" font-family="Cinzel" font-size="26" font-weight="700" font-style="normal" fill="#4A2A63" letter-spacing="0.99" xml:space="preserve">
+      <tspan x="-133.73" y="8.17">The Royal Orchid</tspan>
+    </text>
+    <text id="venue_address" data-label="Venue address" data-default="Koregaon Park, Pune" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="16" data-min-font-size="6.4" data-editable="true" transform="translate(578 819.9)" font-family="Montserrat" font-size="16" font-weight="500" font-style="normal" fill="#7E6496" letter-spacing="2" xml:space="preserve">
+      <tspan x="-105.23" y="5.03">Koregaon Park, Pune</tspan>
+    </text>
+    <text id="closing_line" data-label="Closing line" data-default="Dinner, cake &amp; dancing" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="38" data-min-font-size="15.2" data-editable="true" transform="translate(578 902.8)" font-family="Great Vibes" font-size="38" font-weight="400" font-style="normal" fill="#6B3A99" xml:space="preserve">
+      <tspan x="-138.05" y="11.94">Dinner, cake &amp; dancing</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP  •  98765 43210" data-align="center" data-box-width="466" data-max-lines="1" data-font-size="15" data-min-font-size="6" data-editable="true" transform="translate(578 970.2)" font-family="Montserrat" font-size="15" font-weight="600" font-style="normal" fill="#7E6496" letter-spacing="3" xml:space="preserve">
+      <tspan x="-107.06" y="4.71">RSVP  •  98765 43210</tspan>
+    </text>
+  </g>
+</svg>

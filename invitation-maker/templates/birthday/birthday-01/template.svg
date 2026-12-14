@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="846" height="1183" viewBox="0 0 846 1183" data-template="birthday-01">
+  <title>Pink Floral Arch Birthday</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="846" height="1183" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="top_line_1" data-label="Top line 1" data-default="YOU ARE INVITED TO" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="17" data-min-font-size="6.8" data-editable="true" transform="translate(433 294.6)" font-family="Montserrat" font-size="17" font-weight="600" font-style="normal" fill="#7A5562" letter-spacing="5" xml:space="preserve">
+      <tspan x="-135.29" y="5.34">YOU ARE INVITED TO</tspan>
+    </text>
+    <text id="top_line_2" data-label="Top line 2" data-default="THE BIRTHDAY CELEBRATION OF" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="17" data-min-font-size="6.8" data-editable="true" transform="translate(433 334.6)" font-family="Montserrat" font-size="17" font-weight="600" font-style="normal" fill="#7A5562" letter-spacing="5" xml:space="preserve">
+      <tspan x="-211.28" y="5.34">THE BIRTHDAY CELEBRATION OF</tspan>
+    </text>
+    <text id="name" data-label="Name" data-default="Ananya" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="112" data-min-font-size="44.8" data-editable="true" transform="translate(433 434.2)" font-family="Great Vibes" font-size="112" font-weight="400" font-style="normal" fill="#B5507A" xml:space="preserve">
+      <tspan x="-139.38" y="35.18">Ananya</tspan>
+    </text>
+    <text id="age_line" data-label="Age line" data-default="turns 21" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="38" data-min-font-size="15.2" data-editable="true" transform="translate(433 527.8)" font-family="Playfair Display" font-size="38" font-weight="500" font-style="italic" fill="#5E3344" letter-spacing="0.99" xml:space="preserve">
+      <tspan x="-71.12" y="11.94">turns 21</tspan>
+    </text>
+    <text id="day" data-label="Day" data-default="SATURDAY" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="18" data-min-font-size="7.2" data-editable="true" transform="translate(433 624.2)" font-family="Montserrat" font-size="18" font-weight="600" font-style="normal" fill="#7A5562" letter-spacing="5.99" xml:space="preserve">
+      <tspan x="-71.61" y="5.65">SATURDAY</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="10 January 2027" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="40" data-min-font-size="16" data-editable="true" transform="translate(433 669.2)" font-family="Playfair Display" font-size="40" font-weight="600" font-style="normal" fill="#5E3344" xml:space="preserve">
+      <tspan x="-142.11" y="12.57">10 January 2027</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="7:00 PM onwards" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="20" data-min-font-size="8" data-editable="true" transform="translate(433 717.6)" font-family="Montserrat" font-size="20" font-weight="500" font-style="normal" fill="#7A5562" letter-spacing="2" xml:space="preserve">
+      <tspan x="-102.36" y="6.28">7:00 PM onwards</tspan>
+    </text>
+    <text id="venue" data-label="Venue" data-default="The Grand Banquet Hall" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="28" data-min-font-size="11.2" data-editable="true" transform="translate(433 781)" font-family="Playfair Display" font-size="28" font-weight="600" font-style="normal" fill="#5E3344" xml:space="preserve">
+      <tspan x="-155" y="8.8">The Grand Banquet Hall</tspan>
+    </text>
+    <text id="venue_address" data-label="Venue address" data-default="FC Road, Pune" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="18" data-min-font-size="7.2" data-editable="true" transform="translate(433 818.2)" font-family="Montserrat" font-size="18" font-weight="500" font-style="normal" fill="#7A5562" letter-spacing="2" xml:space="preserve">
+      <tspan x="-79.69" y="5.65">FC Road, Pune</tspan>
+    </text>
+    <text id="closing_line" data-label="Closing line" data-default="Your presence is the best gift" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="36" data-min-font-size="14.4" data-editable="true" transform="translate(433 881.5)" font-family="Great Vibes" font-size="36" font-weight="400" font-style="normal" fill="#B5507A" xml:space="preserve">
+      <tspan x="-149.47" y="11.31">Your presence is the best gift</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP: Priya  •  98765 43210" data-align="center" data-box-width="760" data-max-lines="1" data-font-size="15" data-min-font-size="6" data-editable="true" transform="translate(433 932.2)" font-family="Montserrat" font-size="15" font-weight="600" font-style="normal" fill="#7A5562" letter-spacing="2" xml:space="preserve">
+      <tspan x="-127.72" y="4.71">RSVP: Priya  •  98765 43210</tspan>
+    </text>
+  </g>
+</svg>
