@@ -10,7 +10,7 @@
 <meta property="og:image" content="invitation-maker/templates/birthday/birthday-01/preview.jpg">
 <meta name="theme-color" content="#FFE4D6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Rozha+One&family=Hind:wght@400;500;600&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Rozha+One&family=Hind:wght@400;500;600&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Ms+Madi&family=Montserrat:wght@400;500&family=Poppins:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== OWNER SETTINGS: edit in the CONFIG object in the script below ===== */
 /* Palette "Pink City": gulabi paper, aubergine ink, haldi, peacock, sindoor */
@@ -371,6 +371,7 @@ footer{color:var(--muted)}
 .ve-field{display:grid;gap:4px;margin:0 0 14px}
 .ve-field span{font-size:15px;color:var(--henna);font-weight:600}
 .ve-field input{padding:12px 14px;font:inherit}
+.ve-group{margin:18px 0 10px;font-weight:700;color:var(--plum,#4B1D5C);font-size:16px;border-bottom:1px solid #0001;padding-bottom:6px}.ve-group:first-child{margin-top:0}
 .ve-music{margin-top:6px}.ve-note{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.5}
 .ve-up{cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%}.ve-up span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ve-up svg{width:18px;height:18px;flex:none}.ve-music .btn{margin:0 8px 8px 0;font-size:16px}.ve-music [hidden]{display:none!important}
@@ -1376,25 +1377,52 @@ function veAudio(){ // route the music through WebAudio once, so it can be recor
     VE.audio=VE.ac.createMediaStreamDestination(); VE.gain.connect(VE.audio); VE.gain.connect(VE.ac.destination); }
   return VE.ac.resume(); }
 const veFmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-VE.stop=()=>{ cancelAnimationFrame(VE.raf); veVid.pause(); veAud.pause(); };
+VE.stop=()=>{ cancelAnimationFrame(VE.raf); veRVFC&&veVid.cancelVideoFrameCallback(VE.raf); veVid.pause(); veAud.pause(); };
 function openVideo(id){ $('meditor').classList.add('hidden');
   const it=VIDEOS.find(v=>v.id===id); if(!it) return;
   VE.item=it; VE.blob=null; $('veWa').disabled=true; $('veStatus').hidden=true;
-  VE.vals=Object.fromEntries(it.texts.map(t=>[t.key,t.text])); VE.pos=Object.fromEntries(it.texts.map(t=>[t.key,{x:t.x,y:t.y}]));
+  const flds=it.fields||it.texts||[];
+  VE.vals=Object.fromEntries(flds.map(t=>[t.key,t.text])); VE.pos=Object.fromEntries((it.texts||[]).map(t=>[t.key,{x:t.x,y:t.y}]));
   $('veName').textContent=it.name; $('editor').classList.add('hidden'); $('veditor').classList.remove('hidden');
-  $('veFields').replaceChildren(...it.texts.map(t=>{ const l=document.createElement('label'); l.className='ve-field';
+  let grp=null; $('veFields').replaceChildren(...flds.flatMap(t=>{ const out=[];
+    if(t.group&&t.group!==grp){ grp=t.group; const g=document.createElement('p'); g.className='ve-group'; g.textContent=grp; out.push(g); }
+    const l=document.createElement('label'); l.className='ve-field';
     l.innerHTML=`<span>${t.label}</span><input value="">`; const inp=l.querySelector('input'); inp.value=VE.vals[t.key]; inp.id='ve_'+t.key;
-    inp.oninput=()=>{ VE.vals[t.key]=inp.value; VE.blob=null; $('veWa').disabled=true; if(veVid.paused) veDraw(); }; return l; }));
+    inp.oninput=()=>{ VE.vals[t.key]=inp.value; VE.blob=null; $('veWa').disabled=true; if(veVid.paused) veDraw(); }; out.push(l); return out; }));
+  if(it.track&&!(window.VIDEO_TRACKS||{})[it.id]){ const sc=document.createElement('script'); sc.src='videos/'+it.track; sc.onload=()=>{ if(veVid.paused&&VE.item===it) veDraw(); }; document.head.appendChild(sc); }
   veVid.src='videos/'+it.file; veVid.muted=true; veVid.currentTime=0; veAud.pause();
   veVid.onloadedmetadata=()=>{ const c=$('veCanvas'), sc=Math.min(1,1080/Math.max(veVid.videoWidth,veVid.videoHeight)); c.width=Math.round(veVid.videoWidth*sc); c.height=Math.round(veVid.videoHeight*sc); veVid.currentTime=Math.min(it.previewAt??1,veVid.duration/2); };
   veVid.onseeked=()=>{ if(veVid.paused) veDraw(); };
-  Promise.all([...new Set(it.texts.map(t=>t.font||'Cormorant Garamond'))].map(useFont)).then(()=>{ if(veVid.paused&&VE.item===it) veDraw(); });
+  Promise.all([...new Set([...(it.texts||[]),...Object.values(it.cards||{}).flat()].map(t=>t.font||'Cormorant Garamond'))].map(useFont)).then(()=>{ if(veVid.paused&&VE.item===it) veDraw(); });
   $('veditor').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
 }
-function veDraw(){
-  const c=$('veCanvas'), x=c.getContext('2d'), W=c.width, H=c.height, now=veVid.currentTime;
-  if(!W) return; x.drawImage(veVid,0,0,W,H);
-  for(const t of VE.item.texts){
+/* Text printed on the cards in the video: each card has a homography per frame (card units -> video pixels).
+   Every line is drawn with the local affine of that homography at the line's centre, so it sits on the card and moves with it. */
+const veFill=s=>s.replace(/\{(\w+)\}/g,(_,k)=>VE.vals[k]??'').trim();
+function veCards(x,W,now){
+  const it=VE.item, tr=(window.VIDEO_TRACKS||{})[it.id]; if(!tr||!it.cards) return;
+  const fr=Math.round(now*tr.fps), s=W/veVid.videoWidth;
+  for(const [name,lines] of Object.entries(it.cards)){
+    const cd=tr.cards[name]; if(!cd) continue; const k=fr-cd.start; if(k<0||k>=cd.H.length) continue;
+    const al=cd.a[k]; if(al<.01) continue; const [a,b,c,d,e,f,g,h]=cd.H[k];
+    const put=(u,v,txt)=>{ const w=g*u+h*v+1, X=(a*u+b*v+c)/w, Y=(d*u+e*v+f)/w;
+      x.setTransform(s*(a-g*X)/w, s*(d-g*Y)/w, s*(b-h*X)/w, s*(e-h*Y)/w, s*X, s*Y); x.fillText(txt,0,0); };
+    for(const L of lines){
+      const txt=veFill(L.text); if(!txt) continue; let size=L.size;
+      const font=sz=>`${L.weight||400} ${sz}px "${L.font}"`; x.font=font(size);
+      let rows=[txt];
+      if(L.wrap){ rows=[]; let cur=''; for(const wd of txt.split(/\s+/)){ const t2=cur?cur+' '+wd:wd; if(cur&&x.measureText(t2).width>L.wrap){ rows.push(cur); cur=wd; } else cur=t2; } if(cur) rows.push(cur); }
+      if(L.maxW){ const mw=Math.max(...rows.map(r=>x.measureText(r).width)); if(mw>L.maxW){ size*=L.maxW/mw; x.font=font(size); } }
+      x.save(); x.globalAlpha=al*(L.alpha??.94); x.fillStyle=L.color||'#ECECEC'; x.textAlign='center'; x.textBaseline='middle';
+      rows.forEach((r,i)=>{ const wdt=x.measureText(r).width, u=L.align==='left'?(L.x??0)+wdt/2:(L.x??500); put(u,L.y+i*(L.lh||size*1.2),r); });
+      x.restore(); x.setTransform(1,0,0,1,0,0);
+    }
+  }
+}
+function veDraw(t){
+  const c=$('veCanvas'), x=c.getContext('2d'), W=c.width, H=c.height, now=t??veVid.currentTime;
+  if(!W) return; x.drawImage(veVid,0,0,W,H); veCards(x,W,now);
+  for(const t of VE.item.texts||[]){
     const from=t.from||0, to=t.to??Infinity; if(now<from||now>to) continue;
     const a=Math.min(1,(now-from)/.4, to===Infinity?1:(to-now)/.4), txt=VE.vals[t.key]||''; if(!txt) continue;
     const p=VE.pos[t.key], px=p.x*W, py=p.y*H, size=Math.round((t.size||.05)*H);
@@ -1404,7 +1432,10 @@ function veDraw(){
   }
   if(veVid.duration){ $('veSeek').value=Math.round(now/veVid.duration*1000); $('veTime').textContent=veFmt(now)+' / '+veFmt(veVid.duration); }
 }
-function veLoop(){ veDraw(); if(!veVid.paused&&!veVid.ended) VE.raf=requestAnimationFrame(veLoop); }
+// draw once per decoded video frame when the browser can tell us which frame it is (keeps card text locked to the card)
+const veRVFC='requestVideoFrameCallback' in HTMLVideoElement.prototype;
+function veLoop(){ if(veRVFC){ const tick=(_,m)=>{ veDraw(m.mediaTime); if(!veVid.paused&&!veVid.ended) VE.raf=veVid.requestVideoFrameCallback(tick); }; veDraw(); VE.raf=veVid.requestVideoFrameCallback(tick); return; }
+  veDraw(); if(!veVid.paused&&!veVid.ended) VE.raf=requestAnimationFrame(veLoop); }
 veVid.onplay=()=>{ $('vePlay').innerHTML=ICON.pause; $('vePlay').setAttribute('aria-label','Pause'); veLoop();
   if(veAud.src&&!VE.rec){ veAudSync(); veAud.play().catch(()=>{}); } };
 veVid.onpause=()=>{ $('vePlay').innerHTML=ICON.play; $('vePlay').setAttribute('aria-label','Play'); veDraw(); if(!VE.rec) veAud.pause(); };
@@ -1413,7 +1444,7 @@ $('veSeek').oninput=e=>{ if(VE.rec||!veVid.duration) return; veVid.currentTime=e
 // drag a visible text to move it
 (()=>{ const c=$('veCanvas'); let drag=null;
   const at=e=>{ const r=c.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height}; };
-  c.addEventListener('pointerdown',e=>{ if(!VE.item||VE.rec) return; const p=at(e), now=veVid.currentTime;
+  c.addEventListener('pointerdown',e=>{ if(!VE.item||VE.rec||!VE.item.texts) return; const p=at(e), now=veVid.currentTime;
     const hit=VE.item.texts.filter(t=>now>=(t.from||0)&&now<=(t.to??Infinity)).map(t=>({t,d:Math.hypot(VE.pos[t.key].x-p.x,(VE.pos[t.key].y-p.y)*1.6)})).sort((a,b)=>a.d-b.d)[0];
     if(hit&&hit.d<.2){ drag={k:hit.t.key,dx:VE.pos[hit.t.key].x-p.x,dy:VE.pos[hit.t.key].y-p.y}; c.setPointerCapture(e.pointerId); } });
   c.addEventListener('pointermove',e=>{ if(!drag) return; const p=at(e); VE.pos[drag.k]={x:p.x+drag.dx,y:p.y+drag.dy}; VE.blob=null; $('veWa').disabled=true; if(veVid.paused) veDraw(); });

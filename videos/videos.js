@@ -13,26 +13,60 @@
         color  : text ka rang
         from,to: kitne second se kitne second tak dikhe (to na do to end tak)
         previewAt: (entry par) editor kholte hi kis second ka frame dikhe
+        (ya phir fields + cards + track: video ke cards par chalta hua text — video-01 dekho)
         cover  : (optional) text ke peeche patti ka rang, agar video me pehle se likha naam chhupana ho
 */
 const VIDEOS = [
-  // Rose & Bismillah Nikah — 23 sec, 720x1280, no sound (client apna music upload karta hai).
-  // 8.6–14s: blurred roses par names, 16.6–23s: blurred roses par date & venue.
-  {id:'v01', name:'Rose & Bismillah Nikah', religion:'muslim', file:'video-01.mp4', poster:'video-01.jpg', previewAt:11,
-   tags:'save the date nikah wedding muslim roses bismillah',
-   texts:[
-     {key:'intro',  label:'Top line',        text:'TOGETHER WITH THEIR FAMILIES', x:.5, y:.31, size:.022, font:'Poppins', color:'#ffffff', from:8.7, to:13.9},
-     {key:'bride',  label:'Bride name',      text:'Ayesha',  x:.5, y:.40, size:.095, font:'Great Vibes', color:'#FBE9C6', from:8.9, to:13.9},
-     {key:'and',    label:'Between names',   text:'&',       x:.5, y:.475, size:.05, font:'Great Vibes', color:'#ffffff', from:9.1, to:13.9},
-     {key:'groom',  label:'Groom name',      text:'Rehan',   x:.5, y:.55, size:.095, font:'Great Vibes', color:'#FBE9C6', from:9.3, to:13.9},
-     {key:'invite', label:'Invite line',     text:'request the pleasure of your company', x:.5, y:.645, size:.03, font:'Cormorant Garamond', color:'#ffffff', from:9.6, to:13.9},
-     {key:'event',  label:'Event',           text:'NIKAH CEREMONY', x:.5, y:.30, size:.032, font:'Poppins', color:'#FBE9C6', from:16.7},
-     {key:'date',   label:'Date',            text:'Sunday, 14 February 2027', x:.5, y:.39, size:.048, font:'Cormorant Garamond', color:'#ffffff', from:16.9},
-     {key:'time',   label:'Time',            text:'at 7:00 PM', x:.5, y:.45, size:.034, font:'Cormorant Garamond', color:'#ffffff', from:17.1},
-     {key:'venue',  label:'Venue',           text:'Royal Garden Banquet', x:.5, y:.56, size:.048, font:'Cormorant Garamond', color:'#ffffff', from:17.4},
-     {key:'city',   label:'City',            text:'Hyderabad', x:.5, y:.62, size:.032, font:'Cormorant Garamond', color:'#ffffff', from:17.6},
-     {key:'closing',label:'Closing line',    text:'Insha Allah, see you there', x:.5, y:.75, size:.055, font:'Great Vibes', color:'#FBE9C6', from:18},
-   ]},
+  // Rose Nikah Cards — 40 sec, 720x1280, no sound (client apna music upload karta hai).
+  // Video me jo kaale cards hain un par client ke naam/date/venue chhapte hain: camera hilta hai to text bhi
+  // card ke saath chalta hai (tracking: video-01-track.js). cards = kis card par kaunsi line, card ke apne
+  // units me (card ki chaudai = 1000). {key} ki jagah form ki value aati hai.
+  {id:'v01', name:'Rose Nikah Cards', religion:'muslim', file:'video-01.mp4', poster:'video-01.jpg', track:'video-01-track.js', previewAt:16.5,
+   tags:'save the date nikah wedding muslim roses bismillah reception two couples',
+   fields:[
+     {key:'c1a', group:'First couple', label:'Name 1', text:'Zaid Ahmed'},
+     {key:'c1b', group:'First couple', label:'Name 2', text:'Ayesha'},
+     {key:'c1d', group:'First couple', label:'Nikah date', text:'14 . 02 . 2027'},
+     {key:'c1t', group:'First couple', label:'Nikah time', text:'AT 04:00 PM'},
+     {key:'c1x', group:'First couple', label:'Time note', text:'AFTER NAMAZ-E-ASAR'},
+     {key:'c1v', group:'First couple', label:'Nikah venue', text:'JAMA MASJID, OLD CITY ROAD, HYDERABAD'},
+     {key:'rt',  group:'Reception', label:'Heading', text:'Reception:'},
+     {key:'rd',  group:'Reception', label:'Date & day', text:'15 . FEB . 2027 | MONDAY'},
+     {key:'rtm', group:'Reception', label:'Time', text:'FROM 01:00PM ONWARDS'},
+     {key:'rv',  group:'Reception', label:'Venue', text:'AT ROYAL GARDEN, BANJARA HILLS'},
+     {key:'c2a', group:'Second couple', label:'Name 1', text:'Sana Begum'},
+     {key:'c2b', group:'Second couple', label:'Name 2', text:'Imran Khan'},
+     {key:'c2d', group:'Second couple', label:'Nikah date', text:'15 . 02 . 2027'},
+     {key:'c2t', group:'Second couple', label:'Nikah time', text:'AT 12:15 PM'},
+     {key:'c2v', group:'Second couple', label:'Nikah venue', text:'ROYAL GARDEN, BANJARA HILLS, HYDERABAD'},
+     {key:'inv', group:'Card wording', label:'Invite line', text:'REQUEST THE PLEASURE OF YOUR COMPANY AT OUR NIKAH CEREMONY'},
+   ],
+   cards:(()=>{
+     const small=(a,b,d)=>[
+       {text:`{${a}}`, y:125, size:125, font:'Great Vibes', maxW:900},
+       {text:'&', y:243, size:72, font:'Great Vibes'},
+       {text:`{${b}}`, y:352, size:125, font:'Great Vibes', maxW:900},
+       {text:`{${d}}`, y:470, size:60, font:'Cormorant Garamond', weight:500, maxW:800}];
+     const big=(a,b,d,t,x,v,o)=>[
+       {text:`{${a}}`, x:95, y:o.n1, size:185, font:'Ms Madi', align:'left', maxW:800},
+       {text:'and', x:100, y:o.and, size:62, font:'Ms Madi', align:'left'},
+       {text:`{${b}}`, x:225, y:o.n2, size:185, font:'Ms Madi', align:'left', maxW:690},
+       {text:'{inv}', x:65, y:o.inv, size:35, font:'Montserrat', weight:500, align:'left', wrap:850, lh:42},
+       {text:`{${d}}`, x:65, y:o.d, size:66, font:'Montserrat', weight:500, align:'left', maxW:860},
+       {text:`{${t}}`, x:65, y:o.t, size:38, font:'Montserrat', weight:400, align:'left', maxW:860},
+       ...(x?[{text:`{${x}}`, x:65, y:o.t+50, size:38, font:'Montserrat', weight:400, align:'left', maxW:860}]:[]),
+       {text:`{${v}}`, x:65, y:o.v, size:44, font:'Montserrat', weight:500, align:'left', wrap:860, lh:52}];
+     return {
+       c2L:small('c1a','c1b','c1d'), c3:small('c1a','c1b','c1d'), c9L:small('c1a','c1b','c1d'),
+       c2R:small('c2a','c2b','c2d'), c6:small('c2a','c2b','c2d'), c9R:small('c2a','c2b','c2d'),
+       c4:big('c1a','c1b','c1d','c1t','c1x','c1v',{n1:250,and:470,n2:440,inv:695,d:850,t:965,v:1150}),
+       c7:big('c2a','c2b','c2d','c2t','','c2v',{n1:240,and:480,n2:430,inv:735,d:940,t:1060,v:1140}),
+       c5:[{text:'{c1a} & {c1b}', y:82, size:82, font:'Great Vibes', maxW:880},
+           {text:'{rt}', y:180, size:58, font:'Cormorant Garamond', weight:700, maxW:860},
+           {text:'{rd}', y:272, size:46, font:'Montserrat', weight:500, maxW:880},
+           {text:'{rtm}', y:350, size:34, font:'Montserrat', weight:400, color:'#BDBDBD', maxW:860},
+           {text:'{rv}', y:445, size:46, font:'Montserrat', weight:500, wrap:800, lh:62}],
+     }; })()},
   // {id:'v01', name:'Golden Petals Nikah', religion:'muslim', file:'video-01.mp4', poster:'video-01.jpg',
   //  texts:[
   //    {key:'bride', label:'Bride name', text:'Areeba', x:.5, y:.40, size:.08, font:'Great Vibes', color:'#C9962E', from:2, to:9},
