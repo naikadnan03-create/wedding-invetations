@@ -947,7 +947,11 @@ function qMatch(t,k){ if(!SK.q) return true; return SK.q.toLowerCase().split(/\s
 function setKind(k){ document.querySelectorAll('.kinds button').forEach(x=>{ x.setAttribute('aria-pressed',x.dataset.k===k); x.setAttribute('aria-selected',x.dataset.k===k); }); SK.kind=k; }
 function goTo(spec,keepQ){ const [k,cat]=spec.split(':'); if(!keepQ){ SK.q=''; $('qIn').value=''; } setKind(k); SK.cat=cat||'all'; renderSamples();
   $('samples').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
-document.addEventListener('click',e=>{ const el=e.target.closest('[data-go]'); if(!el) return; e.preventDefault(); goTo(el.dataset.go); });
+// section links (#cards, #videos …) work on every click, not only when the address changes
+const HASH_KIND={'#cards':'card','#posters':'poster','#videos':'video','#invitations':'invite'};
+document.addEventListener('click',e=>{ const el=e.target.closest('[data-go],a[href^="#"]'); if(!el) return;
+  const spec=el.dataset.go||HASH_KIND[el.getAttribute('href')]; if(!spec) return;
+  e.preventDefault(); if(el.hash&&location.hash!==el.hash) history.replaceState(null,'',el.hash); goTo(spec); });
 $('qForm').onsubmit=()=>{ const q=$('qIn').value.trim(); SK.q=q; if(!q){ renderSamples(); return false; }
   const all={invite:INVITES,card:TEMPLATES,poster:POSTERS,video:VIDEOS}, k=['invite','card','poster','video'].find(k=>all[k].some(t=>t.inPicker!==false&&qMatch(t,k)))||SK.kind;
   goTo(k,true); return false; };
