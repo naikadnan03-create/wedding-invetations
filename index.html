@@ -649,6 +649,25 @@ footer a{color:var(--violet)}
 .occ-card:hover .occ-n{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:720px){.occ{padding:0 16px;margin-top:44px}.occ-grid{grid-template-columns:1fr 1fr;gap:12px}.occ-body{padding:24px 12px 14px}.occ-body b{font-size:15px}.occ-d{font-size:13px}}
 @media (max-width:420px){.occ-grid{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+footer.site-foot{max-width:none;margin:64px 0 0;padding:0;border:0!important;text-align:left;color:#E9DDF0;font-size:14px;
+  background:linear-gradient(135deg,#3A1548 0%,#4B1D5C 55%,#5B2470 100%)}
+.sf-in{max-width:1192px;margin:0 auto;padding:56px 24px 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.site-foot .tb-brand{color:#fff;font-size:22px;text-decoration:none}
+.site-foot .tb-brand span{color:#F58AB4}
+.site-foot .tb-brand .ic{color:#fff}
+.sf-brand p{margin:14px 0 18px;max-width:38ch;line-height:1.65;color:#D9C8E3}
+.site-foot .btn.sf-wa{display:inline-flex;align-items:center;gap:8px;background:#25D366!important;color:#fff!important;text-decoration:none;padding:10px 18px;border-radius:var(--r-s)}
+.site-foot .btn.sf-wa[hidden]{display:none}
+.sf-col{display:flex;flex-direction:column;gap:10px}
+.sf-col h3{font:600 15px Poppins,sans-serif!important;color:#fff!important;margin:4px 0 6px;letter-spacing:.01em}
+.sf-col a{color:#D9C8E3;text-decoration:none;width:fit-content;transition:color .25s}
+.sf-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.sf-bot{max-width:1192px;margin:0 auto;padding:18px 24px 28px;border-top:1px solid #ffffff22;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#BFA9CC;font-size:13px}
+.sf-bot b{color:#fff;font-weight:600}
+@media (max-width:860px){.sf-in{grid-template-columns:1fr 1fr;gap:28px}.sf-brand{grid-column:1/-1}}
+@media (max-width:420px){.sf-in{padding:40px 18px 28px}.sf-bot{padding-inline:18px}}
 </style>
 </head>
 <body>
@@ -732,7 +751,7 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   <div class="s-grid" id="sGrid"></div>
   <div class="s-more" id="sMore" hidden><button type="button" class="btn alt" id="sMoreBtn">Load more cards</button><span id="sMoreNote"></span></div>
 </section>
-<section class="how">
+<section class="how" id="how">
   <h2>How it works</h2>
   <div class="how-grid">
     <div><i>01</i><h3>Pick a design</h3><p>Choose the occasion, then any design you like.</p></div>
@@ -811,9 +830,21 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
   </div>
 </section>
 </main>
-<footer>
-  Made with Invitation Studio by <b id="bizName"></b><br>
-  Need help or custom designs? <a id="waLink" target="_blank" rel="noopener">WhatsApp us</a>
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a href="#top" class="tb-brand"><i class="logo" data-ic="logo" aria-hidden="true"></i>Invitation<span>Studio</span></a>
+      <p>Make an invitation for your wedding, engagement, birthday, cricket match or housewarming. Change the text live and share it on WhatsApp.</p>
+      <a class="btn sf-wa" id="waLink" target="_blank" rel="noopener"><i data-ic="share"></i>WhatsApp us</a>
+    </div>
+    <nav class="sf-col" aria-label="Wedding"><h3>Wedding</h3>
+      <a href="#cards">Wedding cards</a><a href="#posters">Wedding posters</a><a href="#invitations" data-go="invite:engagement">Engagement</a><a href="#invitations" data-go="invite:anniversary">Anniversary</a><a href="#videos">Video invites</a></nav>
+    <nav class="sf-col" aria-label="Celebrations"><h3>Celebrations</h3>
+      <a href="#invitations" data-go="invite:birthday">Birthday</a><a href="#invitations" data-go="invite:cricket">Cricket tournament</a><a href="#invitations" data-go="invite:housewarming">Housewarming</a><a href="#invitations">All invitations</a></nav>
+    <nav class="sf-col" aria-label="Help"><h3>Help</h3>
+      <a href="#how">How it works</a><a href="#occasions">Invitation types</a><a href="#samples">Browse templates</a><a href="#top">Search templates</a></nav>
+  </div>
+  <div class="sf-bot"><span>© <span id="sfYear"></span> Invitation Studio<span id="bizWrap">, by <b id="bizName"></b></span></span><span id="sfWaNote">Need a custom design? Message us on WhatsApp.</span></div>
 </footer>
 
 <script>
@@ -823,10 +854,12 @@ const CONFIG = {
   businessName: "{{business_name}}",
   whatsapp: "{{whatsapp_number}}"   // digits with country code, e.g. 919876543210
 };
-document.getElementById('bizName').textContent = CONFIG.businessName;
+const cfgSet = v => v && !/\{\{/.test(v);   // placeholders like {{business_name}} are not filled in yet
+document.getElementById('sfYear').textContent = new Date().getFullYear();
+if (cfgSet(CONFIG.businessName)) document.getElementById('bizName').textContent = CONFIG.businessName; else document.getElementById('bizWrap').hidden = true;
 const waL = document.getElementById('waLink');
-waL.href = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g,'');
-waL.textContent = 'WhatsApp us (' + CONFIG.whatsapp + ')';
+if (cfgSet(CONFIG.whatsapp)) { waL.href = 'https://wa.me/' + CONFIG.whatsapp.replace(/\D/g,''); waL.lastChild.textContent = 'WhatsApp us (' + CONFIG.whatsapp + ')'; }
+else { waL.hidden = true; document.getElementById('sfWaNote').hidden = true; }
 
 /* ================= SAMPLE DESIGNS ================= */
 const $ = id => document.getElementById(id);
