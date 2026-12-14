@@ -25,6 +25,21 @@ const INVITE_CATS = [
   {id:'festival-party', name:'Festival / Eid / Diwali Party', icon:'🪔'},
 ];
 const INVITES = [
+  /* wedding cards moved to Engagement: useInstead = the wedding card's id (its editor is used, and it leaves the Wedding cards list) */
+  {id:'i40', name:'Blush Engagement Ring', cat:'engagement', file:'../templates/card-25.jpg', useInstead:'25'},
+  {id:'i41', name:'Wooden Arch Engagement', cat:'engagement', file:'../templates/card-82.jpg', useInstead:'82'},
+  {id:'i42', name:'Royal Navy Rose', cat:'engagement', file:'../templates/card-01.jpg', useInstead:'01'},
+  {id:'i43', name:'Ivory Lantern Peony', cat:'engagement', file:'../templates/card-02.jpg', useInstead:'02'},
+  {id:'i44', name:'Dusty Blue Watercolour', cat:'engagement', file:'../templates/card-03.jpg', useInstead:'03'},
+  {id:'i45', name:'Emerald Rose Frame', cat:'engagement', file:'../templates/card-04.jpg', useInstead:'04'},
+  {id:'i46', name:'Temple Bells Lotus', cat:'engagement', file:'../templates/card-16.jpg', useInstead:'16'},
+  {id:'i47', name:'Pink Lotus Arch', cat:'engagement', file:'../templates/card-17.jpg', useInstead:'17'},
+  {id:'i48', name:'Pink Pearl Blossom', cat:'engagement', file:'../templates/card-27.jpg', useInstead:'27'},
+  {id:'i49', name:'Crimson Bloom Bold', cat:'engagement', file:'../templates/card-28.jpg', useInstead:'28'},
+  {id:'i50', name:'Jasmine Kraft Couple', cat:'engagement', file:'../templates/card-45.jpg', useInstead:'45'},
+  {id:'i51', name:'Emerald Arch Couple', cat:'engagement', file:'../templates/card-55.jpg', useInstead:'55'},
+  {id:'i52', name:'Jasmine Lily Mini', cat:'engagement', file:'../templates/card-56.jpg', useInstead:'56'},
+  {id:'i53', name:'Ivory Lantern Peony III', cat:'engagement', file:'../templates/card-78.jpg', useInstead:'78'},
   {id:'i21', name:'Pink Floral Arch Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-01/preview.jpg', maker:'birthday/birthday-01'},
   {id:'i22', name:'Blue Teddy First Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-02/preview.jpg', maker:'birthday/birthday-02'},
   {id:'i23', name:'Lavender Princess Birthday', cat:'birthday', file:'../invitation-maker/templates/birthday/birthday-03/preview.jpg', maker:'birthday/birthday-03'},
