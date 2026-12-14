@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="housewarming-07">
+  <title>Sage Leaf Arch Housewarming</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="top" data-label="Top line" data-default="YOU ARE INVITED TO OUR" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(415 165)" font-family="Montserrat" font-size="16" font-weight="600" font-style="normal" fill="#7A6A4A" letter-spacing="4.8" xml:space="preserve">
+      <tspan x="-158.86" y="5.03">YOU ARE INVITED TO OUR</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Housewarming" data-align="center" data-box-width="620" data-max-lines="1" data-font-size="96" data-min-font-size="43.2" data-editable="true" transform="translate(415 345)" font-family="Great Vibes" font-size="96" font-weight="400" font-style="normal" fill="#8C6A2E" xml:space="preserve">
+      <tspan x="-246.86" y="30.16">Housewarming</tspan>
+    </text>
+    <text id="subtitle" data-label="Subtitle" data-default="PARTY" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="40" data-min-font-size="18" data-editable="true" transform="translate(415 428)" font-family="Cinzel" font-size="40" font-weight="700" font-style="normal" fill="#4F5B3A" letter-spacing="16" xml:space="preserve">
+      <tspan x="-100.31" y="12.57">PARTY</tspan>
+    </text>
+    <text id="message" data-label="Invitation message" data-default="New home, new beginnings — come celebrate with us
+over good food, music and great company" data-align="center" data-box-width="620" data-max-lines="2" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(415 500)" font-family="Playfair Display" font-size="22" font-weight="400" font-style="italic" fill="#4F5B3A" xml:space="preserve">
+      <tspan x="-264.1" y="-7.38">New home, new beginnings — come celebrate with us</tspan>
+      <tspan x="-205.58" y="21.21">over good food, music and great company</tspan>
+    </text>
+    <text id="day" data-label="Day" data-default="SATURDAY" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="18" data-min-font-size="8.1" data-editable="true" transform="translate(415 602)" font-family="Montserrat" font-size="18" font-weight="600" font-style="normal" fill="#7A6A4A" letter-spacing="6.3" xml:space="preserve">
+      <tspan x="-72.68" y="5.65">SATURDAY</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="25 April 2026" data-align="center" data-box-width="500" data-max-lines="1" data-font-size="46" data-min-font-size="20.7" data-editable="true" transform="translate(415 652)" font-family="Playfair Display" font-size="46" font-weight="700" font-style="normal" fill="#4F5B3A" xml:space="preserve">
+      <tspan x="-139.38" y="14.45">25 April 2026</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="7:00 PM onwards" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="20" data-min-font-size="9" data-editable="true" transform="translate(415 708)" font-family="Montserrat" font-size="20" font-weight="500" font-style="normal" fill="#7A6A4A" letter-spacing="1.2" xml:space="preserve">
+      <tspan x="-96.76" y="6.28">7:00 PM onwards</tspan>
+    </text>
+    <text id="venue" data-label="Address" data-default="B-1204, Green Meadows" data-align="center" data-box-width="560" data-max-lines="1" data-font-size="28" data-min-font-size="12.6" data-editable="true" transform="translate(415 792)" font-family="Playfair Display" font-size="28" font-weight="700" font-style="normal" fill="#4F5B3A" xml:space="preserve">
+      <tspan x="-155.03" y="8.8">B-1204, Green Meadows</tspan>
+    </text>
+    <text id="city" data-label="City" data-default="Hinjewadi, Pune" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="19" data-min-font-size="8.6" data-editable="true" transform="translate(415 836)" font-family="Montserrat" font-size="19" font-weight="500" font-style="normal" fill="#7A6A4A" letter-spacing="1.14" xml:space="preserve">
+      <tspan x="-87.84" y="5.97">Hinjewadi, Pune</tspan>
+    </text>
+    <text id="hosts" data-label="Hosts" data-default="Rohan &amp; Priya Deshmukh" data-align="center" data-box-width="560" data-max-lines="1" data-font-size="46" data-min-font-size="20.7" data-editable="true" transform="translate(415 920)" font-family="Great Vibes" font-size="46" font-weight="400" font-style="normal" fill="#8C6A2E" xml:space="preserve">
+      <tspan x="-209.58" y="14.45">Rohan &amp; Priya Deshmukh</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP • 98765 43210" data-align="center" data-box-width="300" data-max-lines="1" data-font-size="17" data-min-font-size="7.7" data-editable="true" transform="translate(415 1062)" font-family="Montserrat" font-size="17" font-weight="700" font-style="normal" fill="#4F5B3A" letter-spacing="1.36" xml:space="preserve">
+      <tspan x="-97.43" y="5.34">RSVP • 98765 43210</tspan>
+    </text>
+  </g>
+</svg>

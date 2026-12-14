@@ -1,6 +1,6 @@
 # Invitation Maker — editable template kit (Fabric.js)
 
-Six cricket and five birthday invitation designs turned into dynamic templates. Every piece of text is its own layer with a unique ID; the website fills the layers from its input fields, and the background image is never touched.
+Six cricket, five birthday and seven housewarming invitation designs turned into dynamic templates. Every piece of text is its own layer with a unique ID; the website fills the layers from its input fields, and the background image is never touched.
 
 ```
 invitation-maker/
@@ -49,6 +49,13 @@ python3 -m http.server 8080      # or: npx serve .
 | birthday-03 | Lavender Princess Birthday | 11 |
 | birthday-04 | Pink Girl & Kitty Birthday | 10 |
 | birthday-05 | Pink Gingham Cake Birthday | 9 |
+| housewarming-01 | Paisley Cottage Griha Pravesh | 9 |
+| housewarming-02 | Ivory Rose Crown Housewarming | 10 |
+| housewarming-03 | Golden Lantern Rose Housewarming | 12 |
+| housewarming-04 | Blush Arch Lantern Housewarming | 11 |
+| housewarming-05 | Palace Arch Lantern Housewarming | 12 |
+| housewarming-06 | Lavender Lantern Housewarming | 11 |
+| housewarming-07 | Sage Leaf Arch Housewarming | 11 |
 
 ## Integrating with your website
 
@@ -142,6 +149,10 @@ The background must already be text-free where the dynamic text goes. If your ar
 ## About the birthday templates
 
 `birthday-01` … `birthday-05` come from an editable SVG pack. The background image inside each SVG is `background.jpg`, and every `<text>` element became a field with the same font, size, colour, letter-spacing and position. Their fonts (Great Vibes, Playfair Display, Pacifico, Fredoka, Cinzel, Dancing Script, Quicksand; all SIL Open Font License) are in `fonts/` and listed in `fonts.css`. The thin divider line under "turns 21" in birthday-01 is drawn into its background.
+
+## About the housewarming templates
+
+`housewarming-01` … `housewarming-07` are blank backgrounds supplied without any text. All wording (Griha Pravesh, Quran Khwani / Dua, party) was written for them and laid out between each background's own divider ornaments. Names, dates, addresses and phone numbers are samples.
 
 ## Fonts
 

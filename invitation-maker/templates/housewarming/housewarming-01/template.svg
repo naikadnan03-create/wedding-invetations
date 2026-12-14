@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="756" height="1344" viewBox="0 0 756 1344" data-template="housewarming-01">
+  <title>Paisley Cottage Griha Pravesh</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="756" height="1344" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="blessing" data-label="Top line" data-default="SHRI GANESHAYA NAMAH" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="15" data-min-font-size="6.8" data-editable="true" transform="translate(378 335)" font-family="Montserrat" font-size="15" font-weight="600" font-style="normal" fill="#7A2E2E" letter-spacing="4.5" xml:space="preserve">
+      <tspan x="-144.82" y="4.71">SHRI GANESHAYA NAMAH</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Griha Pravesh" data-align="center" data-box-width="600" data-max-lines="1" data-font-size="92" data-min-font-size="41.4" data-editable="true" transform="translate(378 425)" font-family="Great Vibes" font-size="92" font-weight="400" font-style="normal" fill="#5A3A22" xml:space="preserve">
+      <tspan x="-216.84" y="28.9">Griha Pravesh</tspan>
+    </text>
+    <text id="subtitle" data-label="Subtitle" data-default="HOUSEWARMING CEREMONY" data-align="center" data-box-width="560" data-max-lines="1" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(378 500)" font-family="Cinzel" font-size="22" font-weight="700" font-style="normal" fill="#9C6B2F" letter-spacing="4.4" xml:space="preserve">
+      <tspan x="-214.38" y="6.91">HOUSEWARMING CEREMONY</tspan>
+    </text>
+    <text id="message" data-label="Invitation message" data-default="With the blessings of the Almighty, we warmly invite you
+to bless our new home with your presence" data-align="center" data-box-width="600" data-max-lines="2" data-font-size="21" data-min-font-size="9.5" data-editable="true" transform="translate(378 575)" font-family="Playfair Display" font-size="21" font-weight="400" font-style="italic" fill="#5A3A22" xml:space="preserve">
+      <tspan x="-265.65" y="-7.05">With the blessings of the Almighty, we warmly invite you</tspan>
+      <tspan x="-199.24" y="20.24">to bless our new home with your presence</tspan>
+    </text>
+    <text id="family" data-label="Family name" data-default="THE SHARMA FAMILY" data-align="center" data-box-width="560" data-max-lines="1" data-font-size="30" data-min-font-size="13.5" data-editable="true" transform="translate(378 660)" font-family="Cinzel" font-size="30" font-weight="700" font-style="normal" fill="#7A2E2E" letter-spacing="3" xml:space="preserve">
+      <tspan x="-189.72" y="9.42">THE SHARMA FAMILY</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="Sunday, 15 March 2026" data-align="center" data-box-width="560" data-max-lines="1" data-font-size="30" data-min-font-size="13.5" data-editable="true" transform="translate(378 1045)" font-family="Playfair Display" font-size="30" font-weight="700" font-style="normal" fill="#5A3A22" xml:space="preserve">
+      <tspan x="-156.52" y="9.42">Sunday, 15 March 2026</tspan>
+    </text>
+    <text id="time" data-label="Puja &amp; lunch time" data-default="Puja at 10:00 AM  •  Lunch at 1:00 PM" data-align="center" data-box-width="560" data-max-lines="1" data-font-size="18" data-min-font-size="8.1" data-editable="true" transform="translate(378 1092)" font-family="Montserrat" font-size="18" font-weight="500" font-style="normal" fill="#7A2E2E" letter-spacing="0.72" xml:space="preserve">
+      <tspan x="-181.06" y="5.65">Puja at 10:00 AM  •  Lunch at 1:00 PM</tspan>
+    </text>
+    <text id="venue" data-label="Address" data-default="Flat 402, Shanti Heights, Baner, Pune" data-align="center" data-box-width="600" data-max-lines="1" data-font-size="18" data-min-font-size="8.1" data-editable="true" transform="translate(378 1220)" font-family="Montserrat" font-size="18" font-weight="600" font-style="normal" fill="#5A3A22" letter-spacing="0.54" xml:space="preserve">
+      <tspan x="-182.26" y="5.65">Flat 402, Shanti Heights, Baner, Pune</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP: 98765 43210" data-align="center" data-box-width="400" data-max-lines="1" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(378 1262)" font-family="Montserrat" font-size="16" font-weight="700" font-style="normal" fill="#7A2E2E" letter-spacing="1.28" xml:space="preserve">
+      <tspan x="-88.02" y="5.03">RSVP: 98765 43210</tspan>
+    </text>
+  </g>
+</svg>

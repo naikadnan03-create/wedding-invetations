@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="housewarming-03">
+  <title>Golden Lantern Rose Housewarming</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="bismillah" data-label="Top line" data-default="BISMILLAHIR RAHMANIR RAHEEM" data-align="center" data-box-width="300" data-max-lines="1" data-font-size="13" data-min-font-size="5.9" data-editable="true" transform="translate(430 205)" font-family="Montserrat" font-size="13" font-weight="600" font-style="normal" fill="#7E6040" letter-spacing="2.6" xml:space="preserve">
+      <tspan x="-149.38" y="4.08">BISMILLAHIR RAHMANIR RAHEEM</tspan>
+    </text>
+    <text id="blessing" data-label="Blessing" data-default="With the blessings of Allah" data-align="center" data-box-width="380" data-max-lines="1" data-font-size="24" data-min-font-size="10.8" data-editable="true" transform="translate(400 322)" font-family="Playfair Display" font-size="24" font-weight="400" font-style="italic" fill="#5A3F22" xml:space="preserve">
+      <tspan x="-141.68" y="7.54">With the blessings of Allah</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Housewarming" data-align="center" data-box-width="380" data-max-lines="1" data-font-size="80" data-min-font-size="36" data-editable="true" transform="translate(400 408)" font-family="Great Vibes" font-size="73.81" font-weight="400" font-style="normal" fill="#A87B32" xml:space="preserve">
+      <tspan x="-189.81" y="23.19">Housewarming</tspan>
+    </text>
+    <text id="subtitle" data-label="Subtitle" data-default="&amp; QURAN KHWANI" data-align="center" data-box-width="380" data-max-lines="1" data-font-size="30" data-min-font-size="13.5" data-editable="true" transform="translate(400 490)" font-family="Cinzel" font-size="30" font-weight="700" font-style="normal" fill="#5A3F22" letter-spacing="3.6" xml:space="preserve">
+      <tspan x="-169.68" y="9.42">&amp; QURAN KHWANI</tspan>
+    </text>
+    <text id="message" data-label="Invitation message" data-default="We would be honoured to have you with us
+as we begin a new chapter in our new home" data-align="center" data-box-width="400" data-max-lines="2" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(400 572)" font-family="Montserrat" font-size="16" font-weight="500" font-style="normal" fill="#7E6040" xml:space="preserve">
+      <tspan x="-179.32" y="-5.37">We would be honoured to have you with us</tspan>
+      <tspan x="-183.02" y="15.42">as we begin a new chapter in our new home</tspan>
+    </text>
+    <text id="family" data-label="Family name" data-default="The Qureshi Family" data-align="center" data-box-width="420" data-max-lines="1" data-font-size="44" data-min-font-size="19.8" data-editable="true" transform="translate(400 665)" font-family="Great Vibes" font-size="44" font-weight="400" font-style="normal" fill="#A87B32" xml:space="preserve">
+      <tspan x="-150.79" y="13.82">The Qureshi Family</tspan>
+    </text>
+    <text id="day" data-label="Day" data-default="SUNDAY" data-align="center" data-box-width="400" data-max-lines="1" data-font-size="18" data-min-font-size="8.1" data-editable="true" transform="translate(415 808)" font-family="Montserrat" font-size="18" font-weight="600" font-style="normal" fill="#7E6040" letter-spacing="6.3" xml:space="preserve">
+      <tspan x="-55.37" y="5.65">SUNDAY</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="29 March 2026" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="40" data-min-font-size="18" data-editable="true" transform="translate(415 855)" font-family="Playfair Display" font-size="40" font-weight="700" font-style="normal" fill="#5A3F22" xml:space="preserve">
+      <tspan x="-135.8" y="12.57">29 March 2026</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="After Asr Prayer  •  Followed by Dinner" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="17" data-min-font-size="7.7" data-editable="true" transform="translate(415 905)" font-family="Montserrat" font-size="17" font-weight="500" font-style="normal" fill="#7E6040" letter-spacing="0.51" xml:space="preserve">
+      <tspan x="-175.78" y="5.34">After Asr Prayer  •  Followed by Dinner</tspan>
+    </text>
+    <text id="venue" data-label="Address" data-default="House No. 7, Rose Garden Society" data-align="center" data-box-width="330" data-max-lines="1" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(415 968)" font-family="Playfair Display" font-size="21.24" font-weight="700" font-style="normal" fill="#5A3F22" xml:space="preserve">
+      <tspan x="-162.31" y="6.67">House No. 7, Rose Garden Society</tspan>
+    </text>
+    <text id="city" data-label="City" data-default="Malvan, Maharashtra" data-align="center" data-box-width="330" data-max-lines="1" data-font-size="17" data-min-font-size="7.7" data-editable="true" transform="translate(415 1006)" font-family="Montserrat" font-size="17" font-weight="500" font-style="normal" fill="#7E6040" letter-spacing="0.68" xml:space="preserve">
+      <tspan x="-96.76" y="5.34">Malvan, Maharashtra</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP: Imran • 98765 43210" data-align="center" data-box-width="320" data-max-lines="1" data-font-size="15" data-min-font-size="6.8" data-editable="true" transform="translate(415 1056)" font-family="Montserrat" font-size="15" font-weight="700" font-style="normal" fill="#5A3F22" letter-spacing="0.9" xml:space="preserve">
+      <tspan x="-113.73" y="4.71">RSVP: Imran • 98765 43210</tspan>
+    </text>
+  </g>
+</svg>

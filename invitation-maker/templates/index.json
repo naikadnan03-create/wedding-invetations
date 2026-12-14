@@ -99,6 +99,69 @@
       "preview": "birthday/birthday-05/preview.jpg",
       "width": 831,
       "height": 1248
+    },
+    {
+      "id": "housewarming-01",
+      "name": "Paisley Cottage Griha Pravesh",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-01/template.json",
+      "preview": "housewarming/housewarming-01/preview.jpg",
+      "width": 756,
+      "height": 1344
+    },
+    {
+      "id": "housewarming-02",
+      "name": "Ivory Rose Crown Housewarming",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-02/template.json",
+      "preview": "housewarming/housewarming-02/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "housewarming-03",
+      "name": "Golden Lantern Rose Housewarming",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-03/template.json",
+      "preview": "housewarming/housewarming-03/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "housewarming-04",
+      "name": "Blush Arch Lantern Housewarming",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-04/template.json",
+      "preview": "housewarming/housewarming-04/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "housewarming-05",
+      "name": "Palace Arch Lantern Housewarming",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-05/template.json",
+      "preview": "housewarming/housewarming-05/preview.jpg",
+      "width": 864,
+      "height": 1151
+    },
+    {
+      "id": "housewarming-06",
+      "name": "Lavender Lantern Housewarming",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-06/template.json",
+      "preview": "housewarming/housewarming-06/preview.jpg",
+      "width": 831,
+      "height": 1248
+    },
+    {
+      "id": "housewarming-07",
+      "name": "Sage Leaf Arch Housewarming",
+      "category": "housewarming",
+      "path": "housewarming/housewarming-07/template.json",
+      "preview": "housewarming/housewarming-07/preview.jpg",
+      "width": 831,
+      "height": 1248
     }
   ]
 }

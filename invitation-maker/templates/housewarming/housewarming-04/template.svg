@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="831" height="1248" viewBox="0 0 831 1248" data-template="housewarming-04">
+  <title>Blush Arch Lantern Housewarming</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="831" height="1248" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="bismillah" data-label="Top line" data-default="IN THE NAME OF ALLAH" data-align="center" data-box-width="420" data-max-lines="1" data-font-size="14" data-min-font-size="6.3" data-editable="true" transform="translate(415 215)" font-family="Montserrat" font-size="14" font-weight="600" font-style="normal" fill="#9A6B55" letter-spacing="4.2" xml:space="preserve">
+      <tspan x="-127.29" y="4.4">IN THE NAME OF ALLAH</tspan>
+    </text>
+    <text id="together" data-label="Opening line" data-default="Together with our families" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(415 268)" font-family="Playfair Display" font-size="22" font-weight="400" font-style="italic" fill="#6E4A3A" xml:space="preserve">
+      <tspan x="-131.03" y="6.91">Together with our families</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Housewarming" data-align="center" data-box-width="370" data-max-lines="1" data-font-size="78" data-min-font-size="35.1" data-editable="true" transform="translate(415 448)" font-family="Great Vibes" font-size="71.97" font-weight="400" font-style="normal" fill="#B07A5A" xml:space="preserve">
+      <tspan x="-185.06" y="22.61">Housewarming</tspan>
+    </text>
+    <text id="subtitle" data-label="Subtitle" data-default="DUA &amp; DINNER" data-align="center" data-box-width="400" data-max-lines="1" data-font-size="30" data-min-font-size="13.5" data-editable="true" transform="translate(415 528)" font-family="Cinzel" font-size="30" font-weight="700" font-style="normal" fill="#6E4A3A" letter-spacing="4.5" xml:space="preserve">
+      <tspan x="-143.02" y="9.42">DUA &amp; DINNER</tspan>
+    </text>
+    <text id="message" data-label="Invitation message" data-default="Join us as we thank Allah
+for the blessing of our new home" data-align="center" data-box-width="380" data-max-lines="2" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(415 610)" font-family="Montserrat" font-size="16" font-weight="500" font-style="normal" fill="#9A6B55" xml:space="preserve">
+      <tspan x="-104.2" y="-5.37">Join us as we thank Allah</tspan>
+      <tspan x="-136.75" y="15.42">for the blessing of our new home</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="FRIDAY, 3 APRIL 2026" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="26" data-min-font-size="11.7" data-editable="true" transform="translate(415 740)" font-family="Cinzel" font-size="26" font-weight="700" font-style="normal" fill="#6E4A3A" letter-spacing="1.56" xml:space="preserve">
+      <tspan x="-156.16" y="8.17">FRIDAY, 3 APRIL 2026</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="Maghrib at 6:45 PM  •  Dinner at 8:00 PM" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(415 784)" font-family="Montserrat" font-size="16" font-weight="500" font-style="normal" fill="#9A6B55" letter-spacing="0.48" xml:space="preserve">
+      <tspan x="-175.24" y="5.03">Maghrib at 6:45 PM  •  Dinner at 8:00 PM</tspan>
+    </text>
+    <text id="venue" data-label="Address" data-default="Plot 21, Silver Oak Residency
+Kothrud, Pune" data-align="center" data-box-width="480" data-max-lines="2" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(415 842)" font-family="Playfair Display" font-size="22" font-weight="700" font-style="normal" fill="#6E4A3A" xml:space="preserve">
+      <tspan x="-145.33" y="-9.25">Plot 21, Silver Oak Residency</tspan>
+      <tspan x="-74.39" y="23.07">Kothrud, Pune</tspan>
+    </text>
+    <text id="closing" data-label="Closing line" data-default="With love," data-align="center" data-box-width="400" data-max-lines="1" data-font-size="38" data-min-font-size="17.1" data-editable="true" transform="translate(415 948)" font-family="Great Vibes" font-size="38" font-weight="400" font-style="normal" fill="#B07A5A" xml:space="preserve">
+      <tspan x="-68.29" y="11.94">With love,</tspan>
+    </text>
+    <text id="hosts" data-label="Hosts" data-default="Farhan &amp; Ayesha Shaikh" data-align="center" data-box-width="460" data-max-lines="1" data-font-size="28" data-min-font-size="12.6" data-editable="true" transform="translate(415 1005)" font-family="Playfair Display" font-size="28" font-weight="700" font-style="normal" fill="#6E4A3A" xml:space="preserve">
+      <tspan x="-158.52" y="8.8">Farhan &amp; Ayesha Shaikh</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP
+98765 43210" data-align="center" data-box-width="160" data-max-lines="2" data-font-size="15" data-min-font-size="6.8" data-editable="true" transform="translate(690 1112)" font-family="Montserrat" font-size="15" font-weight="700" font-style="normal" fill="#6E4A3A" letter-spacing="0.9" xml:space="preserve">
+      <tspan x="-22.62" y="-6.31">RSVP</tspan>
+      <tspan x="-52.06" y="15.73">98765 43210</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="864" height="1151" viewBox="0 0 864 1151" data-template="housewarming-05">
+  <title>Palace Arch Lantern Housewarming</title>
+  <defs>
+    <style>@import url("../../../fonts/fonts.css");</style>
+  </defs>
+  <image id="background" x="0" y="0" width="864" height="1151" preserveAspectRatio="none" href="background.jpg" xlink:href="background.jpg"/>
+  <g id="text-layers">
+    <text id="bismillah" data-label="Top line" data-default="BISMILLAHIR RAHMANIR RAHEEM" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="13" data-min-font-size="5.9" data-editable="true" transform="translate(432 300)" font-family="Montserrat" font-size="13" font-weight="600" font-style="normal" fill="#7A6040" letter-spacing="3.25" xml:space="preserve">
+      <tspan x="-157.83" y="4.08">BISMILLAHIR RAHMANIR RAHEEM</tspan>
+    </text>
+    <text id="blessing" data-label="Blessing" data-default="With the blessings of Allah" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(432 343)" font-family="Playfair Display" font-size="22" font-weight="400" font-style="italic" fill="#4E3820" xml:space="preserve">
+      <tspan x="-129.88" y="6.91">With the blessings of Allah</tspan>
+    </text>
+    <text id="title" data-label="Title" data-default="Housewarming" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="82" data-min-font-size="36.9" data-editable="true" transform="translate(432 470)" font-family="Great Vibes" font-size="82" font-weight="400" font-style="normal" fill="#A47A3A" xml:space="preserve">
+      <tspan x="-210.86" y="25.76">Housewarming</tspan>
+    </text>
+    <text id="subtitle" data-label="Subtitle" data-default="CEREMONY" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="30" data-min-font-size="13.5" data-editable="true" transform="translate(432 545)" font-family="Cinzel" font-size="30" font-weight="700" font-style="normal" fill="#4E3820" letter-spacing="9" xml:space="preserve">
+      <tspan x="-123.63" y="9.42">CEREMONY</tspan>
+    </text>
+    <text id="message" data-label="Invitation message" data-default="We invite you and your family to share our joy
+as we step into our new home" data-align="center" data-box-width="480" data-max-lines="2" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(432 612)" font-family="Montserrat" font-size="16" font-weight="500" font-style="normal" fill="#7A6040" xml:space="preserve">
+      <tspan x="-188.37" y="-5.37">We invite you and your family to share our joy</tspan>
+      <tspan x="-124.22" y="15.42">as we step into our new home</tspan>
+    </text>
+    <text id="day" data-label="Day" data-default="SATURDAY" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="18" data-min-font-size="8.1" data-editable="true" transform="translate(432 700)" font-family="Montserrat" font-size="18" font-weight="600" font-style="normal" fill="#7A6040" letter-spacing="6.3" xml:space="preserve">
+      <tspan x="-72.68" y="5.65">SATURDAY</tspan>
+    </text>
+    <text id="date" data-label="Date" data-default="11 April 2026" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="40" data-min-font-size="18" data-editable="true" transform="translate(432 748)" font-family="Playfair Display" font-size="40" font-weight="700" font-style="normal" fill="#4E3820" xml:space="preserve">
+      <tspan x="-116.88" y="12.57">11 April 2026</tspan>
+    </text>
+    <text id="time" data-label="Time" data-default="Quran Khwani at 5:00 PM  •  Dinner at 8:00 PM" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="16" data-min-font-size="7.2" data-editable="true" transform="translate(432 802)" font-family="Montserrat" font-size="16" font-weight="500" font-style="normal" fill="#7A6040" letter-spacing="0.32" xml:space="preserve">
+      <tspan x="-197.38" y="5.03">Quran Khwani at 5:00 PM  •  Dinner at 8:00 PM</tspan>
+    </text>
+    <text id="hosts" data-label="Hosts" data-default="Hosted by the Ansari Family" data-align="center" data-box-width="480" data-max-lines="1" data-font-size="36" data-min-font-size="16.2" data-editable="true" transform="translate(432 858)" font-family="Great Vibes" font-size="36" font-weight="400" font-style="normal" fill="#A47A3A" xml:space="preserve">
+      <tspan x="-175.84" y="11.31">Hosted by the Ansari Family</tspan>
+    </text>
+    <text id="venue" data-label="Address" data-default="Al Noor Villa, 3rd Lane, Bandra West" data-align="center" data-box-width="440" data-max-lines="1" data-font-size="22" data-min-font-size="9.9" data-editable="true" transform="translate(432 965)" font-family="Playfair Display" font-size="22" font-weight="700" font-style="normal" fill="#4E3820" xml:space="preserve">
+      <tspan x="-183.77" y="6.91">Al Noor Villa, 3rd Lane, Bandra West</tspan>
+    </text>
+    <text id="city" data-label="City" data-default="Mumbai" data-align="center" data-box-width="400" data-max-lines="1" data-font-size="17" data-min-font-size="7.7" data-editable="true" transform="translate(432 1002)" font-family="Montserrat" font-size="17" font-weight="500" font-style="normal" fill="#7A6040" letter-spacing="1.02" xml:space="preserve">
+      <tspan x="-38.79" y="5.34">Mumbai</tspan>
+    </text>
+    <text id="rsvp" data-label="RSVP" data-default="RSVP: 98765 43210" data-align="center" data-box-width="400" data-max-lines="1" data-font-size="14" data-min-font-size="6.3" data-editable="true" transform="translate(432 1036)" font-family="Montserrat" font-size="14" font-weight="700" font-style="normal" fill="#4E3820" letter-spacing="0.84" xml:space="preserve">
+      <tspan x="-74.78" y="4.4">RSVP: 98765 43210</tspan>
+    </text>
+  </g>
+</svg>
