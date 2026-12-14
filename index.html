@@ -371,6 +371,9 @@ footer{color:var(--muted)}
 .ve-field{display:grid;gap:4px;margin:0 0 14px}
 .ve-field span{font-size:15px;color:var(--henna);font-weight:600}
 .ve-field input{padding:12px 14px;font:inherit}
+.ve-music{margin-top:6px}.ve-note{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.ve-up{cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%}.ve-up span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ve-up svg{width:18px;height:18px;flex:none}.ve-music .btn{margin:0 8px 8px 0;font-size:16px}.ve-music [hidden]{display:none!important}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
 /* ===== ui-ux-pro-max pass: SVG icons, sticky bar, 44px targets ===== */
@@ -689,7 +692,7 @@ INVITE_CATS.sort((a,b)=>SHOW_CATS.indexOf(a.id)-SHOW_CATS.indexOf(b.id));
 const MOVED=new Set(INVITES.map(t=>t.useInstead).filter(Boolean)); TEMPLATES.forEach(t=>{ if(MOVED.has(t.id)) t.inPicker=false; });
 Object.assign(FIELDS, POSTER_FIELDS);
 Object.assign(FIELDS, INVITE_FIELDS);
-const ICON={mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',image:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',film:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>',download:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',eraser:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 21Z"/><path d="M22 21H7M5 11l9 9"/></svg>',undo:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',reset:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',share:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',play:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg>',calendar:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+const ICON={mail:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',image:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',film:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>',download:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',pen:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',x:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',eraser:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4-4a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 21Z"/><path d="M22 21H7M5 11l9 9"/></svg>',undo:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',reset:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',share:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',play:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg>',pause:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor"/></svg>',calendar:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',music:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
 const ic=d=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 Object.assign(ICON,{logo:ic('<rect x="2" y="5" width="20" height="15" rx="1.5"/><path d="m2.5 6 9.5 7 9.5-7"/><rect x="15" y="1.5" width="7" height="7" fill="#FF4F00" stroke="none"/>'),grid:ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),cake:ic('<path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><path d="M4 16c1.3 0 2-1 4-1s2.7 1.5 4 1.5S14 15 16 15s2.7 1 4 1"/><path d="M2 21h20"/><path d="M7 11V8M12 11V8M17 11V8"/><path d="M7 5.5c-.6-.8-.3-1.7 0-2.5.3.8.6 1.7 0 2.5zM12 5.5c-.6-.8-.3-1.7 0-2.5.3.8.6 1.7 0 2.5zM17 5.5c-.6-.8-.3-1.7 0-2.5.3.8.6 1.7 0 2.5z"/>'),cricket:ic('<rect x="8.6" y="1.2" width="5.8" height="12.5" rx="1.6" transform="rotate(45 11.5 7.5)"/><path d="m7.2 11.8-4.4 4.4" stroke-width="2.6"/><circle cx="18" cy="18" r="3"/><path d="M15.9 16.1c1.2.6 2 2 2 4"/>'),bottle:ic('<path d="M10.5 5.5a1.5 1.5 0 0 1 3 0V7h-3z"/><rect x="7.5" y="7" width="9" height="2.5" rx="1"/><path d="M8.5 9.5h7v10a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M8.5 13H11M8.5 16.5H11"/>'),rings:ic('<circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="m10.5 4.5 1.5-2 1.5 2-1.5 2z"/>'),house:ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 21v-6h4v6"/>'),moon:ic('<path d="M13 3a7 7 0 1 0 8 9.5A7.5 7.5 0 0 1 13 3z"/><path d="m18 3 .7 1.6 1.6.7-1.6.7L18 7.6 17.3 6l-1.6-.7 1.6-.7z"/>'),ring:ic('<circle cx="12" cy="15" r="6"/><path d="M9 5.5 10.5 3h3L15 5.5 12 9z"/><path d="M9 5.5h6"/>'),cap:ic('<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2.7 9 2.7 12 0v-5"/><path d="M22 10v6"/>'),briefcase:ic('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/><path d="M11 13h2v2h-2z"/>'),diya:ic('<path d="M12 3c1.6 2 2.2 3.1 2.2 4.2a2.2 2.2 0 0 1-4.4 0C9.8 6.1 10.4 5 12 3z"/><path d="M3 12h18c0 4.4-4 7.5-9 7.5S3 16.4 3 12z"/><path d="M21 12l1.5-1.5M9 21.5h6"/>'),heart:ic('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'),left:ic('<path d="m15 18-6-6 6-6"/>'),right:ic('<path d="m9 18 6-6-6-6"/>'),search:ic('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),tag:ic('<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/>')});
 const CAT_IC={all:'grid',birthday:'cake',cricket:'cricket','baby-shower':'bottle',anniversary:'rings',housewarming:'house',aqiqah:'moon',engagement:'ring',graduation:'cap','corporate-event':'briefcase','festival-party':'diya'};
@@ -820,7 +823,12 @@ const CARD=n=>({poster:'posters/',video:'videos/',invite:'invitations/',card:'te
       </div>
     </div>
     <div>
-      <form class="ed-form" id="veForm" onsubmit="return false"><fieldset><legend>Names, date & venue</legend><div id="veFields"></div></fieldset></form>
+      <form class="ed-form" id="veForm" onsubmit="return false"><fieldset><legend>Names, date & venue</legend><div id="veFields"></div></fieldset>
+        <fieldset class="ve-music"><legend>Music</legend>
+          <p class="ve-note">The video has no sound. Add your own song or nasheed (MP3, M4A, WAV) — it plays with the video and is saved in it.</p>
+          <label class="btn alt ve-up"><i class="ic" data-ic="music" aria-hidden="true"></i><span id="veMusicName">Upload music</span><input type="file" id="veMusic" accept="audio/*" hidden></label>
+          <button type="button" class="btn alt" id="veMusicDel" hidden>Remove music</button>
+        </fieldset></form>
       <p class="ed-mode" id="veStatus" hidden></p>
       <div class="actions">
         <button class="btn" id="veMake"><i class="ic" data-ic="film" aria-hidden="true"></i>Make my video</button>
@@ -1356,8 +1364,19 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    "Make my video" plays it once from the start and records canvas + sound with MediaRecorder. */
 const VE={item:null,vals:{},pos:{},raf:0,rec:null,blob:null,ac:null,audio:null};
 const veVid=document.createElement('video'); veVid.playsInline=true; veVid.preload='auto'; veVid.crossOrigin='anonymous';
+veVid.muted=true; const veAud=new Audio(); veAud.loop=true; veAud.preload='auto';
+const veAudSync=()=>{ if(!veAud.src) return; const d=veAud.duration||0; veAud.currentTime=d?veVid.currentTime%d:0; };
+$('veMusic').onchange=e=>{ const f=e.target.files[0]; if(!f) return; if(veAud.src) URL.revokeObjectURL(veAud.src);
+  veAud.src=URL.createObjectURL(f); $('veMusicName').textContent=f.name; $('veMusicDel').hidden=false; VE.blob=null; $('veWa').disabled=true;
+  if(!veVid.paused) veAud.addEventListener('loadedmetadata',()=>{ veAudSync(); veAud.play().catch(()=>{}); },{once:true}); };
+$('veMusicDel').onclick=()=>{ veAud.pause(); if(veAud.src) URL.revokeObjectURL(veAud.src); veAud.removeAttribute('src'); veAud.load();
+  $('veMusic').value=''; $('veMusicName').textContent='Upload music'; $('veMusicDel').hidden=true; VE.blob=null; $('veWa').disabled=true; };
+function veAudio(){ // route the music through WebAudio once, so it can be recorded
+  if(!VE.ac){ VE.ac=new AudioContext(); VE.gain=VE.ac.createGain(); VE.ac.createMediaElementSource(veAud).connect(VE.gain);
+    VE.audio=VE.ac.createMediaStreamDestination(); VE.gain.connect(VE.audio); VE.gain.connect(VE.ac.destination); }
+  return VE.ac.resume(); }
 const veFmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-VE.stop=()=>{ cancelAnimationFrame(VE.raf); veVid.pause(); };
+VE.stop=()=>{ cancelAnimationFrame(VE.raf); veVid.pause(); veAud.pause(); };
 function openVideo(id){ $('meditor').classList.add('hidden');
   const it=VIDEOS.find(v=>v.id===id); if(!it) return;
   VE.item=it; VE.blob=null; $('veWa').disabled=true; $('veStatus').hidden=true;
@@ -1366,9 +1385,10 @@ function openVideo(id){ $('meditor').classList.add('hidden');
   $('veFields').replaceChildren(...it.texts.map(t=>{ const l=document.createElement('label'); l.className='ve-field';
     l.innerHTML=`<span>${t.label}</span><input value="">`; const inp=l.querySelector('input'); inp.value=VE.vals[t.key]; inp.id='ve_'+t.key;
     inp.oninput=()=>{ VE.vals[t.key]=inp.value; VE.blob=null; $('veWa').disabled=true; if(veVid.paused) veDraw(); }; return l; }));
-  veVid.src='videos/'+it.file; veVid.muted=true; veVid.currentTime=0;
-  veVid.onloadedmetadata=()=>{ const c=$('veCanvas'), sc=Math.min(1,1080/Math.max(veVid.videoWidth,veVid.videoHeight)); c.width=Math.round(veVid.videoWidth*sc); c.height=Math.round(veVid.videoHeight*sc); veVid.currentTime=Math.min(1,veVid.duration/2); };
+  veVid.src='videos/'+it.file; veVid.muted=true; veVid.currentTime=0; veAud.pause();
+  veVid.onloadedmetadata=()=>{ const c=$('veCanvas'), sc=Math.min(1,1080/Math.max(veVid.videoWidth,veVid.videoHeight)); c.width=Math.round(veVid.videoWidth*sc); c.height=Math.round(veVid.videoHeight*sc); veVid.currentTime=Math.min(it.previewAt??1,veVid.duration/2); };
   veVid.onseeked=()=>{ if(veVid.paused) veDraw(); };
+  Promise.all([...new Set(it.texts.map(t=>t.font||'Cormorant Garamond'))].map(useFont)).then(()=>{ if(veVid.paused&&VE.item===it) veDraw(); });
   $('veditor').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
 }
 function veDraw(){
@@ -1385,10 +1405,11 @@ function veDraw(){
   if(veVid.duration){ $('veSeek').value=Math.round(now/veVid.duration*1000); $('veTime').textContent=veFmt(now)+' / '+veFmt(veVid.duration); }
 }
 function veLoop(){ veDraw(); if(!veVid.paused&&!veVid.ended) VE.raf=requestAnimationFrame(veLoop); }
-veVid.onplay=()=>{ $('vePlay').innerHTML=ICON.pause; $('vePlay').setAttribute('aria-label','Pause'); veLoop(); };
-veVid.onpause=()=>{ $('vePlay').innerHTML=ICON.play; $('vePlay').setAttribute('aria-label','Play'); veDraw(); };
-$('vePlay').onclick=()=>{ if(VE.rec) return; veVid.muted=false; veVid.paused?veVid.play():veVid.pause(); };
-$('veSeek').oninput=e=>{ if(VE.rec||!veVid.duration) return; veVid.currentTime=e.target.value/1000*veVid.duration; };
+veVid.onplay=()=>{ $('vePlay').innerHTML=ICON.pause; $('vePlay').setAttribute('aria-label','Pause'); veLoop();
+  if(veAud.src&&!VE.rec){ veAudSync(); veAud.play().catch(()=>{}); } };
+veVid.onpause=()=>{ $('vePlay').innerHTML=ICON.play; $('vePlay').setAttribute('aria-label','Play'); veDraw(); if(!VE.rec) veAud.pause(); };
+$('vePlay').onclick=async()=>{ if(VE.rec) return; if(veVid.paused){ if(veAud.src){ try{ await veAudio(); VE.gain.gain.value=1; }catch{} } veVid.play(); } else veVid.pause(); };
+$('veSeek').oninput=e=>{ if(VE.rec||!veVid.duration) return; veVid.currentTime=e.target.value/1000*veVid.duration; if(!veVid.paused) veAudSync(); };
 // drag a visible text to move it
 (()=>{ const c=$('veCanvas'); let drag=null;
   const at=e=>{ const r=c.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height}; };
@@ -1402,17 +1423,19 @@ $('veMake').onclick=async()=>{
   if(VE.rec||!VE.item) return; const mime=veMime();
   if(!mime||!$('veCanvas').captureStream){ alert('This browser cannot make videos. Please open the site in Chrome or Edge on a computer or Android phone.'); return; }
   const stream=$('veCanvas').captureStream(30);
-  try{ if(!VE.ac){ VE.ac=new AudioContext(); const src=VE.ac.createMediaElementSource(veVid); VE.audio=VE.ac.createMediaStreamDestination(); src.connect(VE.audio); src.connect(VE.ac.destination); }
-       await VE.ac.resume(); VE.audio.stream.getAudioTracks().forEach(t=>stream.addTrack(t)); }catch(e){ /* no sound track: video still records */ }
+  const music=!!veAud.src;
+  if(music) try{ await veAudio(); VE.audio.stream.getAudioTracks().forEach(t=>stream.addTrack(t)); }catch(e){ /* no sound track: video still records */ }
   const chunks=[]; const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5e6}); VE.rec=rec;
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{ VE.rec=null; VE.blob=new Blob(chunks,{type:mime.split(';')[0]}); ['veMake','veReset','veOther','vePlay'].forEach(i=>$(i).disabled=false); $('veWa').disabled=false;
     $('veStatus').textContent='Your video is ready. It has been downloaded — you can also share it on WhatsApp.'; saveBlob(VE.blob,veSlug()+'.'+(mime.includes('mp4')?'mp4':'webm')); };
   ['veMake','veReset','veOther','vePlay'].forEach(i=>$(i).disabled=true); $('veWa').disabled=true;
   $('veStatus').hidden=false; $('veStatus').textContent='Making your video… keep this tab open until it finishes.';
-  veVid.pause(); veVid.currentTime=0; veVid.muted=false; await new Promise(r=>veVid.addEventListener('seeked',r,{once:true}));
-  veVid.onended=()=>{ rec.state==='recording'&&rec.stop(); veVid.onended=null; };
-  rec.start(); veVid.play();
+  veVid.pause(); veAud.pause(); veVid.currentTime=0; await new Promise(r=>veVid.addEventListener('seeked',r,{once:true}));
+  veVid.onended=()=>{ veAud.pause(); rec.state==='recording'&&rec.stop(); veVid.onended=null; };
+  if(music&&VE.gain){ veAud.currentTime=0; const g=VE.gain.gain, t0=VE.ac.currentTime, d=veVid.duration||0;
+    g.cancelScheduledValues(t0); g.setValueAtTime(1,t0); if(d>2){ g.setValueAtTime(1,t0+d-1.5); g.linearRampToValueAtTime(0,t0+d); } }
+  rec.start(); veVid.play(); if(music) veAud.play().catch(()=>{});
 };
 const veSlug=()=>(Object.values(VE.vals).slice(0,2).join('-').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'wedding')+'-video-invite';
 $('veWa').onclick=async()=>{ if(!VE.blob) return; const file=new File([VE.blob],veSlug()+(VE.blob.type.includes('mp4')?'.mp4':'.webm'),{type:VE.blob.type});
