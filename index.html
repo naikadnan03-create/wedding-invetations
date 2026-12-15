@@ -1454,9 +1454,110 @@ function veCards(x,W,now){
     }
   }
 }
+/* WebGL "printing": every card's text is drawn into its own texture in card units, then put on the video with the
+   card's real perspective (homography), softened like the footage, lit by the light falling on the card,
+   given the video's own grain, and motion-blurred when the camera moves. Falls back to veCards() without WebGL2. */
+const VG={gl:null,tried:false,tex:{},sig:'',fontGen:0};
+document.fonts&&document.fonts.addEventListener('loadingdone',()=>{ VG.fontGen++; if(veVid.paused&&VE.item) veDraw(); });
+function vgInit(){
+  if(VG.tried) return VG.gl; VG.tried=true;
+  const cv=document.createElement('canvas'), gl=cv.getContext('webgl2',{alpha:false,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
+  if(!gl) return null;
+  const sh=(t,src)=>{ const o=gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  const prog=(vs,fs)=>{ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw gl.getProgramInfoLog(p); const u={}; const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<n;i++){ const a=gl.getActiveUniform(p,i); u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name); } return {p,u}; };
+  try{
+    VG.bg=prog(`#version 300 es
+      in vec2 aP; out vec2 vUV; void main(){ vUV=vec2(aP.x,1.0-aP.y); gl_Position=vec4(aP*2.0-1.0,0.0,1.0); }`,
+     `#version 300 es
+      precision highp float; uniform sampler2D uVideo; in vec2 vUV; out vec4 o; void main(){ o=vec4(texture(uVideo,vUV).rgb,1.0); }`);
+    VG.card=prog(`#version 300 es
+      in vec2 aP; uniform mat3 uH; uniform vec2 uCard; uniform vec2 uVid; out vec2 vUV;
+      void main(){ vec3 p=uH*vec3(aP*uCard,1.0); vec2 px=p.xy/p.z; vUV=aP;
+        gl_Position=vec4((px.x/uVid.x*2.0-1.0)*p.z,(1.0-px.y/uVid.y*2.0)*p.z,0.0,p.z); }`,
+     `#version 300 es
+      precision highp float;
+      uniform sampler2D uText; uniform sampler2D uVideo; uniform vec2 uCanvas; uniform vec2 uMot; uniform float uAlpha;
+      uniform float uBias; uniform vec2 uRef[5]; uniform float uGrain; in vec2 vUV; out vec4 o;
+      float lum(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
+      void main(){
+        vec4 t=vec4(0.0); for(int i=-3;i<=3;i++) t+=texture(uText,vUV+uMot*(float(i)/6.0),uBias); t/=7.0;
+        if(t.a<.003) discard;
+        vec2 sp=vec2(gl_FragCoord.x/uCanvas.x,1.0-gl_FragCoord.y/uCanvas.y);
+        vec3 bg=texture(uVideo,sp).rgb, near=textureLod(uVideo,sp,3.0).rgb;
+        float ref=0.0; for(int i=0;i<5;i++) ref+=lum(textureLod(uVideo,uRef[i],4.5).rgb); ref/=5.0;
+        float f=clamp((lum(near)+.12)/(ref+.12),.62,1.45);           // light falling here vs. the card on average
+        vec3 ink=t.rgb/t.a*f + (bg-near)*uGrain;                      // + the footage's own grain and texture
+        float a=t.a*uAlpha; o=vec4(ink*a,a); }`);
+  }catch(e){ console.warn('WebGL text off:',e); return null; }
+  VG.buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,VG.buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
+  VG.vtex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,VG.vtex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  VG.canvas=cv; VG.gl=gl; return gl;
+}
+// text of one card, drawn flat in card units (width 1000) into a canvas that becomes a texture
+function vgCardCanvas(lines,aspect){
+  const S=1.6, w=Math.round(1000*S), h=Math.round(1000/aspect*S), c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d'); x.scale(S,S); x.textAlign='center'; x.textBaseline='middle';
+  for(const L of lines){
+    const txt=veFill(L.text); if(!txt) continue; let size=L.size; const font=sz=>`${L.weight||400} ${sz}px "${L.font}"`; x.font=font(size);
+    let rows=[txt];
+    if(L.wrap){ rows=[]; let cur=''; for(const wd of txt.split(/\s+/)){ const t2=cur?cur+' '+wd:wd; if(cur&&x.measureText(t2).width>L.wrap){ rows.push(cur); cur=wd; } else cur=t2; } if(cur) rows.push(cur); }
+    if(L.maxW){ const mw=Math.max(...rows.map(r=>x.measureText(r).width)); if(mw>L.maxW){ size*=L.maxW/mw; x.font=font(size); } }
+    x.globalAlpha=L.alpha??.95; x.fillStyle=L.color||'#ECECEC';
+    const lh=L.lh||size*1.2, y0=L.y-(L.vc?(rows.length-1)*lh/2:0);
+    rows.forEach((r,i)=>{ const wdt=x.measureText(r).width, u=L.align==='left'?(L.x??0)+wdt/2:(L.x??500); x.fillText(r,u,y0+i*lh); });
+  }
+  return c;
+}
+function vgDraw(ctx,W,H,now){
+  const it=VE.item, tr=(window.VIDEO_TRACKS||{})[it.id]; if(!tr||!it.cards||!veVid.videoWidth) return false;
+  const gl=vgInit(); if(!gl) return false;
+  const cv=VG.canvas; if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
+  // (re)build card textures when the wording or the fonts change
+  const sig=it.id+'|'+VG.fontGen+'|'+JSON.stringify(VE.vals);
+  if(sig!==VG.sig){ VG.sig=sig;
+    for(const [name,lines] of Object.entries(it.cards)){ const cd=tr.cards[name]; if(!cd) continue;
+      const c=vgCardCanvas(lines,cd.aspect); let t=VG.tex[name]; if(!t){ t=VG.tex[name]={tex:gl.createTexture()}; }
+      gl.bindTexture(gl.TEXTURE_2D,t.tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); }
+  }
+  gl.viewport(0,0,W,H);
+  gl.bindTexture(gl.TEXTURE_2D,VG.vtex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,veVid); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.disable(gl.BLEND); gl.useProgram(VG.bg.p); gl.bindBuffer(gl.ARRAY_BUFFER,VG.buf);
+  let loc=gl.getAttribLocation(VG.bg.p,'aP'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,VG.vtex); gl.uniform1i(VG.bg.u.uVideo,0); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  const P=VG.card, u=P.u, vw=veVid.videoWidth, vh=veVid.videoHeight, fr=Math.round(now*tr.fps);
+  gl.useProgram(P.p); loc=gl.getAttribLocation(P.p,'aP'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform2f(u.uVid,vw,vh); gl.uniform2f(u.uCanvas,W,H); gl.uniform1f(u.uBias,it.soft??.9); gl.uniform1f(u.uGrain,it.grain??.8);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,VG.vtex); gl.uniform1i(u.uVideo,1);
+  const proj=(Hm,x,y)=>{ const w=Hm[6]*x+Hm[7]*y+1; return [(Hm[0]*x+Hm[1]*y+Hm[2])/w,(Hm[3]*x+Hm[4]*y+Hm[5])/w]; };
+  for(const name of Object.keys(it.cards)){
+    const cd=tr.cards[name], T=VG.tex[name]; if(!cd||!T) continue; const k=fr-cd.start; if(k<0||k>=cd.H.length) continue;
+    const al=cd.a[k]; if(al<.01) continue; const Hm=cd.H[k], ch=1000/cd.aspect;
+    gl.uniformMatrix3fv(u.uH,false,[Hm[0],Hm[3],Hm[6],Hm[1],Hm[4],Hm[7],Hm[2],Hm[5],1]);
+    gl.uniform2f(u.uCard,1000,ch); gl.uniform1f(u.uAlpha,al);
+    const refs=[]; for(const [a,b] of [[.2,.2],[.8,.2],[.5,.5],[.2,.8],[.8,.8]]){ const q=proj(Hm,a*1000,b*ch); refs.push(q[0]/vw,q[1]/vh); }
+    gl.uniform2fv(u.uRef,refs);
+    // motion blur: how far the card moved since the previous frame, in card texture units (half a frame of shutter)
+    let mot=[0,0]; if(k>0){ const Hp=cd.H[k-1], c0=proj(Hp,500,ch/2), c1=proj(Hm,500,ch/2), e=4,
+      px=proj(Hm,500+e,ch/2), py=proj(Hm,500,ch/2+e), a=(px[0]-c1[0])/e, b=(py[0]-c1[0])/e, c=(px[1]-c1[1])/e, d=(py[1]-c1[1])/e, det=a*d-b*c;
+      if(Math.abs(det)>1e-9){ const dx=c1[0]-c0[0], dy=c1[1]-c0[1]; mot=[(d*dx-b*dy)/det/1000*.5,(-c*dx+a*dy)/det/ch*.5]; } }
+    gl.uniform2f(u.uMot,mot[0],mot[1]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,T.tex); gl.uniform1i(u.uText,0);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  ctx.drawImage(cv,0,0,W,H); return true;
+}
 function veDraw(t){
   const c=$('veCanvas'), x=c.getContext('2d'), W=c.width, H=c.height, now=t??veVid.currentTime;
-  if(!W) return; x.drawImage(veVid,0,0,W,H); veCards(x,W,now);
+  if(!W) return; if(!(VE.item.cards&&vgDraw(x,W,H,now))){ x.drawImage(veVid,0,0,W,H); veCards(x,W,now); }
   for(const t of VE.item.texts||[]){
     const from=t.from||0, to=t.to??Infinity; if(now<from||now>to) continue;
     const a=Math.min(1,(now-from)/.4, to===Infinity?1:(to-now)/.4), txt=VE.vals[t.key]||''; if(!txt) continue;
